@@ -1,35 +1,15 @@
 # What is new 
 
-The following updates were implemented with respect to the previous SDK release version \(26.06.00-pvw2\).
+The following updates were implemented with respect to the previous SDK release version \(26.06.00\).
 
 -   **Bluetooth LE Host Stack and Applications**
 
-    ### Added
-	-   Localization accelerator LCE support.
-	-   Sensor support enabled.
-
-    ### Improved
-	-   CS procedure auto-loop shell command; improved RAS data drop mechanism.
-	-   Allow setting the value of the `setnumprocs` parameter to `0` for infinite CS procedure repeats.
-	-   Subevent interval added to RADE algorithm API.
-	-   Documentation updates.
-
-    ### Fixed
-	-   L2CAP data fragmentation fix causing incorrect fragmentation over the air.
-	-   Fix for no valid subevents in localization.
-	-   Allowed the value `255` for the `sub_mode_type` parameter in CS config params.
-	-   Channel Sounding subevent abort (No CS_SYNC mode0) after rebond.
-	-   Set `preferredPeerAntenna` based on peer capabilities.
-	-   Miscellaneous minor application bug fixes.
-
-    ### Changed
-	-   Reduced cyclomatic complexity (CCM) in multiple localization functions.
-	-   Decoupled buttons from LEDs in Bluetooth applications.
+    -   No updates in this release.
 
     -   Details can be found in github repository **nxp-mcuxpresso/mcuxsdk-middleware-bluetooth-host/CHANGELOG.md**.
 
 -   **Bluetooth LE Controller**
-    -   Fixed extended connection establishment failure when peer advertising address is on primary channel.
+    -   Fixed extended connection establishment failure when peer advertising address is on the primary channel.
 
 -   **Transceiver drivers (XCVR)**
     -   Added support for Bluetooth LE Channel Sounding.

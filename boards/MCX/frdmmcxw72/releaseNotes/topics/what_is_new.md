@@ -1,43 +1,21 @@
 # What is new 
 
-The following updates were implemented with respect to the previous SDK release version \(26.06.00-pvw2\).
+The following updates were implemented with respect to the previous SDK release version \(26.06.00\).
 
 -   **Bluetooth LE Host Stack and Applications**
 
-    ### Added
-	-   Added LE Power Control support in BLE Shell application.
-	-   LE Read All Remote Features (LLEFS) support in HOST-GAP.
-	-   LE Channel Assessment (CHAS) Config HCI command support in HOST-GAP.
-
-    ### Improved
-	-   CS procedure auto-loop shell command; improved RAS data drop mechanism.
-	-   Allow setting the value of the `setnumprocs` parameter to `0` for infinite CS procedure repeats.
-	-   Synchronize code between loc_reader and ncp_loc_reader application files.
-	-   Subevent interval added to RADE algorithm API.
-	-   Documentation updates.
-
-    ### Fixed
-	-   L2CAP data fragmentation fix causing incorrect fragmentation over the air.
-	-   Fix for no valid subevents in localization.
-	-   Allowed the value `255` for the `sub_mode_type` parameter in CS config params.
-	-   Channel Sounding subevent abort (No CS_SYNC mode0) after rebond.
-	-   Set `preferredPeerAntenna` based on peer capabilities.
-	-   Miscellaneous minor application bug fixes.
-
-    ### Changed
-	-   Reduced cyclomatic complexity (CCM) in multiple localization functions.
-	-   Decoupled buttons from LEDs in Bluetooth applications.
+    -   No updates in this release.
 
     -   Details can be found in github repository **nxp-mcuxpresso/mcuxsdk-middleware-bluetooth-host/CHANGELOG.md**.
 
 -   **Bluetooth LE Controller**
     -   Fixed incorrect SCA value (always 500 ppm) reported in LE connection complete event.
     -   Fixed stale byte reported in LE Extended Advertising report when scan response data shrinks between consecutive advertisements.
-    -   Fixed new anchor point of connection update overlapping with existing connection.
+    -   Fixed new anchor point of connection update overlapping with an existing connection.
     -   Fixed Periodic Advertising EBQ test failures after reset due to unreleased buffer and signals (HCI/CCO/BI-124-C, HCI/DDI/BI-50-C).
     -   Fixed issue where the controller failed to reject LL PDUs larger than 26 bytes when no feature exchange was performed (LL/CON/CEN/BV-108-C).
-    -   Fixed invalid RSSI value from 0xFF to 0x7F in enhanced notification event.
-    -   Fixed KW47 Tx output power exceeding 10 dBm causing RFPHY qualification failures (RFPHY/TRM/BV-01-C, RFPHY/TRM/BV-19-C).
+    -   Fixed invalid RSSI value from 0xFF to 0x7F in the enhanced notification event.
+    -   Fixed KW47 Tx output power exceeding 10 dBm that caused RFPHY qualification failures (RFPHY/TRM/BV-01-C, RFPHY/TRM/BV-19-C).
     -   Added new HCI vendor command to retrieve BLE Tx statistics.
     -   Added HCI command to transmit continuously modulated or unmodulated signal for RF tests.
     LE Power Control:

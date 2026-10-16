@@ -1,37 +1,20 @@
 # What is new 
 
-The following updates were implemented with respect to the previous SDK release version \(26.06.00-pvw2\).
+The following updates were implemented with respect to the previous SDK release version \(26.06.00\).
 
 -   **Bluetooth LE Host Stack and Applications**
 
-    ### Added
-
-	-   Localization accelerator LCE support.
-	-   LE Read All Remote Features (LLEFS) support in HOST-GAP.
-	-   Sensor support enabled.
-
-    ### Improved
-	-   CS procedure auto-loop shell command; improved RAS data drop mechanism.
-	-   Allow setting the value of the `setnumprocs` parameter to `0` for infinite CS procedure repeats.
-	-   Subevent interval added to RADE algorithm API.
-	-   Documentation updates.
-
     ### Fixed
-	-   L2CAP data fragmentation fix causing incorrect fragmentation over the air.
-	-   Fix for no valid subevents in localization.
-	-   Allowed the value `255` for the `sub_mode_type` parameter in CS config params.
-	-   Channel Sounding subevent abort (No CS_SYNC mode0) after rebond.
-	-   Set `preferredPeerAntenna` based on peer capabilities.
-	-   Miscellaneous minor application bug fixes.
-
-    ### Changed
-	-   Reduced cyclomatic complexity (CCM) in multiple localization functions.
-	-   Decoupled buttons from LEDs in Bluetooth applications.
+	-   Fixed connection handover for a GAP central with channel sounding.
+	-   Fixed Channel Sounding handover issues and improved reliability through.
+	    enhanced CS context management, synchronization, event filtering, memory handling,
+	    validation support, and post-connection data exchange.
+	-   Fixed BTCS Server issues related to subevent parsing and segmentation.
 
     -   Details can be found in github repository **nxp-mcuxpresso/mcuxsdk-middleware-bluetooth-host/CHANGELOG.md**.
 
 -   **Bluetooth LE Controller**
-    -   Fixed extended connection establishment failure when peer advertising address is on primary channel.
+    -   Fixed extended connection establishment failure when peer advertising address is on the primary channel.
 
 -   **Transceiver drivers (XCVR)**
     -   Added support for Bluetooth LE Channel Sounding.
