@@ -1,5 +1,15 @@
 # MCUXpresso SDK Integration
 
+Choose the entry point according to who owns the build:
+
+| Entry point | Project and final-image ownership |
+| --- | --- |
+| `find_package(McuxSDK)` | SDK initialization creates `McuxSDK` and SDK-managed `app`; the package supplies its startup/linker configuration. |
+| Include `mcux.cmake` before `project()` | Full SDK project initialization; useful for an application outside the normal example tree, not a minimal host-owned dependency. |
+| `mcux_sdk_attach()` after native `project()` | Host owns compiler, startup, linker script and final image; SDK descriptions populate a host-created library. See [Host-Owned CMake Integration](host_owned_integration.md). |
+
+Package/lite consumption uses target-scoped SDK flags by default. Host base/per-configuration flags remain host-owned, and CMake applies them normally; do not copy them into SDK option targets. SDK-private compile settings must not leak to unrelated targets, and SDK final-link settings apply only to an SDK-owned executable. Use a pristine build directory when switching the SDK root or flag engine.
+
 ## McuxSDK CMake Package
 
 MCUXpresso SDK can be used as a standard McuxSDK [CMake package](https://cmake.org/cmake/help/latest/manual/cmake-packages.7.html) . It ensures that CMake can automatically find the MCUXpresso SDK and use it to build the example.
@@ -21,7 +31,15 @@ There are 2 ways to use the McuxSDK CMake package:
 
    1. You can use west cmd `west mcuxsdk-export` to export.
    2. You can directly use cmake cmd `cmake -P <sdk repo root>/share/mcuxsdk-package/cmake/mcuxsdk_export.cmake`  to export.
-2. Directly add the MCUXpresso SDK root as `HINT` for `find_package(McuxSDK HINT <repo root>)`
+2. Select the package explicitly with `-DMcuxSDK_DIR=<sdk-root>/share/mcuxsdk-package/cmake`, or use the CMake `HINTS`/`PATHS` keywords:
+
+   ```cmake
+   find_package(McuxSDK REQUIRED CONFIG
+       PATHS "${SdkRootDirPath}/share/mcuxsdk-package/cmake"
+       NO_DEFAULT_PATH)
+   ```
+
+   `NO_DEFAULT_PATH` prevents selection of a different SDK from the user registry. It is optional when registry-based discovery is intended. Use a populated SDK checkout, not a package-config directory without its sources/dependencies.
 
 ### Create Example With `find_package(McuxSDK)`
 
@@ -31,7 +49,7 @@ Here is an example:
 
 ```cmake
 cmake_minimum_required(VERSION 3.30.0)
-find_package(McuxSDK 25.12.00 EXACT REQUIRED)
+find_package(McuxSDK REQUIRED CONFIG)
 project(hello_world LANGUAGES C CXX ASM)
 mcux_add_source(
   SOURCES   
@@ -45,7 +63,7 @@ mcux_add_include(
 )
 ```
 
-If you use native cmake `target_` function with target `app`, then the sources/includes/configurations are added for target `app`. If you use NXP cmake extension to add sources/includes/configurations, then the data and files are added into target `McuxSDK`, a static library, which will be linked to `app` finally.
+Native `target_*` calls on `app` add application-only settings. The `mcux_add_*` helpers add sources/settings to `McuxSDK`. Both SDK-owned targets receive the required SDK compile settings; an executable `app` also receives final-link settings. These must not be forwarded to an unrelated host executable.
 
 If there is no special instruction, the app target will use default provided linker script by MCUXpresso SDK if it is an executable. If it doesn't satisfy your needs, then please add `CUSTOM_LINKER TRUE` in the `project` like the following and then add your own linker script.
 
@@ -63,9 +81,20 @@ CONFIG_MCUX_PRJSEG_module.board.pinmux_board_folder=y
 
 The `CONFIG_MCUX_PRJSEG_module.board.pinmux_board_folder=y` guarantee that the example is using board level pin_mux because default enabled is pin_mux located in project root.
 
-We provide a frdmmcxa346 hello_world `find_package(McuxSDK)` [example](../../_static/build_system/McuxSDK_CMake_package_freestanding_example.zip) for reference.
+The FRDM-MCXA346 hello_world [example download](../../_static/build_system/McuxSDK_CMake_package_freestanding_example.zip) selects the exact package under `SdkRootDirPath` without a registry export. With the normal SDK build prerequisites installed, set `ARMGCC_DIR` to the Arm GNU Toolchain directory containing `bin` and run from the example directory:
 
-for reference.
+```text
+cmake -S . -B build -G Ninja -DSdkRootDirPath=<absolute-sdk-root> -Dboard=frdmmcxa346 -DCONFIG_TOOLCHAIN=armgcc -DCMAKE_BUILD_TYPE=debug
+cmake --build build
+```
+
+Use `release` in a separate build directory for Release. The package output is `app.elf`. For an SDK workspace, the equivalent command is:
+
+```text
+west build -b frdmmcxa346 docs/develop/build_system/McuxSDK_CMake_package_freestanding_example --toolchain armgcc --config debug -d <new-build-directory> -p always
+```
+
+The source example is under `docs/develop/build_system/McuxSDK_CMake_package_freestanding_example`. Its `CMakeLists.txt` reads the selected SDK's version before an exact package lookup; keep the example sources and its `prj.conf` together when copying it.
 
 ### McuxSDK CMake Package Version
 
@@ -95,7 +124,7 @@ If you want to integrate the MCUXpresso SDK to your project by CMake find_packag
 
 ### Import manually
 
-The MCUXpresso SDK can also be integrated by adding cmake file manually. You need to load `${SdkRootDirPath}/cmake/extension/mcux.cmake` before project declaration, and load `${SdkRootDirPath}/CMakeLists.txt` after project declaration. For example:
+For an **SDK-managed application**, load `${SdkRootDirPath}/cmake/extension/mcux.cmake` before `project()` and the SDK root `CMakeLists.txt` afterwards. This invokes the SDK's project macro, including device/board/toolchain/Kconfig setup; it does not retain a native host-owned project. For the latter, use the [attach scheme](host_owned_integration.md).
 
 ```cmake
 cmake_minimum_required(VERSION 3.30.0)
@@ -120,14 +149,14 @@ mcux_add_include(
 )
 ```
 
-### Build the project
+### Build the SDK-managed project
 
 There are 2 ways to build the project:
 
 1. With cmake command
 
 ```bash
-  cmake -B ./build -G Ninja -Dboard=<board> -DCONF_FILE=<Absolute path to project folder>/prj.conf -DCMAKE_BUILD_TYPE=debug -DCONFIG_TOOLCHAIN=armgcc
+  cmake -S <application-path> -B ./build -G Ninja -DSdkRootDirPath=<absolute-sdk-root> -Dboard=<board> -DCONF_FILE=<absolute-path-to-prj.conf> -DCMAKE_BUILD_TYPE=debug -DCONFIG_TOOLCHAIN=armgcc
 
   ninja -C build
 ```
@@ -145,6 +174,10 @@ Build directory <A> is for application <B>, but source directory <C> was specifi
 ```
 
 > Currently GUI project and standalone project generation are not supported for other build system which uses McuxSDK CMake Package.
+
+### Host-owned library attachment
+
+To keep native `project()`, toolchain and final-link ownership, use `mcux_sdk_attach()` instead of the SDK project macro. The [Host-Owned CMake Integration](host_owned_integration.md) guide covers a runnable manual-selection example, device usage targets, optional Kconfig/exclusions, external providers and their current dependency limitations.
 
 ## Integrate Other CMake Build System
 

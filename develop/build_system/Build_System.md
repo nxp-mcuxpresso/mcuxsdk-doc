@@ -12,7 +12,7 @@ cmake_minimum_required(VERSION 3.30.0)
 include(${SdkRootDirPath}/cmake/extension/mcux.cmake)
 ## In mcux.cmake, build system does the following work
 # 1. Load used extension modules like python.cmake, ruby.cmake, sysbuild.cmake, etc
-# 2. Clean cached cmake compiler flags variable
+# 2. Initialize SDK flag state (legacy mode also clears cached global flags)
 # 3. Load toolchain.cmake
 # 4. Load board variable
 # 5. Load device variable
@@ -53,6 +53,20 @@ include(${SdkRootDirPath}/${board_root}/${board}/demo_apps/hello_world/reconfig.
 # Convert binary to bin format
 mcux_convert_binary(BINARY ${APPLICATION_BINARY_DIR}/${MCUX_SDK_PROJECT_NAME}.bin)
 ```
+
+## Compiler and linker flag ownership
+
+SDK settings use target-scoped flags by default (`MCUX_USE_TARGET_SCOPED_FLAGS=ON`). Existing `mcux_add_*` / `mcux_remove_*` calls and device/driver/component CMake descriptions keep their syntax. Ordered add/remove/replace operations are applied to SDK-owned targets rather than stored in shared `CMAKE_*_FLAGS` variables.
+
+- Full SDK builds own their application target and final link.
+- `find_package(McuxSDK)` creates the `McuxSDK` library and an SDK-managed `app` target. Both receive required SDK compile settings; an executable `app` also receives SDK final-link settings.
+- Host-owned basic/lite or `mcux_sdk_attach()` integration keeps final-image ownership with the host. SDK-private options must not be made PUBLIC merely to supply CPU/ABI requirements; share an explicit device/platform interface instead.
+
+In package/lite consumption, host base and per-configuration `CMAKE_<LANG>_FLAGS` and linker flags remain host-owned. Native CMake applies them normally; do not copy them into SDK option targets again. The full SDK-owned project path retains its existing cleanup of active configuration defaults.
+
+The temporary legacy comparison path is `MCUX_USE_TARGET_SCOPED_FLAGS=OFF`. Use a pristine build directory when switching modes; OFF is not a long-term workaround for a scoped-mode regression.
+
+See [SDK Integration](../sdk/integration.md) for package/manual entry points and [Host-Owned CMake Integration](../sdk/host_owned_integration.md) for the experimental attach API.
 
 ## Toolchains Support
 
