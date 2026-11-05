@@ -115,6 +115,38 @@ west doc html -t <module_name>
 
 Available module names and their included sources are defined in the [configuration file](/_cfg/user_config.yml). This approach includes only the specified module's documentation sources in the build process.
 
+#### Security Section Generation
+
+The Security section (`docs/security/`) has its own set of module targets. To build the
+entire Security section in one pass, use the `security` aggregate target:
+
+```bash
+west doc html -t security
+```
+
+Output is written to `docs/_build/html/security/index.html`.
+
+The section is organised into two groups, each of which has a group-level target as
+well as per-component targets:
+
+| Target | Content |
+|---|---|
+| `security` | Aggregate - the whole Security section |
+| | |
+| `sec_middleware` | **Middleware Security** - whole group |
+| `sec_mbedtls` | MbedTLS (TLS, X.509) |
+| `sec_tf_psa_crypto` | TF-PSA-Crypto (crypto core, PSA Crypto API) |
+| `sec_psa_driver` | PSA Crypto Driver (NXP) |
+| | |
+| `sec_platform` | **Platform Security** - whole group |
+| `sec_edgelock` | EdgeLock (ELS / ELE) |
+| `sec_crypto_drivers` | Security Drivers (crypto, RNG, key storage, tamper/integrity) |
+| `sec_secure_boot` | Secure Boot |
+
+> **Note:** Trusted Firmware-M is documented under Middleware and is built with the
+> separate `mid_tfm` target. That target pulls in the full upstream TF-M documentation
+> tree and is therefore considerably slower than the Security targets above.
+
 #### Board-Level Generation
 
 Generate documentation for a specific board:

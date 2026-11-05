@@ -40,6 +40,8 @@ external_contents:
 - root: docs
   pattern: middleware/index.rst
 - root: docs
+  pattern: security/index.rst
+- root: docs
   pattern: middleware/wireless/index.rst
 - root: docs
   pattern: middleware/multicore/*
@@ -284,19 +286,124 @@ modules:
       pattern: middleware/audio_voice/components/decoders/wav/doc/*.md
     - root: .
       pattern: middleware/audio_voice/components/zephyr/Kconfig
-  mid_mbedtls3x:
+  # --- Security section modules (docs/security/) ---
+  # Aggregate convenience target: builds the whole Security section at once.
+  security:
     default: true
     external_contents:
     - root: docs
-      pattern: middleware/mbedtls3x.rst
+      pattern: security/**/*.rst
     - root: docs
-      pattern: middleware/mbedtls3x/**/*.rst
+      pattern: security/**/*.md
+    # Upstream MbedTLS docs (TLS / X.509).
+    - root: .
+      pattern: middleware/mbedtls/docs/**/*.md
+    - root: .
+      pattern: middleware/mbedtls/docs/**/*.png
+    # Upstream TF-PSA-Crypto docs (crypto core, split out in MbedTLS 4.x).
+    - root: .
+      pattern: middleware/mbedtls/tf-psa-crypto/docs/**/*.md
+    - root: .
+      pattern: middleware/mbedtls/tf-psa-crypto/docs/**/*.png
+    # NXP PSA Crypto driver port layer readmes.
+    - root: .
+      pattern: components/psa_crypto_driver/*/*_readme.md
+    # EdgeLock firmware readmes.
+    - root: .
+      pattern: firmware/edgelock/**/*.md
+    # secure_storage middleware readme (PSA ITS implementation).
+    - root: .
+      pattern: middleware/secure_storage/README.md
+  # Runtime Security group: post-boot security guidance.
+  sec_runtime:
+    default: true
+    external_contents:
     - root: docs
-      pattern: middleware/mbedtls3x/**/*.md
+      pattern: security/index.rst
+    - root: docs
+      pattern: security/runtime/**/*.rst
+    # secure_storage middleware readme (PSA ITS implementation).
     - root: .
-      pattern: middleware/mbedtls3x/docs/**/*.md
+      pattern: middleware/secure_storage/README.md
+  # Middleware Security group: MbedTLS + TF-PSA-Crypto + NXP PSA Crypto driver.
+  sec_middleware:
+    default: true
+    external_contents:
+    - root: docs
+      pattern: security/index.rst
+    - root: docs
+      pattern: security/middleware_security/**/*.rst
+    - root: docs
+      pattern: security/middleware_security/**/*.md
     - root: .
-      pattern: middleware/mbedtls3x/docs/**/*.png
+      pattern: middleware/mbedtls/docs/**/*.md
+    - root: .
+      pattern: middleware/mbedtls/docs/**/*.png
+    - root: .
+      pattern: middleware/mbedtls/tf-psa-crypto/docs/**/*.md
+    - root: .
+      pattern: middleware/mbedtls/tf-psa-crypto/docs/**/*.png
+    - root: .
+      pattern: components/psa_crypto_driver/*/*_readme.md
+  sec_mbedtls:
+    default: true
+    external_contents:
+    - root: docs
+      pattern: security/middleware_security/mbedtls/**/*.rst
+    # Upstream MbedTLS docs (TLS / X.509).
+    - root: .
+      pattern: middleware/mbedtls/docs/**/*.md
+    - root: .
+      pattern: middleware/mbedtls/docs/**/*.png
+  sec_tf_psa_crypto:
+    default: true
+    external_contents:
+    - root: docs
+      pattern: security/middleware_security/tf_psa_crypto/**/*.rst
+    # Upstream TF-PSA-Crypto docs (crypto core, split out in MbedTLS 4.x).
+    - root: .
+      pattern: middleware/mbedtls/tf-psa-crypto/docs/**/*.md
+    - root: .
+      pattern: middleware/mbedtls/tf-psa-crypto/docs/**/*.png
+  sec_psa_driver:
+    default: true
+    external_contents:
+    - root: docs
+      pattern: security/middleware_security/psa_crypto_driver/**/*.rst
+    - root: docs
+      pattern: security/middleware_security/psa_crypto_driver/**/*.md
+    - root: .
+      pattern: components/psa_crypto_driver/*/*_readme.md
+  # Platform Security group: EdgeLock + crypto peripheral drivers + secure boot.
+  sec_platform:
+    default: true
+    external_contents:
+    - root: docs
+      pattern: security/index.rst
+    - root: docs
+      pattern: security/platform/**/*.rst
+    - root: docs
+      pattern: security/platform/**/*.md
+    - root: .
+      pattern: firmware/edgelock/**/*.md
+  sec_edgelock:
+    default: true
+    external_contents:
+    - root: docs
+      pattern: security/platform/edgelock/**/*.rst
+    - root: .
+      pattern: firmware/edgelock/**/*.md
+  # Security Drivers (crypto, RNG, key storage, tamper/integrity, MU).
+  sec_crypto_drivers:
+    default: true
+    external_contents:
+    - root: docs
+      pattern: security/platform/security_drivers/**/*.rst
+  sec_secure_boot:
+    default: true
+    external_contents:
+    - root: docs
+      pattern: security/platform/secure_boot/**/*.rst
   mid_tfm:
     default: true
     external_contents:

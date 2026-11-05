@@ -1,7 +1,7 @@
 .. _middleware-tfm:
 
-Trusted Firmware-M
-******************
+TF-M
+****
 
 .. toctree::
    :maxdepth: 1

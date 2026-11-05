@@ -120,3 +120,29 @@ html[data-theme="light"] {
     pre, blockquote { page-break-inside: avoid; }
     img { max-width: 100% !important; height: auto !important; }
 }
+
+
+/* Crypto HW Overview table */
+table.crypto-hw-table td,
+table.crypto-hw-table th {
+    vertical-align: middle;
+}
+/* Zebra striping does not work with merged (rowspan) cells, so turn it off
+   and separate the family groups with a stronger border instead. */
+table.crypto-hw-table tbody tr,
+table.crypto-hw-table tbody tr td {
+    background-color: transparent !important;
+}
+table.crypto-hw-table tbody tr:has(> td:first-child:nth-last-child(5)) > td {
+    border-top: 2px solid var(--pst-color-border, #c8c8c8);
+}
+/* Family cell: the first cell of a row that has all 5 columns. */
+table.crypto-hw-table td:first-child:nth-last-child(5) {
+    background-color: var(--pst-color-surface, #f3f4f5) !important;
+}
+table.crypto-hw-table td:first-child:nth-last-child(5),
+table.crypto-hw-table th:first-child {
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+}

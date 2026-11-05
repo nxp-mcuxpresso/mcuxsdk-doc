@@ -134,4 +134,4 @@ SD/MMC Card
 mbedTLS
 =======
 
-:ref:`middleware-mbedtls3x`
+:ref:`mbedtls`

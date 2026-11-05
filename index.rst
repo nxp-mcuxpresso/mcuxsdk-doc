@@ -63,6 +63,7 @@ SBOM file with license information. We provide a west extension :doc:`sbom_colle
    Drivers <drivers/index.rst>
    Examples <examples/index.rst>
    Middleware <middleware/index>
+   Security <security/index>
    RTOS <rtos/index>
    develop/build_system/index
    develop/sdk/index
