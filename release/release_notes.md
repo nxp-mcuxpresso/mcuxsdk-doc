@@ -23,11 +23,11 @@ The SDK integration changes for these components are described in "Fixes and mai
 
 ### MCUXpresso SDK security fixes
 
-- **USB RNDIS device class out-of-bounds read** — The remote network driver interface specification (RNDIS) device class driver has a missing bounds check on a host-controlled field. A malicious USB host can use it to read arbitrary memory from the connected device. Affected releases: up to **26.06.00-lts** and **26.09.00-pvw2**. This issue is fixed in **26.06.01 LTS** (USB stack 2.12.3) and **26.09.00** (USB stack 2.13.0).
+- **USB RNDIS device class out-of-bounds read** — CVE-2026-116487: The remote network driver interface specification (RNDIS) device class driver has a missing bounds check on a host-controlled field. A malicious USB host can use it to read arbitrary memory from the connected device. Affected releases: up to **26.06.00-lts** and **26.09.00-pvw2**. This issue is fixed in **26.06.01 LTS** (USB stack 2.12.3) and **26.09.00** (USB stack 2.13.0).
 
   *Acknowledgment: NXP would like to thank dread (d7ead) for the responsible disclosure.*
 
-- **USB host class driver heap buffer overflow** — Three USB host class drivers miss a bounds check on a device-controlled field. These drivers are video, audio, and communications device class (CDC). A malicious USB device can use it to trigger a heap buffer overflow. The overflow occurs when the device is plugged into an affected host. It can cause memory corruption and loss of device availability. Affected releases: up to **26.06.00-lts** and **26.09.00-pvw2**. This issue is fixed in **26.06.01 LTS** (USB stack 2.12.3) and **26.09.00** (USB stack 2.13.0).
+- **USB host class driver heap buffer overflow** — CVE-2026-116488: Three USB host class drivers miss a bounds check on a device-controlled field. These drivers are video, audio, and communications device class (CDC). A malicious USB device can use it to trigger a heap buffer overflow. The overflow occurs when the device is plugged into an affected host. It can cause memory corruption and loss of device availability. Affected releases: up to **26.06.00-lts** and **26.09.00-pvw2**. This issue is fixed in **26.06.01 LTS** (USB stack 2.12.3) and **26.09.00** (USB stack 2.13.0).
 
   *Acknowledgment: NXP would like to thank dread (d7ead) for the responsible disclosure.*
 
@@ -39,6 +39,14 @@ The SDK integration changes for these components are described in "Fixes and mai
 
   These checks prevent out-of-bounds access, integer overflow, and integer underflow on malformed USB or PD data.
 - **USB examples input validation** — Many USB examples carry private copies of class code. These copies now include the same validation as the USB stack. The affected examples include the `_lite` device examples, `usb_device_cdc_vnic_lite`, the MTP, DFU, printer, PHDC, HID, MSD, audio, and video host examples, and the PD examples. For example, the device firmware upgrade (DFU) examples now reject a download that exceeds `USB_DFU_APP_SIZE`. If your application is based on one of these examples, merge the updated example code.
+- **USB host PHDC manager example out-of-bounds write** — Fixed an out-of-bounds write vulnerability in the MCUXpresso SDK usb_host_phdc_manager example caused by insufficient validation of device-reported data lengths; resolved in **26.06.01-lts** and **26.12.00-pvw2**.
+
+  *Acknowledgment: NXP would like to thank Puda Zhao for the responsible disclosure.*
+
+- **USB host audio recorder example DMA out-of-bounds write** — Fixed a DMA out-of-bounds write vulnerability in the MCUXpresso SDK usb_host_audio_recorder example by clamping the USB descriptor-derived packet size to the stream buffer capacity; resolved in **26.06.01-lts** and **26.12.00-pvw1**.
+
+  *Acknowledgment: NXP would like to thank Puda Zhao for the responsible disclosure.*
+
 - **USB host Ethernet interface for lwIP** — The RNDIS and CDC Ethernet control model (ECM) network interfaces in `lwip` now validate device responses before use. The interfaces check the RNDIS `QUERY_CMPLT` header, frame offsets, the MAC address descriptor, and the device-reported MTU and maximum segment size. Received frames are now copied with `pbuf_take()`. This change prevents an overflow when a frame spans a chain of pool buffers.
 - **TrustZone non-secure callable veneers** — The TrustZone examples for Cortex-M33 devices now validate non-secure pointers with the Cortex-M Security Extensions (CMSE) function `cmse_check_address_range()` before use. The secure functions then copy the data into secure memory and use a fixed format string for output. This fix addresses a timing side channel, a time-of-check to time-of-use (TOCTOU) issue, and a format-string issue in the non-secure callable (NSC) veneers. The affected examples include `hello_world_s`, `secure_faults_s`, `secure_faults_trdc_s`, and `puf_v3_tzm_s`. The `rpmsg_lite_pingpong_tzm` example contains the same fix. The veneer API changed. See "Breaking changes".
 
