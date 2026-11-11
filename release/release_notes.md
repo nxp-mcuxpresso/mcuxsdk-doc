@@ -48,7 +48,19 @@ The SDK integration changes for these components are described in "Fixes and mai
   *Acknowledgment: NXP would like to thank Puda Zhao for the responsible disclosure.*
 
 - **USB host Ethernet interface for lwIP** — The RNDIS and CDC Ethernet control model (ECM) network interfaces in `lwip` now validate device responses before use. The interfaces check the RNDIS `QUERY_CMPLT` header, frame offsets, the MAC address descriptor, and the device-reported MTU and maximum segment size. Received frames are now copied with `pbuf_take()`. This change prevents an overflow when a frame spans a chain of pool buffers.
-- **TrustZone non-secure callable veneers** — The TrustZone examples for Cortex-M33 devices now validate non-secure pointers with the Cortex-M Security Extensions (CMSE) function `cmse_check_address_range()` before use. The secure functions then copy the data into secure memory and use a fixed format string for output. This fix addresses a timing side channel, a time-of-check to time-of-use (TOCTOU) issue, and a format-string issue in the non-secure callable (NSC) veneers. The affected examples include `hello_world_s`, `secure_faults_s`, `secure_faults_trdc_s`, and `puf_v3_tzm_s`. The `rpmsg_lite_pingpong_tzm` example contains the same fix. The veneer API changed. See "Breaking changes".
+
+
+- **TrustZone-M NSC veneer hardening** - CVE-2026-118785 : Improper handling of non-secure-world input in NSC veneer functions of NXP MCUXpresso SDK TrustZone-M examples (trustzone_examples), affecting versions through 26.06.00-lts and 26.09.00-pvw2, may allow a non-secure caller to supply unvalidated pointers or untrusted data, causing a timing side-channel, TOCTOU condition, or format-string misuse, potentially resulting in secure-world memory disclosure or denial of service. All software versions starting from 26.06.01-lts and 26.09.00 have fixed this issue.
+
+    *Acknowledgment: NXP would like to thank Tijs Bellefroid, Antonis Louka, Marton Bognar, and Jo Van Bulck (DistriNet, KU Leuven) for the responsible disclosure.*
+
+- **RPMsg-Lite TrustZone-M NSC veneer input validation** - CVE-2026-118786: Improper input validation in non-secure-callable (NSC) veneer functions of the NXP MCUXpresso SDK rpmsg-lite multicore example (multicore_examples/rpmsg_lite_pingpong_tzm) up to releases 26.06.00-lts and 26.09.00 may allow a non-secure caller to supply unvalidated pointers and size values, potentially resulting in disclosure of secure-world memory to the non-secure domain, or denial of service. All software versions starting from 26.06.01-lts and 26.12.00-pvw1 have fixed this issue.
+
+    *Acknowledgment: NXP would like to thank Tijs Bellefroid, Antonis Louka, Marton Bognar, and Jo Van Bulck (DistriNet, KU Leuven) for the responsible disclosure.*
+
+- **TF-M Initial Attestation SHA-384 Hash Label Correction** - Corrected a logic error in the TF-M Initial Attestation component that could cause valid SHA-384 measurement hashes to be rejected during attestation verification. The fix has been backported from upstream TF-M. The affected code path is disabled by default and is not used in standard NXP TF-M example applications.
+  
+    *Acknowledgment: NXP would like to thank Siril Ganjai and Ajesh Koyatan Chathoth for the responsible disclosure.*
 
 ## Release highlights
 
