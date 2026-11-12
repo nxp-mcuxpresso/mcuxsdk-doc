@@ -1,10 +1,10 @@
-# MCUXpresso SDK 26.12.00-pvw2 Release Notes
+# MCUXpresso SDK Release Notes
 
 ## Overview
 
 MCUXpresso SDK 26.12.00-pvw2 is Preview 2 of the December 2026 release. Previews give early access to new silicon and features under development. Previews are not at full release quality.
 
-Compared with the 26.09.00 baseline, this preview updates **74 sub-repositories**, adds **one component**, and removes **zero components**. The main areas of change are:
+Compared with the 26.09.00 baseline, this preview updates **74 subrepositories**, adds **one component**, and removes **zero components**. The main areas of change are:
 
 - **New silicon support:** FRDM-MCXC353 (MCXC352 and MCXC353), FRDM-RW610FML (RW610FML), RT1184 parts, and initial RTL3459 device support (Cortex-M55). Cortex-A53 core support for MIMX8ML8 and new MCXA package variants (QFN48 and WLCSP80) are also included.
 - **Security:** ELS PKC v6.0.0 and EdgeLock 2 GO (EL2GO) agent 6.5.2. ELS PKC and the Platform Security Architecture (PSA) Crypto driver add Module-Lattice-based Digital Signature Algorithm (ML-DSA) support.
@@ -12,7 +12,7 @@ Compared with the 26.09.00 baseline, this preview updates **74 sub-repositories*
 - **Graphics:** LVGL 9.4.0 → 9.6.0, VGLite 4.0.135, and the new FlexGPU driver for MIMXRT2660.
 - **RTOS:** FreeRTOS kernel 11.2.0 → 11.3.2.
 
-These notes are intentionally short for a preview. They cover only the repository changes and the bug fixes. For details of new features, enhancements, API changes, and other changes, see the commit history of each sub-repository at the pinned revisions. The complete release notes, including new features, enhancements, breaking changes, known issues, and toolchain support, are published with the 26.12.00 quarterly release.
+These notes are intentionally short for a preview. They cover only the repository changes and the bug fixes. For details of new features, enhancements, API changes, and other changes, see the commit history of each subrepository at the pinned revisions. The complete release notes, including new features, enhancements, breaking changes, known issues, and toolchain support, are published with the 26.12.00 quarterly release.
 
 ## Security updates
 
@@ -22,7 +22,7 @@ These notes are intentionally short for a preview. They cover only the repositor
 
 ### MCUXpresso SDK security fixes
 
-- **TrustZone-M examples** — The non-secure callable (NSC) veneers in the Cortex-M33 examples now validate and copy non-secure input before use. Two veneer functions have a changed signature. See Bug fixes, Fundamental.
+- **TrustZone-M examples** — The nonsecure callable (NSC) veneers in the Cortex-M33 examples now validate and copy non-secure input before use. Two veneer functions have a changed signature. See Bug fixes, Fundamental.
 - **ADC sensor adapter** — A handle that was too small allowed an out-of-bounds write. See Bug fixes, Fundamental.
 - **IEEE 802.15.4 FSCI** — A heap overflow in the beacon notify indication handler is fixed. See Bug fixes, Connectivity and wireless.
 - **USB stack and lwIP USB host ports** — USB 2.13.1 adds bounds checks and input validation against malformed host and device data. See Bug fixes, Connectivity and wireless.
@@ -67,7 +67,7 @@ The `core` repository adds a `west blobs` command for prebuilt binaries that are
 
 ### Fundamental
 
-- **TrustZone-M NSC veneers in Cortex-M33 examples (security)** — The veneers called `strnlen()` on a non-secure pointer before validating it. They also read the buffer again after validation, which allowed a time-of-check to time-of-use (TOCTOU) race. They passed untrusted strings as format arguments. The veneers now check the exact address range, copy the buffer into secure memory, and use `PRINTF("%s", ...)`. `DbgConsole_Printf_NSE()` now takes an explicit `size_t length` parameter. `StringCompare_NSE()` now takes `s1_len` and `s2_len`. Update your calls, or use the new `PRINTF_NSE()` and `STRCMP_NSE()` macros. The `rpmsg_lite_pingpong_tzm` example also range-checks and snapshots all non-secure inputs.
+- **TrustZone-M NSC veneers in Cortex-M33 examples (security)** — The veneers called `strnlen()` on a nonsecure pointer before validating it. They also read the buffer again after validation, which allowed a time-of-check to time-of-use (TOCTOU) race. They passed untrusted strings as format arguments. The veneers now check the exact address range, copy the buffer into secure memory, and use `PRINTF("%s", ...)`. `DbgConsole_Printf_NSE()` now takes an explicit `size_t length` parameter. `StringCompare_NSE()` now takes `s1_len` and `s2_len`. Update your calls, or use the new `PRINTF_NSE()` and `STRCMP_NSE()` macros. The `rpmsg_lite_pingpong_tzm` example also range-checks and snapshots all nonsecure inputs.
 - **ADC sensor adapter handle size (security)** — `HAL_ADC_SENSOR_HANDLE_SIZE` was 64 bytes, but `hal_adc_sensor_state_t` is up to 72 bytes on affected Cortex-M devices. `HAL_AdcSensorInit()` and `HAL_AdcSensorDeinit()` wrote past the handle. The handle size is now 80 bytes. `MCUX_BUILD_ASSERT` checks catch future growth at compile time.
 - **XSPI delay-locked loop (DLL) bypass mode** — The bypass-mode branch of `XSPI_UpdateDllValue()` never wrote `bypassModePara.enableHighFreq` to `DLLCR[FREQEN]`. The driver now writes the field.
 - **XSPI eDMA read transfers** — `XSPI_TransferEDMA()` read transfers completed short of the configured watermark on unoptimized builds. The function now clears the RX buffer and arms the enhanced direct memory access (eDMA) transfer before it issues the IP read command.
@@ -92,7 +92,7 @@ The `core` repository adds a `west blobs` command for prebuilt binaries that are
 - **Heap overflow in `mem_manager_light`** — In the tail-growth path of `MEM_BufferAllocateFromArea()`, the admission check ignored the word-alignment gap. The new tail block header landed up to three bytes past the area end. This occurs only when the heap start address and size are not word-aligned. The check now accounts for the gap. `MEM_ReinitRamBank()` also receives the inclusive end address that it expects.
 - **Timer handle size on 64-bit cores** — `HAL_TIMER_HANDLE_SIZE` was fixed to the 32-bit layout. Timer adapter handles that hold two pointers did not fit on 64-bit cores. The handle size now accounts for pointer width.
 - **Serial manager** — `irqNumber` was a `uint8_t`, so IRQ numbers above 255 were truncated. On i.MX RT2660, `COMM_USB0_IRQn` (304) became 48, and the USB interrupt never fired. The type is now wide enough. The serial manager also deletes the `timer_manager` task before its mutex, which avoids FreeRTOS assertion failures.
-- **Semihosting on MIMXRT700-EVK** — The debug probe bypasses the cache, but the semihosting parameter block and console buffer sat in write-back cached SRAM. The host read stale data, and the example printed no output. Both buffers are now in non-cacheable memory. On cached parts, callers of `SEMIHOST_Write()` and `SEMIHOST_Read()` must place their own writable buffers in non-cacheable memory.
+- **Semihosting on MIMXRT700-EVK** — The debug probe bypasses the cache, but the semihosting parameter block and console buffer sat in write-back cached SRAM. The host read stale data, and the example printed no output. Both buffers are now in noncacheable memory. On cached parts, callers of `SEMIHOST_Write()` and `SEMIHOST_Read()` must place their own writable buffers in noncacheable memory.
 - **USART DMA data loss** — An RX idle interrupt can precede a call to `USART_TransferAbortReceiveDMA()`. Data that arrived between `USART_TransferGetReceiveCountDMA()` and the abort was captured by DMA. Software sometimes did not read it. The driver now handles this window.
 - **ELE crypto SHA-256 context size** — `HASH_CTX_SIZE_SHA256` was changed to 216 by mistake. It is again 112.
 - **mflash on MIMXRT700** — Read commands used a data size of 4 bytes for RDSR, main Read, and Read ID. ERR052528 requires at least 8 bytes. The lookup table (LUT) operands in the `frdmimxrt700` and `mimxrt700evk` drivers are now `0x08`. The mflash layer that MCUboot uses also no longer hangs on `ERRSTAT.ARB_WIN`.
