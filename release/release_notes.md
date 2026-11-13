@@ -4,13 +4,14 @@
 
 MCUXpresso SDK 26.12.00-pvw2 is Preview 2 of the December 2026 release. Previews give early access to new silicon and features under development. Previews are not at full release quality.
 
-Compared with the 26.09.00 baseline, this preview updates **74 subrepositories**, adds **one component**, and removes **zero components**. The main areas of change are:
+Compared with the 26.09.00 baseline, this preview updates **74 subrepositories**, adds **1 component**, and removes **0 components**. The main areas of change are:
 
-- **New silicon support:** FRDM-MCXC353 (MCXC352 and MCXC353), FRDM-RW610FML (RW610FML), RT1184 parts, and initial RTL3459 device support (Cortex-M55). Cortex-A53 core support for MIMX8ML8 and new MCXA package variants (QFN48 and WLCSP80) are also included.
+- **New silicon support:** FRDM-MCXC353 (MCXC352 and MCXC353), FRDM-RW610FML, RT1184 parts, and initial RTL3459 device support (Cortex-M55). Cortex-A53 core support for MIMX8ML8 and new MCXA package variants (QFN48 and WLCSP80) are also included.
+
 - **Security:** ELS PKC v6.0.0 and EdgeLock 2 GO (EL2GO) agent 6.5.2. ELS PKC and the Platform Security Architecture (PSA) Crypto driver add Module-Lattice-based Digital Signature Algorithm (ML-DSA) support.
-- **Wireless:** Bluetooth LE Host 1.10.23 → 1.10.25, Connectivity Framework 7.4.3 → 7.5.2, and Wi-Fi driver v1.3.r49.p13. Firmware is updated to IW612 18.99.8.p172, IW416 16.92.21.p169, IW610 p172, RW610 p172, and SD8987 16.92.21.p156.4.
-- **Graphics:** LVGL 9.4.0 → 9.6.0, VGLite 4.0.135, and the new FlexGPU driver for MIMXRT2660.
-- **RTOS:** FreeRTOS kernel 11.2.0 → 11.3.2.
+- **Wireless:** Bluetooth LE Host 1.10.25, Connectivity Framework 7.5.2, and Wi-Fi driver v1.3.r49.p13. Firmware is updated to IW612 18.99.8.p172, IW416 16.92.21.p169, IW610 p172, RW610 p172, and SD8987 16.92.21.p156.4.
+- **Graphics:** LVGL 9.6.0, VGLite 4.0.135, and the new FlexGPU driver for MIMXRT2660.
+- **RTOS:** FreeRTOS kernel 11.3.2.
 
 These notes are intentionally short for a preview. They cover only the repository changes and the bug fixes. For details of new features, enhancements, API changes, and other changes, see the commit history of each subrepository at the pinned revisions. The complete release notes, including new features, enhancements, breaking changes, known issues, and toolchain support, are published with the 26.12.00 quarterly release.
 
@@ -18,7 +19,7 @@ These notes are intentionally short for a preview. They cover only the repositor
 
 ### Third-party security updates
 
-- **FreeRTOS kernel 11.2.0 → 11.3.2** — This update contains upstream security fixes. The upstream V11.3.1 release notes list an overflow validation in `SecureContext_AllocateContext` for the Armv8-M secure-side ports. See the official upstream release notes for [V11.3.0](https://github.com/FreeRTOS/FreeRTOS-Kernel/releases/tag/V11.3.0), [V11.3.1](https://github.com/FreeRTOS/FreeRTOS-Kernel/releases/tag/V11.3.1), and [V11.3.2](https://github.com/FreeRTOS/FreeRTOS-Kernel/releases/tag/V11.3.2) for detailed vulnerability information.
+- **FreeRTOS kernel 11.3.2** — This update contains upstream security fixes. The upstream V11.3.1 release notes list an overflow validation in `SecureContext_AllocateContext` for the Armv8-M secure-side ports. See the official upstream release notes for [V11.3.0](https://github.com/FreeRTOS/FreeRTOS-Kernel/releases/tag/V11.3.0), [V11.3.1](https://github.com/FreeRTOS/FreeRTOS-Kernel/releases/tag/V11.3.1), and [V11.3.2](https://github.com/FreeRTOS/FreeRTOS-Kernel/releases/tag/V11.3.2) for detailed vulnerability information.
 
 ### MCUXpresso SDK security fixes
 
@@ -109,6 +110,9 @@ The `core` repository adds a `west blobs` command for prebuilt binaries that are
   - USB Ethernet examples failed in `PHY_Init`. The PHY address was `0x02` instead of `0x04`. The TRXCLK roots ran at 250 MHz instead of 125 MHz.
   - XBAR INOUT pads defaulted to output direction and overrode external input signals.
 - **FRDM-MCXA577 USB Ethernet examples** — FRDM-MCXA577 A0 silicon has an ENET RMII receive issue (ERR053383). The CDC-VNIC and CDC-ECM examples printed a banner but did not send or receive. They now use the MII interface, and the MCX ENET adapter supports MII. The board needs an ENET solder-jumper rework, and the debug console moves to LPUART2.
+- **USB host PHDC manager example out-of-bounds write** — Fixed an out-of-bounds write vulnerability in the MCUXpresso SDK usb_host_phdc_manager example caused by insufficient validation of device-reported data lengths; resolved in **26.06.01-lts** and **26.12.00-pvw2**.
+
+  *Acknowledgment: NXP would like to thank Puda Zhao for the responsible disclosure.*
 - **Clock initialization order in examples** — The LIN follower example in `lin_stack` produced no output on FRDM-KW43 and FRDM-MCXW70. The TPM examples had a similar defect on MCXW70-LOC. In both cases, `CLOCK_EnableClock(kCLOCK_Fro_hf_div)` ran after the clock source selection. The TPM fix also notes that `CLOCK_SetIpSrcDiv()` polls for divider stability and needs a running source.
 - **FRDM-MCXN236 smartdma_camera_flexio_mculcd** — The display stayed blank. The FlexIO data, write, and read pins had a low drive strength and did not slew fast enough at 160 MHz baud. The drive strength is increased.
 - **MIMXRT1040-EVK SAI demo** — The demo hung after `Card inserted.` because the board SD1 select line (`GPIO1_IO18`) was never driven. The board initialization now drives it high.
