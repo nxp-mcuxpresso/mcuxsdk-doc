@@ -109,10 +109,11 @@ The `core` repository adds a `west blobs` command for prebuilt binaries that are
   - `sinc_adc` configured `PIO4_1` as `SINC1_MCLK0` (input) instead of `SINC1_MCLK_OUT0` (output).
   - USB Ethernet examples failed in `PHY_Init`. The PHY address was `0x02` instead of `0x04`. The TRXCLK roots ran at 250 MHz instead of 125 MHz.
   - XBAR INOUT pads defaulted to output direction and overrode external input signals.
-- **FRDM-MCXA577 USB Ethernet examples** — FRDM-MCXA577 A0 silicon has an ENET RMII receive issue (ERR053383). The CDC-VNIC and CDC-ECM examples printed a banner but did not send or receive. They now use the MII interface, and the MCX ENET adapter supports MII. The board needs an ENET solder-jumper rework, and the debug console moves to LPUART2.
 - **USB host PHDC manager example out-of-bounds write** — Fixed an out-of-bounds write vulnerability in the MCUXpresso SDK usb_host_phdc_manager example caused by insufficient validation of device-reported data lengths; resolved in **26.06.01-lts** and **26.12.00-pvw2**.
 
   *Acknowledgment: NXP would like to thank Puda Zhao for the responsible disclosure.*
+- **FRDM-MCXA577 USB Ethernet examples** — FRDM-MCXA577 A0 silicon has an ENET RMII receive issue (ERR053383). The CDC-VNIC and CDC-ECM examples printed a banner but did not send or receive. They now use the MII interface, and the MCX ENET adapter supports MII. The board needs an ENET solder-jumper rework, and the debug console moves to LPUART2.
+
 - **Clock initialization order in examples** — The LIN follower example in `lin_stack` produced no output on FRDM-KW43 and FRDM-MCXW70. The TPM examples had a similar defect on MCXW70-LOC. In both cases, `CLOCK_EnableClock(kCLOCK_Fro_hf_div)` ran after the clock source selection. The TPM fix also notes that `CLOCK_SetIpSrcDiv()` polls for divider stability and needs a running source.
 - **FRDM-MCXN236 smartdma_camera_flexio_mculcd** — The display stayed blank. The FlexIO data, write, and read pins had a low drive strength and did not slew fast enough at 160 MHz baud. The drive strength is increased.
 - **MIMXRT1040-EVK SAI demo** — The demo hung after `Card inserted.` because the board SD1 select line (`GPIO1_IO18`) was never driven. The board initialization now drives it high.
