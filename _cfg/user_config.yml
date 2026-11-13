@@ -587,6 +587,14 @@ modules:
     - root: .
       pattern: middleware/eiq/mpp/docs/*
     - root: .
+      pattern: examples/eiq_examples/mpp/*/readme.md
+    - root: .
+      pattern: examples/_boards/*/eiq_examples/mpp/board_readme.md
+    - root: .
+      pattern: middleware/eiq/mpp/Build.md
+    - root: .
+      pattern: middleware/eiq/mpp/README.md
+    - root: .
       pattern: middleware/eiq/executorch/docs/nxp/*
     - root: .
       pattern: middleware/eiq/executorch/docs/source/backends/nxp/nxp-kernel-selection.md
