@@ -1,6 +1,6 @@
 # MCUXpresso SDK : mcuxsdk-doc
 
-This repository contains the documentation source files and build infrastructure for MCUXpresso SDK. The repository also includes examples guidelines, middleware documentation, and so on. The documentation is built using [Sphinx](https://www.sphinx-doc.org/) with the [sphinx-rtd-theme](https://sphinx-rtd-theme.readthedocs.io/) theme and leverages the Zephyr project's documentation framework. The content is authored in the reStructuredText (.rst) and Markdown (.md) formats. The authored content is then processed by Sphinx to generate a standalone website and is deployed at [mcuxpresso.nxp.com](https://docs.mcuxpresso.nxp.com/mcuxsdk/latest/).
+This repository contains the documentation source files and build infrastructure for MCUXpresso SDK. The repository also includes examples guidelines, middleware documentation, and so on. The documentation is built using [Sphinx](https://www.sphinx-doc.org/) with the `mcux_book_theme` theme and leverages the Zephyr project's documentation framework. The content is authored in the reStructuredText (.rst) and Markdown (.md) formats. The authored content is then processed by Sphinx to generate a standalone website and is deployed at [mcuxpresso.nxp.com](https://docs.mcuxpresso.nxp.com/mcuxsdk/latest/).
 
 ## Architecture Overview
 
@@ -22,7 +22,7 @@ The primary entry point for the entire project is the manifest repository [mcuxs
 Before building documentation locally, ensure you have the following software installed:
 
 **Required Software:**
-- Python 3.8 or later
+- Python 3.12 or later (required by Sphinx 9.1)
 - pip package manager  
 - Doxygen 1.9.1 or later
 - Graphviz 2.40 or later
@@ -43,6 +43,9 @@ The setup process includes:
 ### Installing Dependencies
 
 #### Python Dependencies
+The Sphinx requirement tracks the 9.1 patch series (`>=9.1.0,<9.2.0`).
+Use Python 3.12 or later for both dependency installation and documentation builds.
+
 Navigate to the docs folder located at `${west_workspace}/mcuxsdk/docs`, then run the following command:
 ```bash
 pip install -r requirements.txt
@@ -187,7 +190,7 @@ mcuxsdk-doc/
 
 **Missing Dependencies:**
 - Ensure all system dependencies are installed according to your platform
-- Verify Python version compatibility (3.8 or later)
+- Verify Python version compatibility (3.12 or later)
 - Confirm that Doxygen and Graphviz are accessible from the command line
 
 **Build Performance Issues:**
