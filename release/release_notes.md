@@ -6,7 +6,7 @@ MCUXpresso SDK 26.12.00-pvw2 is Preview 2 of the December 2026 release. Previews
 
 Compared with the 26.09.00 baseline, this preview updates **74 subrepositories**, adds **1 component**, and removes **0 components**. The main areas of change are:
 
-- **New silicon support:** FRDM-MCXC353 (MCXC352 and MCXC353), FRDM-RW610FML, RT1184 parts, and initial RTL3459 device support (Cortex-M55). Cortex-A53 core support for MIMX8ML8 and new MCXA package variants (QFN48 and WLCSP80) are also included.
+- **New silicon support:** FRDM-MCXC353 (MCXC352 and MCXC353), FRDM-RW610FML (RW610FML), RT1184 parts, and initial RTL3459 device support (Cortex-M55). Cortex-A53 core support for MIMX8ML8 and new MCXA package variants (QFN48 and WLCSP80) are also included.
 
 - **Security:** ELS PKC v6.0.0 and EdgeLock 2 GO (EL2GO) agent 6.5.2. ELS PKC and the Platform Security Architecture (PSA) Crypto driver add Module-Lattice-based Digital Signature Algorithm (ML-DSA) support.
 - **Wireless:** Bluetooth LE Host 1.10.25, Connectivity Framework 7.5.2, and Wi-Fi driver v1.3.r49.p13. Firmware is updated to IW612 18.99.8.p172, IW416 16.92.21.p169, IW610 p172, RW610 p172, and SD8987 16.92.21.p156.4.
