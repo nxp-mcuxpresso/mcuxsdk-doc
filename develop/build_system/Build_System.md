@@ -451,6 +451,33 @@ Notes:
    )
    ```
 
+#### mcux_add_interface_macro
+
+Export explicit compile definitions from the existing target named by `MCUX_SDK_PROJECT_NAME` to its consumers:
+
+```cmake
+mcux_add_interface_macro(
+    FEATURE_ENABLED
+    FEATURE_VALUE=1
+    -DANOTHER_FEATURE=2
+    "SHARED_CONFIG_HEADER=\"shared_config.h\""
+)
+```
+
+- Pass one definition per argument, with or without a leading `-D`. Do not combine multiple definitions into one space-separated string.
+- Definitions use native CMake `INTERFACE` scope. Direct and indirect consumers receive them, but the target's own compilation and unrelated targets do not.
+- There are no `AS`, `CC`, `CX`, `TARGETS` or `TOOLCHAINS` filters. Native CMake compile-definition handling applies, not the SDK private macro add/remove/replace rules.
+- An INTERFACE library is supported without registering it for SDK-private compile flags. Only explicitly published definitions are exported; private SDK flags remain private.
+
+If SDK sources also need a definition, add it privately with `mcux_add_macro` as well:
+
+```cmake
+mcux_add_macro("SHARED_CRYPTO_CONFIG=1")
+mcux_add_interface_macro(SHARED_CRYPTO_CONFIG=1)
+```
+
+Keep configuration that affects public structure layouts consistent across SDK drivers, external middleware and applications.
+
 #### mcux_add_linker_symbol
 
 The CMake function `mcux_add_configuration` requires the complete toolchain setting. For linker macro setting, you have to add prefix for linker symbol. The prefix may be different for each linker. For example, `--config_def=` for iar, `--predefine=` for mdk. To be convenient to set linker symbol for all toolchains, `mcux_add_linker_symbol` is provided.

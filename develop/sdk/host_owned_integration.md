@@ -124,6 +124,19 @@ The header is preincluded for SDK compilation and for direct and indirect consum
 
 Version preinclude is exported without making SDK-private compiler flags, Kconfig preincludes or final-link policy PUBLIC. Unrelated targets and external providers that do not consume the SDK remain unaffected. Version generation is pure CMake and adds no Python requirement to manual/OFF mode. It is separate from component configuration-header generation, whose ON/OFF behavior is unchanged.
 
+## Consumer-visible configuration macros
+
+SDK headers may require selected configuration macros in external middleware or product code, for example when macros affect public crypto context layouts. In the SDK component's CMake description, use [`mcux_add_interface_macro()`](../build_system/Build_System.md) to publish these definitions from `MCUX_SDK_PROJECT_NAME`:
+
+```cmake
+mcux_add_macro("SHARED_CRYPTO_CONFIG=1")
+mcux_add_interface_macro(SHARED_CRYPTO_CONFIG=1)
+```
+
+The first call configures SDK compilation privately. The second exports the definition to direct and indirect consumers of the attached SDK library; it does not configure SDK compilation itself. Only explicitly exported definitions propagate, without exposing SDK-private compiler flags or affecting unrelated targets.
+
+All code sharing public structures must use compatible configuration. Exporting macros does not select components or resolve Kconfig dependency cycles; the manual/OFF and Kconfig/ON selection policies remain unchanged.
+
 ## External providers
 
 The host builds/acquires its dependency and publishes an existing CMake target. Bind an SDK adapter to it before attach:
