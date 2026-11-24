@@ -45,6 +45,9 @@ The setup process includes:
 #### Python Dependencies
 The Sphinx requirement tracks the 9.1 patch series (`>=9.1.0,<9.2.0`).
 Use Python 3.12 or later for both dependency installation and documentation builds.
+Sphinx 9.1 also requires `sphinx-tabs>=3.5.0` for compatibility with Docutils 0.22.
+Reinstall the requirements in existing build environments to upgrade older tabs
+extensions; otherwise HTML rendering can fail with `KeyError: 'backrefs'`.
 
 Navigate to the docs folder located at `${west_workspace}/mcuxsdk/docs`, then run the following command:
 ```bash
