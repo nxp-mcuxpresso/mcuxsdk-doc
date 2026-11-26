@@ -29,3 +29,7 @@ Both CMSIS‑DAP and J‑Link debugging interfaces are supported in the Keil IDE
 :heading-offset: 1
 ```
 
+```{include} ../topics/keil_flashloader.md
+:heading-offset: 1
+```
+
