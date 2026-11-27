@@ -713,6 +713,41 @@ Supported options for CodeWarrior are:
           connected_targets: ${core_id}
     ```
 
+- Debug Session Type
+
+    Choose a predefined debug session type or custom type for maximum flexibilitys. Configure it under `codewarrior.config.<configuration>` or `__common__`.
+    Supported values are `attach`, `connect`, `custom`, and `download`.
+
+    Example:
+
+    ```yaml
+    codewarrior:
+      config:
+        __common__:
+          debug_session_type: attach
+    ```
+    ![debug_session_type](./_doc/ide_option_codewarrior_debug_session_type.png)
+
+- Launch Group Name
+
+    Set `launch_group_name` under `codewarrior` to name the launch group file:
+    `<launch_group_name>_<primary-configuration>_<debugger>.launch`.
+    It requires `sharing-workspace` to identify the other projects and construct references to their debugger launch configurations.
+    Use a non-empty filename prefix without `\ / : * ? " < > |`.
+    Omitting the name disables launch group generation.
+
+    Example:
+
+    ```yaml
+    codewarrior:
+      sharing-workspace:
+        - ../../mu_polling_secondary_core/codewarrior/mu_polling_secondary_core_${SB_CONFIG_secondary_core_id}
+      launch_group_name: mu_polling_group
+    ```
+
+    Select the generated group under **Debug as > Debug Configurations > Launch Group**.
+    ![debug_session_type](./_doc/ide_option_codewarrior_launch_group.png)
+
 ### IDE Script Setting
 
 The IDE script is set in IDE.yml. To record a script in yml, you should set at least the following properties:
