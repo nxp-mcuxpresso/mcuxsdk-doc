@@ -27,6 +27,7 @@ This guide covers **all RT2660 debug scenarios**.
 05_emmc_boot.md
 07_blhost.md
 10_setup_iar.md
+11_setup_mdk.md 
 12_setup_gcc.md
 13_setup_ozone.md
 20_flow_unified_linkage_debug.md
@@ -41,6 +42,5 @@ HardwareAdaption/PSRAM_Configuration.md
 <!--
 Pages commented out (files retained, not shown in navigation):
   06_spsdk.md                        - Secure Provisioning Tool (SPSDK / SPT)
-  11_setup_mdk.md                    - Setup -- Keil MDK
 -->
 
