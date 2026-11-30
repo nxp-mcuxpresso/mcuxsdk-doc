@@ -17,9 +17,10 @@ to 100+ boards (e.g. hello_world has ~91). The standalone per-board readme files
 are removed from the (generated) source tree so they are not built as separate
 pages — collapsing the per-board flood.
 
-Merge key: every entry in the common readme's "Supported Boards" section,
+Merge key: every entry in the common readme's "Supported Boards" bullet list,
 with optional links to example_board_readme.md. Entries without links use the
 common instructions; missing linked files remain visible with a warning.
+Common content after the list, including disclaimers, remains outside the selector.
 Everything happens in the build src dir (DOCS_SRC_DIR);
 the original mcuxsdk/examples sources and the standalone SDK package are never
 touched.
@@ -266,10 +267,11 @@ def _merge_one(readme: Path, ex_root: Path, to_delete: set,
     if not m:
         return False, 0
     head = text[: m.start()].rstrip()
-    level = len(m.group(0).strip().split()[0])
-    end = next((heading.start() for heading in _HEADING.finditer(text, m.end())
-                if len(heading.group(1)) <= level), len(text))
-    section = text[m.end():end]
+    board_list = re.match(
+        r"(?:[ \t]*\n|[ \t]{0,3}(?:[-+*]|\d+[.)])[ \t]+[^\n]*(?:\n|\Z))*",
+        text[m.end():])
+    end = m.end() + board_list.end()
+    section = board_list.group()
     entries = _BOARD_ENTRY.findall(section)
     if not entries:
         return False, 0

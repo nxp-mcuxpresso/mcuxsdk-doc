@@ -151,6 +151,43 @@ class MergeReadmesTests(unittest.TestCase):
         self.assertIn(tail.strip(), text)
         self.assertEqual(text.count("{container} board-setup"), 1)
 
+    def test_cra_footer_after_board_list_is_preserved(self):
+        paragraph = (
+            "This code is provided by NXP for demonstration and illustrative "
+            "purposes only, to support evaluation and development using NXP "
+            "products. It is not a finished product and is not intended for "
+            "production use, commercial deployment, or incorporation into "
+            "end products without further validation and testing by the user."
+        )
+        self.board("frdmk22f")
+        for newline in ("\n", "\r\n"):
+            for ending in ("", "\n"):
+                with self.subTest(newline=newline, ending=ending):
+                    self.write([self.link("FRDM-K22F", "frdmk22f")],
+                               "\n" + paragraph + ending)
+                    original = self.readme.read_text(encoding="utf-8")
+                    self.readme.write_bytes(
+                        original.replace("\n", newline).encode("utf-8"))
+                    result, text = self.run_merge()
+                    self.assertEqual(result, (True, 1))
+                    self.assertEqual(text.count(paragraph), 1)
+                    self.assertLess(text.rindex("````"), text.index(paragraph))
+                    self.assertTrue(text.rstrip().endswith(paragraph))
+                    self.assertIn("Set JP1 to 1-2.", text)
+
+    def test_trailing_prose_links_are_not_board_entries(self):
+        board = self.board("frdmk22f")
+        other = self.board("lpcxpresso55s16", body="# Other setup\nNot a board entry.")
+        tail = ("\nAdditional documentation:\n- " +
+                self.link("LPCXpresso55S16", "lpcxpresso55s16") + "\n")
+        self.write([self.link("FRDM-K22F", "frdmk22f")], tail)
+        result, text = self.run_merge()
+        self.assertEqual(result, (True, 1))
+        self.assertEqual(self.deleted, {board.resolve()})
+        self.assertTrue(other.is_file())
+        self.assertIn(tail.strip(), text)
+        self.assertNotIn(":name: board-lpcxpresso55s16", text)
+
     def test_embedded_board_setup_follows_overview_before_common_instructions(self):
         self.board("frdmk22f")
         self.board("lpcxpresso55s16")
