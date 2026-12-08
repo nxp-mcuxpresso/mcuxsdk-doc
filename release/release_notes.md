@@ -1,56 +1,88 @@
-# MCUXpresso SDK Release Notes
+# MCUXpresso SDK 26.12.00 release notes
 
 ## Overview
 
-MCUXpresso SDK 26.12.00-pvw2 is Preview 2 of the December 2026 release. Previews give early access to new silicon and features under development. Previews are not at full release quality.
+MCUXpresso SDK 26.12.00 is the December 2026 quarterly release. It adds new silicon and boards, updates the Trusted Firmware-M (TF-M) integration, and moves more wireless examples to Mbed TLS 4.x. It also contains a broad set of input-validation fixes across drivers, middleware, and examples.
 
-Compared with the 26.09.00 baseline, this preview updates **74 subrepositories**, adds **1 component**, and removes **0 components**. The main areas of change are:
+This release spans **93 updated sub-repositories**, **3 newly added components**, and **0 removed components** relative to the 26.09.00 baseline. Key themes include:
 
-- **New silicon support:** FRDM-MCXC353 (MCXC352 and MCXC353), FRDM-RW610FML (RW610FML), RT1184 parts, and initial RTL3459 device support (Cortex-M55). Cortex-A53 core support for MIMX8ML8 and new MCXA package variants (QFN48 and WLCSP80) are also included.
-
-- **Security:** ELS PKC v6.0.0 and EdgeLock 2 GO (EL2GO) agent 6.5.2. ELS PKC and the Platform Security Architecture (PSA) Crypto driver add Module-Lattice-based Digital Signature Algorithm (ML-DSA) support.
-- **Wireless:** Bluetooth LE Host 1.10.25, Connectivity Framework 7.5.2, and Wi-Fi driver v1.3.r49.p13. Firmware is updated to IW612 18.99.8.p172, IW416 16.92.21.p169, IW610 p172, RW610 p172, and SD8987 16.92.21.p156.4.
-- **Graphics:** LVGL 9.6.0, VGLite 4.0.135, and the new FlexGPU driver for MIMXRT2660.
+- **New silicon support:** FRDM-MCXC353, FRDM-RW610FML, FRDM-IMX93W, new MCX A-series package options, i.MX 8M Plus Cortex-A53, and the full i.MX 943 part set.
+- **Security upgrades:** TF-M v2.3.1, EdgeLock 2GO agent 6.5.2, ELS PKC v6.0.0 with post-quantum cryptography (PQC), and RPMsg-Lite v5.6.0.
+- **Wireless:** Bluetooth LE Host 1.10.26, Connectivity Framework 7.5.3, Wi-Fi driver v1.3.r49.p15, and EdgeFast Open 1.1.0.
+- **ML and AI:** ExecuTorch 1.6.0, Neutron compiler 3.3.1, and MCU Vision Pipeline 4.5.0.
 - **RTOS:** FreeRTOS kernel 11.3.2.
-
-These notes are intentionally short for a preview. They cover only the repository changes and the bug fixes. For details of new features, enhancements, API changes, and other changes, see the commit history of each subrepository at the pinned revisions. The complete release notes, including new features, enhancements, breaking changes, known issues, and toolchain support, are published with the 26.12.00 quarterly release.
+- **Boot:** MCUboot 2.5.0.
+- **Toolchain:** MCUXpresso for VS Code v26.12.
 
 ## Security updates
 
 ### Third-party security updates
 
-- **FreeRTOS kernel 11.3.2** — This update contains upstream security fixes. The upstream V11.3.1 release notes list an overflow validation in `SecureContext_AllocateContext` for the Armv8-M secure-side ports. See the official upstream release notes for [V11.3.0](https://github.com/FreeRTOS/FreeRTOS-Kernel/releases/tag/V11.3.0), [V11.3.1](https://github.com/FreeRTOS/FreeRTOS-Kernel/releases/tag/V11.3.1), and [V11.3.2](https://github.com/FreeRTOS/FreeRTOS-Kernel/releases/tag/V11.3.2) for detailed vulnerability information.
+- **Trusted Firmware-M v2.1.4 → v2.3.1** — This update contains upstream security fixes. See [the official upstream release notes](https://github.com/TrustedFirmware-M/trusted-firmware-m/blob/TF-Mv2.3.1/docs/releases/2.3.1.rst) and [the TF-M security advisories](https://github.com/TrustedFirmware-M/trusted-firmware-m/tree/main/docs/security/security_advisories) for detailed vulnerability information.
 
 ### MCUXpresso SDK security fixes
 
-- **TrustZone-M examples** — The nonsecure callable (NSC) veneers in the Cortex-M33 examples now validate and copy non-secure input before use. Two veneer functions have a changed signature. See Bug fixes, Fundamental.
-- **ADC sensor adapter** — A handle that was too small allowed an out-of-bounds write. See Bug fixes, Fundamental.
-- **IEEE 802.15.4 FSCI** — A heap overflow in the beacon notify indication handler is fixed. See Bug fixes, Connectivity and wireless.
-- **USB stack and lwIP USB host ports** — USB 2.13.1 adds bounds checks and input validation against malformed host and device data. See Bug fixes, Connectivity and wireless.
-- **RPMsg-Lite** — The library now validates descriptor data that the peer core writes to shared memory. See Bug fixes, Multicore.
-- **Wi-Fi driver** — Missing bounds checks and a missing transition disable handling are fixed. See Bug fixes, Connectivity and wireless.
-- **Bluetooth LE forced re-pairing** — The KW47 sample applications now include an application-level mitigation for forced re-pairing. See Bug fixes, Connectivity and wireless.
-- **EL2GO agent** — The `nxp_iot_agent` repository includes fixes for vulnerabilities found in code scans. See Bug fixes, Security.
+- **RPMsg-Lite shared-memory handling (`CVE-2026-118787`)** — A time-of-check to time-of-use (TOCTOU) race condition can allow a compromised peer core to modify message-handling state in shared memory. This issue can cause out-of-bounds memory access, denial of service, or memory corruption on the receiving core. This issue is fixed in RPMsg-Lite v5.6.0, which is part of MCUXpresso SDK 26.12.00.
+
+  *Acknowledgment: NXP would like to thank dread (d7ead) for the responsible disclosure.*
+
+- **RPMsg-Lite virtqueue input validation (`CVE-2026-118788`)** — Improper input validation in the virtqueue handling can allow a compromised peer core to supply invalid shared-memory descriptor data. This issue can cause out-of-bounds memory access, denial of service, or code execution on the receiving core. This issue is fixed in RPMsg-Lite v5.6.0, which is part of MCUXpresso SDK 26.12.00.
+
+  *Acknowledgment: NXP would like to thank dread (d7ead) for the responsible disclosure.*
+
+- **TrustZone non-secure callable veneers** — Non-secure callable (NSC) veneers in the Cortex-M33 TrustZone examples used non-secure pointers without checks. This defect allowed confused-deputy and TOCTOU access to secure memory. The veneers now check, copy, and bound each pointer before use. The fix also covers `rpmsg_lite_pingpong_tzm`. If your secure application is based on these examples, apply the same pattern.
+- **TF-M NXP platform isolation** — Three NXP platform defects in TF-M are fixed:
+  - On MCX N and MCX A, an operator-precedence error in the AHB secure controller (AHBSC) flash rule marked too much flash as non-secure. On MCXN947 with 2 MB flash, 1536 kB was non-secure instead of 512 kB.
+  - On MCXW23, the secure and non-secure split was not 64 kB aligned. The last 32 kB of the secure image was non-secure.
+  - A failed session or PRNG initialization was reported as a loaded hardware unique key (HUK). The platform now checks the status and detects an unprovisioned key.
+- **USB stack 2.13.1 input validation** — The USB device class drivers (MTP, CCID, MSC, and CDC RNDIS) now validate host requests. The host hub driver validates hub descriptors and status. The USB PD stack and the PTN5110 driver bound chunked and extended messages and vendor-defined message (VDM) data-object counts. The USB Ethernet adapters validate frame length and ENET status.
+- **USB and lwIP example input validation** — USB device and host examples now validate all host- or device-supplied lengths, offsets, and descriptors. The lwIP USB CDC-ECM and RNDIS ports copy frames with `pbuf_take()` and clamp the device-reported MTU and segment size. The `enet_qos` port checks `tot_len` and no longer overflows the TX buffer with chained pbufs.
+- **IEEE 802.15.4 MAC** — A beacon with pending addresses overflowed a heap buffer by up to 70 bytes. The overflow occurred in the framework serial communication interface (FSCI) beacon notification. The allocation is now correct. Frames from short address `0x0000` no longer bypass the allowlist.
+- **Wi-Fi driver and supplicant** — The Wi-Fi driver adds bounds checks for the High Efficiency (HE) Capabilities information element (IE) and the RSN IE. It also checks the Rx A-MSDU buffer. It also fixes out-of-bounds `priv[]` access and a command-response race that corrupted the stack. In `wpa_supplicant-rtos`, `pbkdf2_sha1()` no longer writes 32 bytes into shorter caller buffers.
+- **Bluetooth LE pairing on MIMXRT2660-EVK** — The bring-up entropy source used an unseeded `rand()`. Two boards generated identical P-256 keys. EdgeFast Open now takes entropy from the EdgeLock Enclave (ELE) hardware TRNG.
+- **Bluetooth LE forced re-pairing** — Bluetooth LE Host applications now reject pairing or security requests that downgrade an existing bond. They report a forced re-pairing event to the intrusion detection system (IDS).
+- **Memory and handle overflows** — The following defects are fixed:
+  - The MCXN556S and MCXN947T ROM API context reserved 4 bytes where the ROM writes 512 bytes. `API_Init()` corrupted application data.
+  - `HAL_TIMER_HANDLE_SIZE` was too small on 64-bit cores.
+  - The ADC sensor adapter handle was smaller than its state structure.
+  - The memory manager admission check in `MEM_BufferAllocateFromArea` allowed a heap overflow.
+- **Crypto drivers** — The SGI PSA driver now honors `PSA_ALG_TRUNCATED_MAC` and no longer writes past the MAC output buffer. The HSEB driver adds a `cipher_update` bounds check and key bit-size validation.
+- **Filesystem and graphics middleware** — littlefs `mflash` address checks now run in release builds and return `LFS_ERR_INVAL`. FatFs ioctl handlers check ranges and NULL pointers. OpenVG `vgGetImageSubData()` no longer overflows the destination buffer.
+
+## Release highlights
+
+1. **Trusted Firmware-M v2.3.1** — TF-M moves from v2.1.4 to v2.3.1, with PSA Arch Tests v1.6 (Crypto API 1.1.0). TF-M is enabled on FRDM-RW610FML, FRDM-MCXN947T, FRDM-IMXRT700, and FRDM-KW43. TF-M non-secure applications can now use Mbed TLS 4.x and TF-PSA-Crypto. See Breaking changes for the renamed accelerator configuration file.
+2. **Prebuilt binaries outside the source trees** — The new `west blobs` command manages SDK prebuilt binaries in separate blob repositories. Several repositories, including `ethermind`, `mcuboot_opensource`, and parts of the device repositories, now fetch binaries pinned to a commit. Run `west blobs fetch` after `west update`.
+3. **Post-quantum and new cryptography** — ELS PKC v6.0.0 adds the module-lattice-based digital signature algorithm (ML-DSA) addon on i.MX RT700 and RW61x. The PSA crypto driver adds ML-DSA and SPAKE2+. New examples cover ML-DSA, SPAKE2+, and persistent opaque keys on many boards.
+4. **Wireless examples on Mbed TLS 4.x** — EdgeFast Open, `wpa_supplicant-rtos`, and the Wi-Fi and coexistence examples now use Mbed TLS 4.x with TF-PSA-Crypto. See Breaking changes for the configuration migration.
+5. **Bluetooth LE Channel Sounding** — Channel Sounding (CS) adds amplitude-modulation attack detection, a unified CS sniffing API, and inline PCT transfer (IPT) on KW47.
+6. **EdgeFast Open 1.1.0** — EdgeFast Open is resynchronized with Zephyr v4.5. It adds the Bluetooth Classic HID Device, HID Host, OPP, FTP, and BIP profiles. About 37 examples are ported to MIMXRT2660-EVK.
+7. **ExecuTorch 1.6.0 and Neutron 3.3.1** — ExecuTorch moves from 1.4.1 to 1.6.0. The NXP backend, TensorFlow Lite Micro, and the MCU Vision Pipeline models use the Neutron compiler 3.3.1.
+8. **MIMXRT2660-EVK enablement** — MIMXRT2660-EVK gets power APIs and the FlexGPU driver. New examples cover VGLite, MCU Vision Pipeline cameras, USB low power, and Maestro audio.
+9. **IAR project generation by version** — The `--toolchain-version` option generates IAR Embedded Workbench projects for versions 9.10 to 9.70 and 10.10.
+10. **Multicore console sharing** — The new `serial_mux` component and the `fsl_adapter_muxuart` adapter let several cores share one physical UART. The `console_mux` demo shows this feature on the i.MX 943 EVK.
 
 ## Manifest and repository changes
 
 ### Summary
 
-The counts cover public repositories only. The baseline contains 112 public repositories. Internal-only repositories are not counted.
+The counts cover the public repositories in the SDK manifest.
 
 | Category  | Count |
 |-----------|------:|
-| Changed   | 74    |
-| Unchanged | 38    |
-| Added     | 1     |
+| Changed   | 93    |
+| Unchanged | 19    |
+| Added     | 3     |
 | Removed   | 0     |
-| Total     | 113   |
+| Total     | 115   |
 
 ### Added repositories
 
 | Repository | Functional area | Description |
 |------------|-----------------|-------------|
-| `flexgpu`  | ML, DSP, and multimedia | FlexGPU driver library. It enables VGLite graphics on MIMXRT2660 and is used by the new `vglite_examples` for that board. |
+| `els_pkc_pqc` | Security | PQC addon for the ELS PKC library. It now holds the ML-DSA addon that was previously inside `els_pkc`, at `components/els_pkc/pqc`. |
+| `flexgpu` | ML, DSP, and multimedia | FlexGPU driver library. It provides the GPU backend for VGLite and the MCU Vision Pipeline on MIMXRT2660-EVK. |
+| `lldpd` | Connectivity and wireless | Link Layer Discovery Protocol (LLDP) daemon. It is used by the new LLDP example for FRDM-IMXRT1186. |
 
 ### Removed repositories
 
@@ -58,9 +90,161 @@ No repositories were removed in this release.
 
 ### How to update the workspace
 
-To move an existing workspace to this preview, check out the `release/26.12.00-pvw2` branch of `mcuxsdk-manifests`. Then run `west update`. The `west update` command is unchanged. The command fetches the new `flexgpu` project.
+1. Set the manifest revision of your workspace to the 26.12.00 release.
+2. Run `west update` to check out the new revisions and the added repositories.
+3. Run `west blobs fetch` to download the prebuilt binaries that moved to blob repositories.
+4. Regenerate your projects with `west build -p always` if a build directory was created with another toolchain.
 
-The `core` repository adds a `west blobs` command for prebuilt binaries that are kept outside the SDK tree. The `mcuboot_opensource` repository no longer carries committed binaries. The binaries moved to the `mcuxsdk-mcuboot-blobs` repository. Use `west blobs fetch` to fetch prebuilt binaries.
+---
+
+## What is new
+
+### New features
+
+#### Fundamental
+
+- **`west blobs` command** — The command keeps SDK prebuilt binaries out of the source trees. It supports `fetch`, `scan`, `regen`, `update`, `stamp`, and `check`. A failed fetch lists each blob with its URL, revision, and reason.
+- **Kconfig control of image output** — `MCUX_BUILD_OUTPUT_HEX` (default `y`) and `MCUX_BUILD_OUTPUT_BIN` (default `n`) select the converted images after a build. Runners fall back to the ELF file.
+- **Common `--gdb-init` runner option** — `west debug` and `west attach` can pass extra GDB commands to the J-Link and LinkServer runners.
+- **Compile-time assertions** — `fsl_common.h` adds `MCUX_BUILD_ASSERT(cond, msg)` and `MCUX_CONCAT`. The HAL adapters now check handle sizes at build time.
+- **New DSC drivers** — The release adds SARADC, DualADC, TRO, and HSCMP drivers, plus SPC and I3C ports for MC56F85000. The I3C driver supports eDMA. Each driver has an example.
+- **I3C message mode with DMA** — I3C adds SDR and DDR message-mode transfers with DMA and a board-to-board example.
+- **Driver API additions** — New APIs include:
+  - GPIO pin callbacks: `GPIO_CreateHandle`, `GPIO_SetPinCallback`, and `GPIO_ClearPinCallback`.
+  - `FREQME_DeInit`, `FLEXCAN_SetFreezeMode`, `FLEXIO_EnableTimerStatusDMA`, and `LCDIF_Stop`.
+  - MIPI DSI command mode and multiple instances.
+  - `PWM_SetTriggerStretchPrescaler`, `SPC_EnableRegulators`, and `SPC_DisableRegulators`.
+- **EdgeLock fast crypto engine** — The `v2x_fce` driver for i.MX 943 supports AES-GCM, AES-CBC, HMAC, and SHA-256, SHA-384, and SHA-512. Examples and a benchmark are included.
+- **ELE S100 crypto** — The ELE S100 support adds multipart AEAD, ChaCha20-Poly1305, and ECDH.
+- **New components** — The release adds `datetime` calendar helpers, `SCMI_StatusToString()`, and a CMSIS USB device driver for EHCI.
+- **New TrustZone examples** — `hello_world`, `secure_faults_trdc`, and `mcx_secure_gpio` TrustZone examples are added for MIMXRT2660-EVK, FRDM-IMXRT1186, and EVK-MIMXRT1180.
+- **Other new examples** — New examples include:
+  - LLDP on FRDM-IMXRT1186.
+  - `freertos_hello` on `evkmimx8mp` for Cortex-A53.
+  - `scmi_bbm` on i.MX 943.
+  - MCUboot boot-time measurement.
+  - A PHD phase-detect example.
+
+#### Device support
+
+- **i.MX 8M Plus Cortex-A53** — Device files for MIMX8ML8 Cortex-A53 are added, with a DDR linker script.
+- **i.MX 943** — The release adds Keil MDK support for the Cortex-M33 and Cortex-M7 cores, USDHC1 to USDHC3, and the `serial_mux` UART adapter.
+- **MIMXRT2660 power and clock APIs** — `POWER_Init`, `POWER_EnterRunMode`, `POWER_EnterLowPowerMode`, and `POWER_SetMemoryLowPowerMode` are added. The clock driver adds FRO tuner APIs and SXOSC options. The `fsl_reset` driver is added.
+- **RT1184 flashloader** — A flashloader for the RT1184 internal flash is added.
+- **KW43 and MCXW70** — The ROM API driver 1.1.0 adds `FLASH_GetVersion()` and SB4 loader interfaces. KW43 gets multicore support and `RTE_Device.h` templates for CMSIS-Driver examples.
+
+#### Security
+
+- **ML-DSA and SPAKE2+** — ELS PKC v6.0.0 and the PSA crypto driver add ML-DSA sign, verify, import, and export. SGI PKC and the PSA wrappers add SPAKE2+.
+- **Bluetooth LE Advanced Secure Mode key derivation** — The PSA crypto driver adds the Bluetooth LE F5 and NXP ESK vendor key derivation functions. It also adds SGI built-in root keys.
+- **Opaque keys** — The PSA crypto driver adds HSEB opaque AES ciphers and CAAM opaque MAC keys with RFC 3394 key export.
+- **EdgeLock 2GO** — The EdgeLock 2GO agent moves to 6.5.2 and runs on TF-M 2.3. EdgeLock 2GO provisioning firmware v2.3.0 (MCX N) and v2.1.0 (RW61x) are added.
+
+#### Connectivity and wireless
+
+- **Channel Sounding attack detection** — Enable it with `MCUX_COMPONENT_middleware.wireless.hadm_attack_detection` and provide IQ buffers with `Controller_SetAttackDetectionBuffer()`.
+- **Unified Channel Sounding sniffing** — The regular CS API and the CS sniffing API are now one API. A new API sets the link-layer CS context by connection handle.
+- **Connection event RSSI monitoring** — The Bluetooth LE Host and applications support the CE RSSI Monitoring HCI command.
+- **Device manager service** — The `DEVMGR_*` APIs read and write the Bluetooth device address and the IEEE 802.15.4 address. They also access the 32 MHz and 32 kHz trims. See Breaking changes.
+- **Dynamic log service** — The Connectivity Framework adds `services/DBG/logging` with a producer, an extractor, and a host parser.
+- **IEEE 802.15.4 MAC on the KW43 and MCXW70 NBU** — The MAC can now run on the narrowband unit (NBU).
+- **Extended MCPS-DATA.confirm** — The `gMcpsDataCnfExt_c` message reports `txRetries`. Enable it with PIB `gMPibDataCnfExtended_c`.
+- **Wi-Fi security** — The embedded supplicant supports SSID protection and Transition Disable. After Transition Disable, the device does not reconnect to a WPA3 AP that downgrades to WPA2.
+- **Wi-Fi in-band reset** — The driver handles the firmware `EVENT_IN_BAND_RESET` event and recovers with an asynchronous reset.
+- **EdgeFast Open Bluetooth Classic** — New HID Device, HID Host, OPP, FTP, and BIP profiles are added, with a `hid_device_mouse` example.
+- **EtherCAT cable redundancy** — SOEM adds a primary and a secondary port and NETC switch support. SOEM examples on i.MX 943 add cable redundancy.
+
+#### ML, DSP, and multimedia
+
+- **MCU Vision Pipeline 4.5.0 on MIMXRT2660-EVK** — Camera view, person detection, and MobileNet examples are added. They use the OV5640 camera, the RK055 display, and the FlexGPU graphics backend.
+- **VGLite 4.0.135** — The driver adds new blend factors, decompression formats, an ROI mask, and new pixel formats. VGLite is also available as a Zephyr module.
+- **Audio libraries for Cortex-M85** — AAC, FLAC, MP3, WAV, and SSRC libraries are added for Cortex-M85. Maestro can select these elements.
+
+#### Multicore
+
+- **RPMsg-Lite remote buffer validation** — The `RL_VALIDATE_REMOTE_BUFFER_WINDOW` option validates buffer windows on the remote side. It is disabled by default.
+
+#### Motor control
+
+- **Zephyr support** — Motor control and RTCESL add initial Zephyr support.
+- **Cortex-M85 libraries** — The MCAA headers and libraries are updated for Cortex-M85.
+
+#### Safety
+
+- **IEC 60730 analog input test on Zephyr** — The analog input test supports LPADC and ADC12 on several FRDM-MCX and LPC55S boards. FRDM-MCXW71 and FRDM-MCXW72 support all tests.
+
+### New platform and device support
+
+| Device or board | Family | Notes |
+|----------------|--------|-------|
+| FRDM-MCXC353 (MCXC352, MCXC353) | MCX C-series | New board. Device support is now public. |
+| FRDM-RW610FML (RW610FMLA2AI) | Wireless | New board. EdgeFast Open, TF-M, MCUboot serial recovery, and encrypted XIP are enabled. |
+| FRDM-IMX93W | i.MX | Replaces `mcimx93wevk`. See Breaking changes. |
+| MCXA286, MCXA287, MCXA456, MCXA457, MCXA536, MCXA537, MCXA566, MCXA567 | MCX A-series | New QFN48 package parts. |
+| MCXA286VAPR, MCXA287VAPR, MCXA577VAPR | MCX A-series | New WLCSP80 package parts. |
+| MCXC454 | MCX C-series | Device header added. |
+| RT1184 and new RT1170 parts | i.MX RT | New part numbers and an RT1184 internal-flash flashloader. |
+| i.MX 943 Rev. 4 parts | i.MX | The release covers all 134 Rev. 4 parts and removes 18 obsolete parts. |
+| MIMX8ML8 Cortex-A53 | i.MX | Cortex-A53 device support on `evkmimx8mp`. |
+| MC56F85000, MC56F85857 | DSC | New drivers and examples. |
+
+---
+
+## Enhancements
+
+### Fundamental
+
+- **LVGL 9.6.0 in examples** — The examples use LVGL 9.6.0. The stack size is now set with `mcux_add_linker_symbol`, so the setting applies to all IDEs.
+- **Default Wi-Fi modules** — Many i.MX RT and MCX N boards now default to IW61x or IW610 modules (Murata 2EL or 2LL) instead of IW416.
+- **ENET QoS errata** — The driver handles ERR050707, ERR050597, ERR051222, and ERR050595 (driver 2.7.8).
+- **LLC maintenance** — `LLC_RunMaintenance()` waits for idle before and after each operation. Full cache flushes no longer time out.
+- **PMU trim protection** — `PMU_ConfigBodyBias()` no longer overwrites ROM-owned trim values. The Kconfig option `PMU_DRIVER_UPDATE_TRIM_VALUE` (default `n`) controls the override.
+- **Restricted repositories** — `bifrost` masks restricted repositories by default.
+- **Documentation tools** — The documentation build requires Sphinx 9.1, sphinx-tabs 3.5.0 or later, and Python 3.12.
+
+### Device support
+
+- **ROM API FFR definitions for MCXN556S** — The CFPA and CMPA structures now match the IFR0 map, so you can access fields by name.
+- **`RTE_Device.h` templates** — Templates are added for 30 MCX devices. This change fixes CMake errors with `CONFIG_MCUX_COMPONENT_device.RTE`.
+- **Header updates** — Headers are updated for MCXA577, i.MX 93W, i.MX RT1150, RT1170, RT1180, RT700, and MIMXRT2660.
+
+### Security
+
+- **TF-PSA-Crypto driver dispatch** — The ELS PKC and SGI opaque driver dispatch is complete in the TF-PSA-Crypto wrappers.
+- **ELE S100 PSA driver** — The ELE S400 PSA driver also supports S100. The driver is selected automatically when Mbed TLS or TF-PSA-Crypto is used.
+
+### Connectivity and wireless
+
+- **Wi-Fi bandwidth reporting** — The driver reports the real bandwidth capabilities to the supplicant. 802.11ax can be enabled without 802.11ac.
+- **Wi-Fi antenna gain resolution** — The external antenna gain now uses 0.25 dB steps. See Breaking changes.
+- **Wi-Fi power tables and roaming** — IW610 and RW610 add a worldwide default power table. Roaming uses DHCP INIT-REBOOT.
+- **Wi-Fi SDIO read retry** — The SDIO read path retries with IO_ABORT and CMD53 recovery.
+- **KW43 and MCXW70 low power** — The low-power platform is enabled, and controller low power is on by default.
+- **lwIP 2.2.2_rev4** — An IPv6 node with `LWIP_IPV6_FORWARD=1` now sets the Router flag in Neighbor Advertisements.
+- **MCX ENET adapter MII** — The USB Ethernet adapter supports MII through `EXAMPLE_PHY_INTERFACE_MII`.
+
+### ML, DSP, and multimedia
+
+- **TensorFlow Lite Micro hooks** — The copy and wait functions are weak symbols. Applications can override them, for example with an eDMA copy.
+- **FLAC decoder** — The decoder uses libFLAC 1.5.0 with a caller-provided memory arena instead of `malloc`.
+- **VGLite state cache** — VGLite caches register states and batches register writes.
+
+### RTOS
+
+- **FreeRTOS kernel 11.2.0 → 11.3.2** — The NXP kernel port adopts upstream 11.3.2. See [the FreeRTOS kernel V11.3.2 release notes](https://github.com/FreeRTOS/FreeRTOS-Kernel/releases/tag/V11.3.2).
+
+### Boot
+
+- **MCUboot 2.4.0 → 2.5.0** — The NXP fork merges upstream MCUboot 2.5.0. See [the MCUboot v2.5.0 release notes](https://github.com/mcu-tools/mcuboot/releases/tag/v2.5.0). The fork adds `CONFIG_BOOT_PUBKEY_FILE`, boot-time measurement, and encrypted XIP on MCXN236.
+- **MIMXRT2660 flashloader** — The flashloader supports MIMXRT2660 with SPI ISP.
+
+### Multicore
+
+- **MCMGR v5.4.0** — `MCMGR_TriggerEventForce()` queues events instead of overwriting unread events. This change fixes late wake-up events on KW43.
+
+### Motor control
+
+- **Motor identification estimators** — EstimBJ detects AC speed estimation runaway. EstimRL uses the actual DC bus voltage.
 
 ---
 
@@ -68,163 +252,168 @@ The `core` repository adds a `west blobs` command for prebuilt binaries that are
 
 ### Fundamental
 
-- **TrustZone-M NSC veneers in Cortex-M33 examples (security)** — The veneers called `strnlen()` on a nonsecure pointer before validating it. They also read the buffer again after validation, which allowed a time-of-check to time-of-use (TOCTOU) race. They passed untrusted strings as format arguments. The veneers now check the exact address range, copy the buffer into secure memory, and use `PRINTF("%s", ...)`. `DbgConsole_Printf_NSE()` now takes an explicit `size_t length` parameter. `StringCompare_NSE()` now takes `s1_len` and `s2_len`. Update your calls, or use the new `PRINTF_NSE()` and `STRCMP_NSE()` macros. The `rpmsg_lite_pingpong_tzm` example also range-checks and snapshots all nonsecure inputs.
-- **ADC sensor adapter handle size (security)** — `HAL_ADC_SENSOR_HANDLE_SIZE` was 64 bytes, but `hal_adc_sensor_state_t` is up to 72 bytes on affected Cortex-M devices. `HAL_AdcSensorInit()` and `HAL_AdcSensorDeinit()` wrote past the handle. The handle size is now 80 bytes. `MCUX_BUILD_ASSERT` checks catch future growth at compile time.
-- **XSPI delay-locked loop (DLL) bypass mode** — The bypass-mode branch of `XSPI_UpdateDllValue()` never wrote `bypassModePara.enableHighFreq` to `DLLCR[FREQEN]`. The driver now writes the field.
-- **XSPI eDMA read transfers** — `XSPI_TransferEDMA()` read transfers completed short of the configured watermark on unoptimized builds. The function now clears the RX buffer and arms the enhanced direct memory access (eDMA) transfer before it issues the IP read command.
-- **eDMA channel links on 64-channel eDMA4 and eDMA5** — The `LINKCH` and `MAJORLINKCH` fields were 5 bits wide. They did not address channels 32 to 63. The fields are now 6 bits wide. The driver version is 2.10.15.
-- **GPIO interrupt flag clearing** — The interrupt handler ran twice after a flag clear. `GPIO_GpioClearInterruptFlags()` and `GPIO_PinClearInterruptFlag()` now perform a dummy read before the write-1-to-clear access, as the chip reference manual requires. The driver version is 2.9.1.
-- **LPADC gain calibration** — On SoCs with `CTRL[CALOFSMODE]`, `LPADC_FinishAutoCalibration()` skipped the gain correction when `GCC[GAIN_CAL]` was non-negative. `GCR[GCALR]` stayed unwritten. The correction now applies for both signs.
-- **SPC Core LDO drive strength** — `SPC_SetActiveModeCoreLDORegulatorConfig()` did not restore `ACTIVE_CFG[CORELDO_VDD_DS]` to normal when switching from low to normal drive strength, but still returned success. The function now restores the value and checks the voltage level. `SPC_SetLowPowerModeCoreLDORegulatorConfig()` no longer compares against a stale `LP_CFG` value that survives software resets. The driver version is 2.10.1.
-- **SCTimer edge-aligned PWM** — A channel at 0 % duty cycle produced a one-tick output glitch every period. In addition, a non-zero duty cycle stayed inactive for the whole first period. Both cases now behave as configured.
-- **FlexCAN bus-off recovery (ERR009595)** — In the ERR009595 bus-off path, `FLEXCAN_EnterFreezeMode()` restored the saved `MCR` value with `HALT=0` and left Freeze mode early. The fix prevents the early exit. The path no longer backs up `IMASK2`.
-- **SAI receive FIFO combine mode in eDMA configuration** — `SAI_TransferRxSetConfigEDMA()` documented and asserted the transmit enum `kSAI_FifoCombineModeEnabledOnRead`. `RCR4.FCOMB` and `TCR4.FCOMB` encode the same value with opposite meaning. The receive path now uses the receive encoding.
-- **SDMA SPBA instance count** — `SDMA_IsPeripheralInSPBA()` used the fixed `FSL_FEATURE_SOC_SPBA_COUNT`. That count does not match SoCs that declare `SPBA_BASE_PTRS` as a 1-based array. The function now derives the count from the array size.
-- **Last-level cache (LLC) maintenance on MIMXRT2660-EVK** — `LLC_CleanInvalidateCache()` returned `kStatus_Timeout` during normal progress, because the fixed 1000-iteration poll budget was smaller than a whole-cache flush. The budget is now derived from the way and set counts. The Kconfig option `LLC_MAINTENANCE_TIMEOUT` overrides it. `LLC_RunMaintenance()` also waits for idle before and after an operation.
-- **PMU body-bias trim on MIMXRT2660** — `PMU_ConfigBodyBias()` overwrote `NWELL_VOL` and `PWELL_VOL`, which ROM owns on parts with an untrimmed body-bias fuse. The function now leaves both fields untouched. If your code relies on a software-applied trim, enable `PMU_DRIVER_UPDATE_TRIM_VALUE`. No in-tree code needs it.
-- **ENET_QOS errata on MCXE32B and MCXE32x** — The ENET_QOS driver now includes workarounds for four errata. ERR050707 covers recovery from a fatal DMA bus error. ERR050597 covers TX MMC counters under frame preemption. ERR051222 covers the transmitter and DMA start order. ERR050595 covers a PPS target time in the past. For ERR050707, run the software reset and reconfigure sequence outside the interrupt handler, as the `ptp1588` example does.
-- **LPUART handle structure** — The `_lpuart_handle` structure no longer contains the `ringBuf` union. The union caused inconsistent C union access findings. Check application code that accessed this member.
-- **Static-analysis findings in drivers** — CERT-C, MISRA C:2012, and Coverity findings are fixed in many drivers. The affected drivers are LPUART, I2C, SPI, UART, FlexIO SPI, FlexIO UART, FlexIO I2S, FlexCAN, MSCAN, SAI, PDM, SPDIF, eDMA, and NETC. The fixes add runtime NULL guards, explicit range checks, and overflow-safe arithmetic.
-- **`west blobs` command** — On Windows, `west blobs` forced `ControlMaster=auto`, which Windows SSH clients cannot multiplex. Every fetch from an SSH remote failed. The command now skips this option on Windows. `regen --init` no longer crashes with `UnboundLocalError`, and `.FLM` flash-loader files are now recognized as binary blobs.
-- **`west build -p auto` crash** — Device-only builds crashed in `_sanity_check` because `boards_mismatched` and `devices_mismatched` were used before assignment. Both variables are now initialized.
-- **Arm GNU Toolchain lookup in CMake** — The MCUXpresso for VS Code preset loads `armgcc.cmake` directly. On Windows, `TOOLCHAIN_EXT` was unset, and CMake looked for `arm-none-eabi-gcc` instead of `arm-none-eabi-gcc.exe`. In addition, a missing `arm-none-eabi-gcc` for a selected Cortex-M core made `armgcc.cmake` choose `aarch64-none-elf-gcc`. The AArch64 fallback now applies only to Cortex-A cores.
-- **Sysbuild object path budget** — A `CMAKE_OBJECT_PATH_MAX` override was not passed to all sysbuild images. The override now reaches every image. An image-specific value takes precedence over a global value.
-- **Project export and generation** — The generator prefixed every `-include` argument with `${ProjDirPath}`, which broke the `frdmimxrt700` `freertos_mpu_s` standalone build. It now adds the prefix only when the project root holds the file. CodeWarrior flags no longer break when `CW_DIR` contains spaces. `west export_app` no longer fails for RISC-V LLVM examples when `RISCVLLVM_DIR` is unset. A freestanding export keeps the coredump configuration.
-- **Heap overflow in `mem_manager_light`** — In the tail-growth path of `MEM_BufferAllocateFromArea()`, the admission check ignored the word-alignment gap. The new tail block header landed up to three bytes past the area end. This occurs only when the heap start address and size are not word-aligned. The check now accounts for the gap. `MEM_ReinitRamBank()` also receives the inclusive end address that it expects.
-- **Timer handle size on 64-bit cores** — `HAL_TIMER_HANDLE_SIZE` was fixed to the 32-bit layout. Timer adapter handles that hold two pointers did not fit on 64-bit cores. The handle size now accounts for pointer width.
-- **Serial manager** — `irqNumber` was a `uint8_t`, so IRQ numbers above 255 were truncated. On i.MX RT2660, `COMM_USB0_IRQn` (304) became 48, and the USB interrupt never fired. The type is now wide enough. The serial manager also deletes the `timer_manager` task before its mutex, which avoids FreeRTOS assertion failures.
-- **Semihosting on MIMXRT700-EVK** — The debug probe bypasses the cache, but the semihosting parameter block and console buffer sat in write-back cached SRAM. The host read stale data, and the example printed no output. Both buffers are now in noncacheable memory. On cached parts, callers of `SEMIHOST_Write()` and `SEMIHOST_Read()` must place their own writable buffers in noncacheable memory.
-- **USART DMA data loss** — An RX idle interrupt can precede a call to `USART_TransferAbortReceiveDMA()`. Data that arrived between `USART_TransferGetReceiveCountDMA()` and the abort was captured by DMA. Software sometimes did not read it. The driver now handles this window.
-- **ELE crypto SHA-256 context size** — `HASH_CTX_SIZE_SHA256` was changed to 216 by mistake. It is again 112.
-- **mflash on MIMXRT700** — Read commands used a data size of 4 bytes for RDSR, main Read, and Read ID. ERR052528 requires at least 8 bytes. The lookup table (LUT) operands in the `frdmimxrt700` and `mimxrt700evk` drivers are now `0x08`. The mflash layer that MCUboot uses also no longer hangs on `ERRSTAT.ARB_WIN`.
-- **SRTM audio clock on split-core designs** — The SRTM PDM and SAI adapters called `PDM_Deinit()` and `SAI_Deinit()` in the stop path. These calls cleared the clock root that the Linux clock framework on the Cortex-A core owns. The adapters no longer release the audio clock.
-- **MIMXRT700 low-power wakeup example** — `power_mode_comp_only` caused a HardFault after RTC wakeup. Re-enabling the RTC clock after `IRTC_Deinit()` needs a clock domain resync, during which RTC writes are rejected. The example now initializes the RTC earlier.
-- **FRDM-IMXRT700 TrustZone configuration** — The NSC region must be configured as secure-privileged in AHBSC. The secure fault test mode 5 used RAM that must be non-secure in the SAU. Both settings are corrected.
-- **EtherCAT access lock** — `Ecat_AccessLock()` and `Ecat_AccessUnlock()` used `*g_EcatAccessLock++`, which incremented the pointer instead of the counter. The shared bus lock between the Cortex-M7 and Cortex-M33 cores was corrupted. The code now uses `(*g_EcatAccessLock)++`.
-- **lwIP checksum on Cortex-M85 (MIMXRT2660-EVK)** — GCC 14.2 with `-Os` turned the bulk loop of `lwip_standard_chksum()` into a low-overhead loop that lost its length predicate. Every even-length buffer summed one byte too many, and ICMP, TCP, and UDP checksums failed. The examples now build with `-fno-branch-count-reg`.
-- **IAR boot clock on MIMXRT2660-EVK** — With IAR `-Oh`, `lwip_ipv4_ipv6_echo_freertos` booted about 100 times slower, and the test timed out. The boot-clock file `clock_config.c` is now compiled with `-On`.
-- **USB examples with FreeRTOS** — The examples enabled the USB controller interrupt before they called `vTaskStartScheduler()`. The USB interrupt handler signals its task through `OSA_EventSet()`. The examples now enable the interrupt after `vTaskStartScheduler()`.
-- **Audio speaker on i.MX RT1170** — `dev_audio_speaker_freertos` produced audible clicks and dropouts in the armgcc `flexspi_nor_debug` (`-O0`) build. The example now builds with `-Og`.
-- **MIMXRT2660-EVK examples** — Several board-level defects are fixed.
-  - `sinc_adc` configured `PIO4_1` as `SINC1_MCLK0` (input) instead of `SINC1_MCLK_OUT0` (output).
-  - USB Ethernet examples failed in `PHY_Init`. The PHY address was `0x02` instead of `0x04`. The TRXCLK roots ran at 250 MHz instead of 125 MHz.
-  - XBAR INOUT pads defaulted to output direction and overrode external input signals.
-- **USB host PHDC manager example out-of-bounds write** — Fixed an out-of-bounds write vulnerability in the MCUXpresso SDK usb_host_phdc_manager example caused by insufficient validation of device-reported data lengths; resolved in **26.06.01-lts** and **26.12.00-pvw2**.
-
-  *Acknowledgment: NXP would like to thank Puda Zhao for the responsible disclosure.*
-- **FRDM-MCXA577 USB Ethernet examples** — FRDM-MCXA577 A0 silicon has an ENET RMII receive issue (ERR053383). The CDC-VNIC and CDC-ECM examples printed a banner but did not send or receive. They now use the MII interface, and the MCX ENET adapter supports MII. The board needs an ENET solder-jumper rework, and the debug console moves to LPUART2.
-
-- **Clock initialization order in examples** — The LIN follower example in `lin_stack` produced no output on FRDM-KW43 and FRDM-MCXW70. The TPM examples had a similar defect on MCXW70-LOC. In both cases, `CLOCK_EnableClock(kCLOCK_Fro_hf_div)` ran after the clock source selection. The TPM fix also notes that `CLOCK_SetIpSrcDiv()` polls for divider stability and needs a running source.
-- **FRDM-MCXN236 smartdma_camera_flexio_mculcd** — The display stayed blank. The FlexIO data, write, and read pins had a low drive strength and did not slew fast enough at 160 MHz baud. The drive strength is increased.
-- **MIMXRT1040-EVK SAI demo** — The demo hung after `Card inserted.` because the board SD1 select line (`GPIO1_IO18`) was never driven. The board initialization now drives it high.
-- **Power example radio request on FRDM-KW43** — The examples asserted `RF2P4GHZ_CTRL[LP_ENTER]` before each low-power entry and never released it. From the second cycle on, no fresh entry request occurred. `power_manager_test` and `power_mode_switch` now release the request.
-- **LVGL examples** — Three board-level issues are fixed. `CONFIG_LV_MEM_SIZE` was too small for i.MX RT11xx, and the GPU glyph draw buffer allocation failed at runtime. The MCXA2xx armgcc debug build hung the display with a stack overflow, so `__stack_size__` is now `0x2000`. On MDK, the VGLite sources called the bare C-library `printf` and caused a semihosting hard fault, so the examples now use microlib.
+- **ISR dispatch with mixed transfer modes** — LPI2C, UART, and QSCI used one ISR pointer for all instances. Interrupt and DMA transfers on different instances corrupted the dispatch. The pointer is now per instance.
+- **SPDIF Tx auto-sync** — `SPDIF_Init()` set TXAUTOSYNC from `isRxAutoSync`. It now uses `isTxAutoSync`.
+- **FlexCAN Tx pin override** — TPOE and TPOV are now written to MCR instead of CTRL2.
+- **Hashcrypt AES-CTR counter** — Output was wrong when the counter crossed a 16-bit boundary. The driver now splits the data at the boundary.
+- **eDMA channel linking** — Linking to channels 32 to 63 failed on eDMA4 and eDMA5. The link masks are now 6 bits wide.
+- **MU reset mask** — `MU_MaskHardwareReset()` did not unmask the reset. This defect is fixed.
+- **GPIO double interrupt** — The driver adds a dummy read before the write-1-to-clear, as the reference manual requires.
+- **ADC calibration** — LPADC gain correction and DualADC sign extension are fixed.
+- **XSPI** — Bypass mode now writes DLLCR[FREQEN]. eDMA reads no longer end early in unoptimized builds.
+- **USB interrupt on MIMXRT2660** — The serial manager truncated interrupt numbers above 255. The field now uses `IRQn_Type`.
+- **USART DMA receive** — Data was lost between the count read and the abort. The driver now reads the data again after DMA stops.
+- **GCC 14.2 miscompile on Cortex-M85** — `-Os` builds produced wrong lwIP checksums. The examples add `-fno-branch-count-reg`.
+- **Build and tool fixes** — IAR no longer inlines `DelayLoop`. The armgcc compiler is found on Windows. CodeWarrior paths with spaces work. `west blobs` works on Windows and with long paths.
 
 ### Device support
 
-- **MCXN OSC32K default mode** — The default OSC32K mode is now Startup (crystal oscillation) for MCXN236 and MCXN947. Normal mode is not a crystal startup mode and does not always oscillate at 32768 Hz on some parts.
-- **MCXN556S ROM API definitions** — The `fsl_flash_ffr.h` CFPA and CMPA structures did not match the IFR0 layout of the N10T parts. Fields such as the post-quantum `pqcRotkh[12]` were hidden in reserved arrays. The fields are now named. Structure sizes and the offsets of existing members are unchanged. In addition, `api_core_context_t` had an undersized reserved field. ROM `API_Init()` assumes a 512-byte slot.
-- **MCXA577 clock attach IDs** — The `clock_attach_id_t` enum had three mis-named FLEXCAN and ADC entries and lacked the two ESPI0 entries. The names are corrected and the entries are added. Update code that used the old names.
-- **MCXA536 and MCXA537 builds** — The shared MCXA577 `fsl_clock.c` referenced `USBHS1_PHY` unconditionally, which these parts lack. The reference is now guarded, and the builds succeed.
-- **MCXE31 clock driver** — Single-input bypass requires `OSC_BYP=1` with `COMP_EN=0`, and `OSC_STAT` is invalid in that mode. The FXOSC bypass handling is corrected. The `LPSPI_CLOCKS` guard on MCXE31B compared the LPUART count instead of the LPSPI count, and it now uses the LPSPI count.
-- **MCXL clock and system files** — `SystemCoreClockUpdate()` in the MCXL `system_` files was empty. It now calls the corresponding clock driver function. `CLOCK_SetupFROHFClocking()` applies the FIRC trims for the selected frequency, which works around the `FIRCCFG[FREQ_SEL]` limitation.
-- **MCXW23 low-power tick accounting** — `PMAPP_EnterLowPower()` accumulated a 64-bit value in the tickless systick accounting and overflowed a 32-bit variable. The overflow is fixed.
-- **MCXC162 32 kHz oscillator** — The VBAT `OSCCFGA[INIT_TRIM]` field is now forced to `0x7` (0.5 ms). The oscillator asserts `ROSCVLD` quickly after enable.
-- **KW43 linker files** — The linker files of KW43B43ZC2, ZC3, ZC6, and KW43L43Z92, Z93, Z96, Z97 were out of date. `m_interrupts` started at `0x0` instead of `0x00800000`, and the core 1 image and RPMsg shared-memory regions were missing. The files are regenerated, and the `_flash_ce`, `_flash_ns`, and `_flash_s` variants are added. Applications now link at `0x00800000` and reserve the first `0x58000` bytes of flash for the core 1 image. The MCXW70AD linker files are aligned with MCXW70AC in the same way.
-- **LPC54000 clock getters** — `CLOCK_GetFlexCommClkFreq()`, `CLOCK_GetDmicClkFreq()`, and `CLOCK_GetAsyncApbClkFreq()` returned the wrong source frequency for some mux settings. Drivers that derive dividers from them, such as I2S, DMIC, and CTIMER, computed wrong rates. The getters now return the audio PLL or FRO HF divider rate for the selected setting.
-- **MIMXRT2660 device headers** — The TPM channel count feature is corrected. The AVPLL driver now clears its bitfields before configuration.
-- **i.MX 937 drivers** — The MIMX9371 and MIMX9373 drivers referenced the wrong path. The paths are corrected. These parts do not support the EIM and ERM IP blocks, so the driver types are removed.
-- **Missing `RTE_Device.h` templates** — The CMSIS-Driver `template/RTE_Device.h` was missing for 30 MCX devices, 8 KW43 devices, and 11 KW47 devices. The templates are added.
+- **i.MX RT1150, RT1160, and RT1170 PLL frequency** — `CLOCK_GetPllFreq()` read the signed AUDIO and VIDEO PLL numerator as unsigned. The reported frequencies are now correct.
+- **LPC54000 clock getters** — The FlexComm, DMIC, and APB clock getters returned the wrong source for some settings. They are corrected.
+- **MCXW23 low-power tick** — A 32-bit truncation made the RTOS tick drift after long sleep periods. The variable is now 64 bits wide.
+- **MCX N OSC32K default** — The default mode is now startup mode on MCXN236 and MCXN947.
+- **MCXE31** — FXOSC bypass mode now reports the correct frequency. LPSPI4 and LPSPI5 clocks are no longer dropped.
+- **MCXL** — `SystemCoreClockUpdate()` now calls the clock driver.
+- **RW610 ROM API** — `get_romapi_addr()` now runs from RAM during IAP writes.
 
 ### Security
 
-- **PSA Crypto driver for HSEB** — The PSA core does not check whether a persistent key ID exists before it calls the driver for key generation or import. The driver now checks the key ID in the PSA internal trusted storage (ITS) first. After a power-on reset, the driver also syncs the internal NVM keystore state to the runtime catalog mirror.
-- **ELS PKC v6.0.0** — The SM2 hash context copy failed because `mcuxClHash_ContextDescriptor.processedLength` changed from `uint32_t[4]` to `uint64_t[2]`. The copy is corrected. `mcuxClRandomModes_HmacDrbg.c` was missing from the build, but ECDSA deterministic mode on MIMXRT700 needs it. The file is now included.
-- **EL2GO agent (security)** — The `nxp_iot_agent` repository includes fixes for vulnerabilities and bugs found in code scans of the agent. On MCXE31B, a new sanity procedure handles an out-of-sync PSA ITS and HSEB key store.
+- **SGI ECB multipart** — Multipart ECB no longer causes a UsageFault.
+- **HSEB persistent keys** — Importing an existing persistent key ID no longer orphans the old key.
+- **Bluetooth LE pairing on CAAM** — Pairing no longer fails with MAC error -134. A not-supported result now falls through to the next driver.
+- **ELE messaging unit access** — MU transactions are serialized with a mutex.
+- **EdgeLock 2GO agent with TF-M** — The agent uses the TF-M ITS header, which fixes a `psa_storage_info_t` ABI mismatch.
 
 ### Connectivity and wireless
 
-- **IEEE 802.15.4 FSCI beacon notify (security)** — `fsciMlmeCnfHandler` allocated `pBufferRoot` for the beacon payload only. The buffer also stores the pending address list, so the handler overflowed the heap by up to 70 bytes. The allocation now includes the pending address size.
-- **USB stack input validation (security)** — USB 2.13.1 adds bounds checks and input validation against malformed host and device data. USB device class drivers (MTP, CCID, MSC, CDC RNDIS) validate lengths and the MSC LBA range. A class control-OUT request that supplies no buffer is now stalled. The hub class validates descriptor and status responses. The USB PD stack and PTN5110 driver check chunked and extended messages. The USB Ethernet adapters validate frame length and ENET status. The USB host examples, and the lwIP RNDIS and CDC-ECM ports, also validate device-reported lengths.
-- **Wi-Fi driver bounds checks (security)** — Three missing checks are added. `wrapper_wlan_check_sta_capability()` copied the High Efficiency (HE) Capabilities element without a bounds check. `wlan_11n_dispatch_amsdu_pkt()` copied received data into `amsdu_inbuf` without a bounds check. `process_rsn_ie` caused a HardFault on a malformed RSN element.
-- **Wi-Fi embedded supplicant security (security)** — The embedded supplicant ignored the transition disable bit that an AP set in an earlier connection. The device reconnected to the security-downgraded AP. The supplicant now handles the transition disable TLV. It also supports SSID protection, and it adds a default Group Management Cipher Suite to the association request when PMF is enabled.
-- **Wi-Fi roaming and connection fixes** — The driver is updated to v1.3.r49.p13.
-  - A roaming scan left a corrupt BSSID because `ies_len` was not cleared when the `ies` pointer ownership moved.
-  - Roaming to another AP with the same SSID did not trigger DHCP.
-  - WPA3-SAE connections failed when the AP RSNXE had the H2E bit unset.
-  - The host hung when the CMD 0x24 response timed out during a WPA3 SAE handshake.
-  - The 802.11k RM Enabled Capabilities element was missing from the association request in embedded supplicant builds.
-- **Wi-Fi driver resource fixes** — Each `wlan-reset 2` cycle leaked the enterprise certificate when opaque keys were used. A failed scatter-gather single-port packet read leaked the queued RX buffer. The SDIO read path now retries after a CMD53 read failure. On IW416, the driver forces 20 MHz bandwidth on the 2.4 GHz band for the uAP because Murata 1XK does not support 2.4 GHz HT40.
-- **Wi-Fi uAP fixes** — The uAP failed to start on channel 165 with the WPA supplicant. In embedded supplicant mode with 40 MHz on 2.4 GHz, the uAP did not set the secondary channel offset. The IPv6 link-local address on the uAP interface stayed in the Tentative state and never became Preferred.
-- **Wi-Fi TX power tables** — Three tables are corrected. The frdmrt700 with Quectel 2EL did not connect on channels 149 to 165, because the driver downloaded the world-wide table to the firmware. A table for this module is now provided. The AzureWave tables used placeholder values from another module and lacked 2.4 GHz BW40 entries. The Murata 2EL tables had 40 MHz power index values of 0 on the band-edge channels 1, 2, 10, and 11. The `rgpower_gen` tool disabled these channels.
-- **Wi-Fi CSI library** — In `wls_process_csi()`, packets of type HT fell through to the legacy block and overwrote the correct `Ng` and `NgDsfShift` values. The result was a 2× distance error at HT40 bandwidth. `libcsi` is rebuilt for all toolchains on Cortex-M33 and Cortex-M7.
-- **wpa_supplicant-rtos time macro** — The `mbedtls_ms_time` alternative implementation was wrapped in `MBEDTLS_PLATFORM_TIME_ALT`. It is now wrapped in `MBEDTLS_PLATFORM_MS_TIME_ALT`.
-- **Wi-Fi and coexistence examples** — Four example issues are fixed.
-  - `wifi_webconfig` blocked at startup on frdmimxrt1152 and frdmimxrt700 with MCUXpresso IDE, because of a wrong linker script. The MDK scatter file on frdmimxrt700 caused the same symptom.
-  - On evkbmimxrt1170 with IAR, `wifi_webconfig` did not start the access point because the quick-access code was not placed in ITCM.
-  - The `coex_wifi_central_ht` and `coex_wifi_peripheral_ht` examples failed with `BT Init failed`, because littlefs used the undersized C library heap. The allocations now use the FreeRTOS heap.
-  - `coex_wifi_edgefast` throughput on evkcmimxrt1060 with IW610 was lower in the MCUXpresso IDE headless build than in the armgcc build. A board-specific linker script was missing.
-- **NCP Bluetooth LE HardFault on RW612** — `disable_subscription` cleared its parameters while the ATT write response callback still needed them. The premature `memset` caused a HardFault. The memory is no longer cleared early.
-- **EdgeFast Open stack and examples** — Five fixes are included.
-  - The L2CAP BR/EDR channel entered `CONNECTED` only after the configuration response sent callback. The peer already treated the channel as established, so a race condition occurred. The race condition is fixed.
-  - On frdmimxrt1152, CAAM data moved from DTCM to OCRAM to avoid data corruption from sparse writes to Cortex-M7 TCM (ERR050396).
-  - The LE Audio examples kept bonding keys only in RAM because `CONFIG_BT_SETTINGS` was disabled. Bonds now persist across resets.
-  - On two MIMXRT2660-EVK boards, Bluetooth LE SMP pairing failed because the Mbed TLS entropy source was a bring-up stub. It is now backed by the ELE hardware TRNG.
-  - Long `bt adv-create` commands of 70 to 77 characters were rejected by the shell buffer. The buffer is enlarged.
-- **Bluetooth LE Host and applications** — Several fixes apply to the KW43, KW45, and KW47 sample applications.
-  - On KW43, `App_NvmRead()` returned invalid data in asynchronous flash mode. It now calls the new `NvRead()` function.
-  - The factory reset flushes pending flash operations before the MCU reset. On core 1, `App_FactoryReset()` guards `NvFormat()` with `gAppUseNvmNcp_d`.
-  - The `eatt_peripheral_freertos` example on KW47 caused a HardFault from a stack overflow after an EATT connection. Timer callbacks now defer work to the application task. Battery measurement also moves out of the timer task.
-  - The `btcs_server` corrupted L2CAP segments when subevent data spanned a segment boundary.
-  - The KW47 sample applications now include an application-level mitigation for forced re-pairing (security).
-  - The default `gGapDefaultConnectionRequestParameters_d` macro had a missing comma.
-  - Pairing failed when the IFR is not populated. The examples now enable address generation (`devmgr_mac_gen`).
-  - A distance error of about 0.5 m is fixed. The controller already applied a correction of `0x96` to all antenna paths, which led to a double correction.
-  - Potential out-of-bounds array accesses, NULL pointer dereferences, and CERT-C findings are fixed. The channel sounding step counters are widened to `uint16_t`.
-- **Wireless example stack sizes** — The bare-metal main stack size is increased for KW43, MCXW70, and KW47 examples. The `frdmkw43` and `frdmmcxw70` examples now use `0x0E00` and produce identical binaries. Applications that run the localization algorithm use 4.5 KiB. The timer manager task stack size is 350. The `loc_user_device` heap and stack are larger.
-- **KW43 and KW47 controller** — The controller crashed when the host did not send the HCI NXP Config command. The number of supported antennas stayed unset. The count now defaults to one. On KW47-LOC, the VCTL signal did not toggle on the channel sounding initiator. The index into the second lookup table always pointed to the first antenna.
-- **KW43 low power in XCVR** — Backup and restore of the radio control registers was incorrect, and partial fast backup caused low-power failures. `RADIO_CTRL` registers are persistent and no longer backed up. The enable bits are cleared before backup.
-- **Connectivity Framework 7.5.2 low power** — The fixes apply to the KW43 and MCXW70 platform.
-  - The NBU calculated wrong link-layer timing because the LPO wake-up delay was not zero while the NBU was active.
-  - Radio registers were restored before the 32 MHz clock was ready. This fix re-enables NBU deep sleep.
-  - `PLATFORM_InitLcl()` caused a BusFault when the NBU was in low power. It now wakes the NBU first.
-  - FreeRTOS ticks were lost after flash operations in the idle hook. The compensation now applies the FRO6M ratio correction.
-  - NBU seed requests were never serviced because RNG auto reseed was disabled. It is now enabled.
-- **IEEE 802.15.4 PHY and MAC** — Energy detect reporting returned `0xFF`, and the ED scan payload was copied incorrectly. A receive after poll did not disable reception on both PANs. The Imm-ACK length is now 5 bytes, as OpenThread frame parsing requires. The ASP no longer aborts the PHY while the GFSK link layer is active.
-- **lwIP Ethernet transmit** — `ethernetif_linkoutput()` in the ENET_QOS port checked only the first pbuf segment length (`p->len`) but copied the full chained length (`p->tot_len`). A chained pbuf overflowed the TX buffer. The port now checks `p->tot_len`. The lwIP fork version is 2.2.2_rev3.
-- **USB device resume on KHCI** — On a device-initiated remote wakeup, nothing cleared `USBCTRL[SUSP]` before the stack drove `CTL[RESUME]`. The stack now clears it first.
+- **Wi-Fi with Mbed TLS 4.x** — WPA2-PSK and WPA3 handshakes, EAP-TLS, DPP, and Suite-B 192 connections now work.
+- **WPA3-SAE without H2E** — The H2E bit now comes from the station configuration. Connections no longer fail.
+- **PMF association** — A default GMCS is added only for APs that support protected management frames (PMF). This change fixes reason-46 deauthentication.
+- **Micro AP** — The micro access point (uAP) now starts on channel 165 and sets the HT40 secondary channel offset. IPv6 link-local addresses and WPA and WPA2 mixed mode work.
+- **Wi-Fi stability** — The fixes cover a host hang during `wlan_reset()`, a corrupt BSSID after roaming, and an RX `net_buf` leak.
+- **Wi-Fi CSI distance** — `libcsi` reported twice the real distance on HT40. This defect is fixed.
+- **Channel Sounding accuracy** — Distance errors are reduced to about 3.5 cm after fine tuning. CS step counters now support up to 256 steps.
+- **Bluetooth LE application stacks** — Stack overflows are fixed in the EATT, OTA, and localization applications and on KW43 and MCXW70.
+- **NVM reads** — With asynchronous flash, `App_NvmRead()` returned invalid data. The new `NvRead()` fixes this defect.
+- **HCI packet length** — HCI and ACL packets longer than 255 bytes are accepted again.
+- **KW43 and MCXW70 low power** — Fixes cover FastBackup restore, DMA restore timing, NBU wake-up, and SysTick speed.
+- **Thread PHY** — An invalid frame in the ACK window now reports NO_ACK. Retries keep the same sequence number.
+- **EdgeFast Open** — Fixes cover L2CAP races, LE Audio bond storage, and initialization hangs on i.MX RT700 and MIMXRT2660-EVK.
+- **USB KHCI remote wake-up** — The host now detects a device-initiated wake-up.
+- **lwIP checksum** — The checksum length parameter is now `u16_t`. DHCP checksums are correct at all optimization levels.
 
 ### ML, DSP, and multimedia
 
-- **Maestro AAC playback** — `Maestro_playback` started AAC streams late. The start delay is fixed.
-- **XAF USB speaker audio** — The `xaf_usb_demo` output was distorted in the `flash_debug` (`-O0`) target on FRDM-IMXRT700 and RT685-AUD-EVK. These boards share a narrow external flash bus between the Cortex-M33 USB real-time path and the HiFi4 DSP. At `-O0`, the Cortex-M33 core missed its per-microframe deadline. The `flash_debug` target now builds with `-O2`.
-- **VGLite 4.0.135** — The update includes six fixes. They cover the GC355 color register in `draw_pattern`, the GC355 bounding box, and buffer alignment for index formats. They also cover a double free of the device structure, a `vg_lite_close()` memory leak, and an uninitialized length in `update_dash_stroke`.
-- **OpenVG** — A buffer overflow in `vgGetImageSubData()` with a temporary image is fixed, along with the stride and bytes-per-line calculation. Mask blending limits the rectangle size. Stroke handling skips empty and zero-length paths.
-- **ModelRunner parsing and hangs** — The HTTP multipart parser truncated a tensor name that contained `;`. The truncated name was dereferenced as NULL, which hung the board. The parser is now quote-aware. Models with scalar tensors no longer hang the ModelRunner. A graph output without a producing operator is registered and no longer reported from an unrelated tensor.
-- **ModelRunner on MIMXRT2660** — Large model loads copied data to `EXAMPLE_XSPI_AMBA_BASE` (`0x88000000`), which overlapped the program `.data` and `.bss` in PSRAM and corrupted the runtime. The load path is corrected. A separate fix resolves an accuracy issue.
-- **eIQ build and profiling** — The executorch profile mode computed a wrong execution time on the HiFi4 core. The build also needed the stale host `libflatccrt.a` removed before a target rebuild. `tflm_modelrunner` failed to build with MDK because `aligned_alloc` is not available in the Arm C library. The allocation is adapted.
-
-### RTOS
-
-- **FreeRTOS kernel 11.3.2 integration** — The 11.3.2 integration reverts the temporary workaround for upstream bug 1480, a stray URL in the IAR TrustZone `portasm.s`. In the FreeRTOS MPU examples, the `ER_priv_func` region is enlarged from `0x8000` to `0x8100` bytes. This prevents a region overlap in Debug builds with 11.3.1.
+- **WAV decoder on Cortex-M85** — Playback was silent. The libraries are rebuilt.
+- **FLAC with Redlib** — `maestro_playback` failed to link in MCUXpresso IDE. The libraries are rebuilt.
+- **FLAC playback gap with SSRC** — The audio sink no longer reconfigures SAI and the codec when chunk sizes change.
+- **Opus decoder** — The decoder functions check pointers on entry.
+- **ExecuTorch PCRE2** — A security fix is applied to the bundled PCRE2 library.
+- **VGLite** — Fixes cover planar YUV allocation on i.MX RT700, mask layers, sub-byte strides, and a memory leak in `vg_lite_close()`.
+- **VGLite with Keil MDK** — A semihosting HardFault occurred without a debugger. Builds now use microlib.
 
 ### Boot
 
-- **IPED configuration contexts in MCUboot** — The hardcoded IPED contexts for execution areas were 1 and 2. They collided with user configuration, because IPED has 15 regions in total. The contexts are now 14 and 15.
+- **MCUboot IPED contexts** — MCUboot used IPED contexts 1 and 2, which collided with application regions. It now uses contexts 14 and 15.
 
 ### Multicore
 
-- **RPMsg-Lite shared-memory validation (security)** — RPMsg-Lite used descriptor indexes, descriptor addresses, and lengths from the shared vrings without bounds checks. If a compromised or corrupted peer core published an out-of-range index, the primary side read outside the descriptor table. The library now validates all three values. An invalid index marks the virtqueue as broken. By default, the buffer-window check runs on the primary side, and the `hdr.len` check against the published length runs on every side.
-- **MCMGR forced MU events** — On Messaging Unit (MU) platforms, `MCMGR_TriggerEventForce()` overwrote an unread event with the next RPMsg-Lite doorbell. Forced messages are now queued per MU instance and written from the MU TX empty interrupt. Identical messages are merged, and the queue size is configurable.
-- **MCMGR core index on i.MX RT1170 and RT1160** — `mcmgr_get_current_core_internal()` read the OCOTP boot-core-select fuse at runtime. The core index therefore depended on the boot order. The index is now boot-order-independent.
-- **RPMsg mixed-version compatibility** — The 26.09.00 release initialization waited for a second core-up event before it sent READY. This broke compatibility between 26.06.00 and 26.09.00 images in partial over-the-air updates. READY is now sent immediately after `rpmsg_lite_remote_init()`, as in 26.06.00. READY notifications also survive early init and deinit timing.
-
-### Filesystem
-
-- **FatFs sector size** — The `GET_SECTOR_SIZE` ioctl in `sd_disk` and `mmc_disk` cast `blockSize` (`uint32_t`) to `WORD` (`uint16_t`) without a range guard. Both cases are now guarded.
-- **SD/MMC host 1.8 V signal support** — `FSL_FEATURE_USDHC_INSTANCE_SUPPORT_1V8_SIGNALn` returns an `int` that can be -1. The value was assigned to `uint32_t`. The host driver now assigns only positive values.
+- **MCMGR core identity on RT1170 and RT1160** — The core index depended on the boot order. It is now fixed at compile time.
+- **eRPC UART transport on Zephyr** — `ERPC_TRANSPORT_UART` now depends on `SERIAL`.
 
 ### Motor control
 
-- **HVP-MCXA346 `pmsm_enc` overcurrent fault** — The INPUTMUX routed the floating pin `P1_0` to FlexPWM0 FAULT0 instead of the CMP2 comparator output. The routing now uses `kINPUTMUX_Cmp2OutToFlexPwm0Fault`. Encoder speed and motor configuration are corrected in the same example.
-- **PMSM sensorless speed catch-up** — A double "merging speed catch up" in the motor control state machine is fixed.
+- **Regulator parameters** — Gains are kept when the state machine switches between identification and spin.
+- **Speed and position loops** — The speed-loop Ki update and the position calculation are fixed.
+
+---
+
+## Breaking changes
+
+| # | Description | Impact | Required action |
+|---|-------------|--------|-----------------|
+| 1 | **Prebuilt binaries in blob repositories** | `ethermind`, `mcuboot_opensource`, and device-repository binaries are no longer in the source trees. Builds fail if the binaries are missing. | Run `west blobs fetch` after `west update`. |
+| 2 | **Mbed TLS 3.x to 4.x in examples** | Wi-Fi, coexistence, and EdgeFast Open examples use Mbed TLS 4.x and TF-PSA-Crypto. | Replace `middleware.mbedtls3x` with `middleware.mbedtls` and the `tf_psa_crypto` components. Replace `MBEDTLS_USER_CONFIG_FILE` with `TF_PSA_CRYPTO_USER_CONFIG_FILE`. Replace `mbedtls_hardware_poll()` with `mbedtls_platform_get_entropy()`. |
+| 3 | **TF-M accelerator configuration renamed** | `mbedtls_accelerator_config.h` is renamed. | Include `tf_psa_crypto_accelerator_config.h`. |
+| 4 | **`wpa_supplicant-rtos` APIs** | `crypto_ecdh_*_owe()` are removed. Custom DH parameters are no longer applied. Mbed TLS 4.x drops DHE-RSA, RSA, RSA-PSK, and static ECDH cipher suites. | Use the generic `crypto_ecdh_*` functions. Select supported cipher suites. |
+| 5 | **Coexistence configuration headers** | `coex_mbedtls_psa_crypto_config.h` is renamed. | Include `coex_mbedtls_config.h`, `coex_tf_psa_crypto_config.h`, and `psa_crypto_config_client.h`. |
+| 6 | **Zephyr Bluetooth API in EdgeFast Open** | `bt_bap_stream_ops` callbacks are renamed. `bt_rfcomm_dlc_ops::recv` returns `int`. `BT_DIS_MODEL` and `BT_DIS_MANUF` are removed. | Rename `.configured` to `.codec_configured` and `.qos_set` to `.qos_configured`. Update the `recv` callback. |
+| 7 | **Connectivity Framework device manager** | HWParameter APIs are replaced by `DEVMGR_*`. `gPlatformUseUniqueDeviceIdForBdAddr_d` and `PLATFORM_LoadHwParams` are renamed. | Use `DEVMGR_*`, `gPlatformBdAddrSource_d`, and `PLATFORM_Xtal32MHzInit`. Include `fwk_platform_devmgr.h`. |
+| 8 | **KW43 IFR layout** | Firmware update image address fields moved from CMPA to CFPA on A.0.1 and later silicon. | Define `KW43_A0_0` for A.0.0 silicon. |
+| 9 | **Channel Sounding HAL** | `BLE_HADM_Init()` takes a `bReset` parameter. `BLE_HADM_SetAntennaType()` takes `num_ap` and `t_sw`. | Update the calls. Build the NBU and the application core together. |
+| 10 | **IEEE 802.15.4 messages** | `do_not_free` is added to `mcpsToNwkMessage_t` and `nwkMessage_t`. | Rebuild the upper layers. |
+| 11 | **Wi-Fi API** | `wlan-set-ant-gain` and `ext_ant_gain` use 0.25 dB units. `sdio_drv_read` and `sdio_drv_write` lose the `resp` parameter. Invalid RSSI is reported as -256. | Scale antenna gain values by four. Update SDIO calls. |
+| 12 | **MIMXRT2660 names** | Interrupt names use a double underscore, for example `AUDIO__SPDIF_IRQn`. PDM, USB0, TPM, FLEXPWM, and TRDC are renamed to MICFIL, USBHS, QTPM, EFLEXPWM, and TRDC_MGR. No aliases exist. | Rename interrupt handlers, enumerations, and peripheral references. |
+| 13 | **MIMXRT2660 power APIs** | `POWER_SetPolicy` is split. `POWER_LoadBodyBiasFuse` is renamed. `MCUX_POWER_PF9453_SUPPLY` is removed. | Call `POWER_Init` before `POWER_SetPolicy`. Use `POWER_InitBodyBiasConfig`. Register regulator callbacks with `power_ext_regulator_hooks_t`. |
+| 14 | **KW43 and MCXW70 clock and ROM API** | `kSCG_SysClkPlatform` is removed. Legacy nboot APIs are replaced by SB4 interfaces. `kStatus_FLASH_CommandAborOption` is renamed. | Use `kSCG_SysClkCore1` or `CLOCK_GetPlatClkFreq()`. Port nboot calls. Use `kStatus_FLASH_CommandAbortOption`. |
+| 15 | **DualADC symbols** | `DADC_*`, `kDADC_*`, and `dadc_*` are renamed. `PERI_DADC.h` is removed. | Use `DUALADC_*`, `kDUALADC_*`, `dualadc_*`, and `PERI_DUALADC.h`. |
+| 16 | **DSC HSCMP API** | `HSCMP_SetXxxConfig` functions are replaced. | Use `HSCMP_ConfigXxx` and `hscmp_config_t`. |
+| 17 | **PINT feature macro** | `FSL_FEATURE_PINT_NUMBER_OF_CONNECTED_OUTPUTS` is replaced. | Use `FSL_FEATURE_PINT_NUMBER_OF_CONNECTED_OUTPUTSn(x)`. |
+| 18 | **SCTimer first PWM period** | A non-zero duty cycle now starts active. | Define `FSL_SCTIMER_PWM_INIT_INACTIVE_OUTPUT` to keep the previous behavior. |
+| 19 | **`v2x_fce` API** | `V2X_FCE_AesGcmEncryptMulti` and `V2X_FCE_DDR_SCRATCH_BASE` are removed. | Use the `(ops, count)` API. Place the scratch buffer in the application linker script. |
+| 20 | **ELS PKC PQC addon location** | The PQC addon moved to the `els_pkc_pqc` repository. | Run `west update`. Update custom include paths to `components/els_pkc/pqc`. |
+| 21 | **`secure_storage` offset APIs** | `*its_get_from_offset()` and `*its_set_at_offset()` are removed. | Use the standard ITS get and set APIs. |
+| 22 | **RPMsg-Lite remote buffer check** | The remote-side buffer window check is disabled by default for compatibility with Linux. | Set `RL_VALIDATE_REMOTE_BUFFER_WINDOW=1` to enable the check. |
+| 23 | **eRPC UART on Zephyr** | The UART transport no longer selects `SERIAL`. | Enable `CONFIG_SERIAL` in the project. |
+| 24 | **FreeMODBUS LED function codes** | The codes moved from `0x0D` and `0x0E` to `0x41` and `0x42`. | Update the Modbus client. |
+| 25 | **SOEM port API** | The port API uses `port_opt[2]`. NETC handles in `if_port` are pointers. The WinPcap libraries are removed. | Update custom ports. Install the Npcap SDK for Windows test builds. |
+| 26 | **IEC 60730 analog input test** | `iec60730b_aio_test_init()` is removed. `struct iec60730b_adc_channel` is reduced. | Call `iec60730b_test_aio()`. Compute limits at build time. |
+| 27 | **VGLite source layout** | The OS sources moved to `freertos/` and `freertos_nxp/`. `vg_lite_wrap_buffer_ext` takes a buffer size. | Update source and include paths and the calls. |
+| 28 | **Motor identification configuration** | `bj_estim_cfg_params_t` fields are renamed. | Use `fltNDcStep` and `fltNAcStep`. Initialize the new error-limit fields. |
+| 29 | **MCUboot IPED contexts** | MCUboot reserves IPED contexts 14 and 15. | Do not use contexts 14 and 15 in the application. |
+| 30 | **Boards and examples** | `mcimx93wevk` is removed. `evkmimx8mp` examples use `evkmimx8mp@cm7` (Cortex-M7). `digital_key_*` examples are renamed. Some examples are removed. | Use `frdmimx93w`, `evkmimx8mp@cm7`, and `dk_*`. See the removed examples below. |
+| 31 | **Build behavior** | `west build` refuses a toolchain that differs from the cached build directory. It rejects `-Dcore_id` for single-core devices. | Use a pristine build. Remove `-Dcore_id` for single-core devices. |
+
+The following examples are removed in this release:
+
+- `lvgl_demo_widgets` and `lvgl_demo_stress`.
+- `xaf_playback`, `xaf_record`, and `xaf_usb_demo` on `evkmimxrt595` and `evkmimxrt685`.
+- `soem_gpio_pulse_netc` and `soem_servo_motor_rt1180` from the packages.
+- The NCP socket commands and the USB CDC VNIC and ECM examples on FRDM-RW610FML.
+
+---
+
+## Known issues
+
+- **MIMXRT2660-EVK — Keil MDK** — MDK is disabled for the TrustZone, eIQ, and EdgeFast Open examples.
+- **MIMXRT2660-EVK — Mbed TLS 4.x examples** — These examples use software cryptography with a dummy entropy source. Do not use them for production key generation.
+- **MIMXRT2660-EVK — IAR boot clock** — `clock_config.c` is built with `-On` for lwIP applications because of an IAR `-Oh` problem.
+- **MIMXRT2660-EVK — wireless modules** — LE Audio works only with the Murata 2EL module. Bluetooth Classic examples do not support the 2LL (IW610) module.
+- **KW43 and MCXW70 — Advanced Secure Mode** — Advanced Secure Mode is not integrated. The build reports an error if you enable it.
+- **KW43 — IPT and NBU fast wake-up** — IPT and `gPlatformNbuFastWakeUp_d` are disabled on KW43.
+- **KW43 — armgcc debug builds** — `-O0` builds require a main thread stack of at least 6144 B.
+- **RW61x — ML-DSA** — The RW61x ELS PKC library has no SHA-3, XOF, or key-pair generation. These gaps limit PQC on RW61x.
+- **IW416 — micro AP** — 2.4 GHz is limited to 20 MHz because the Murata 1XK module does not support HT40.
+- **FRDM-MCXA577 A0 — ENET RMII** — Erratum ERR053383 affects RMII receive. The board uses MII for the LAN8741 PHY.
+- **LPCXpresso55S69 — FLAC** — The FLAC decoder works only with SSRC disabled.
+- **MCXE31B and MCXE32B — ISP mode** — Software alone cannot enter ISP mode.
+- **Disabled examples** — The GDET example on MCXN947T, `mcxn_encrypted_xip` on FRDM-MCXN947T, and `lpspi_loopback` on FRDM-MCXC353 are disabled.
+- **Toolchain exclusions** — Some examples are not available for all toolchains:
+  - `sai` on EVK-MIMXRT1180 Cortex-M33 has no IAR `debug` or `hyperram_debug` target.
+  - `tfm_regression_s` has no MDK `debug` target.
+  - `coex_wifi_a2dp_sink` and `coex_wifi_a2dp_source` have no MCUXpresso IDE build on EVKB-MIMXRT1170.
+
+---
+
+## Toolchain and environment support
+
+The following toolchain versions are documented for this release. Version information is transcribed from the `mcu-sdk-doc` release documentation of the target revision.
+
+| Toolchain | Version | Notes |
+|-----------|---------|-------|
+| MCUXpresso for VS Code | v26.12 | Documented for this release. Changed from v26.06. |
+| Arm GNU Toolchain (armgcc) | 14.2.x | Documented for this release. |
+| IAR Embedded Workbench for Arm | 9.70.4 | Documented for this release. |
+| Keil MDK (µVision) | 5.43a | Documented for this release. |
+| MCUXpresso IDE | 25.06.xx | Documented for this release. |
+| CodeWarrior Development Studio | 11.2 with CodeWarrior for DSC 11.2 SP1 | Documented for this release. DSC only. |
+| RISC-V LLVM | 19.1.7 | Documented for this release. |
+| Xtensa Xplorer / Xtensa C/C++ Compiler (XCC) | 12.0.6 / RJ-2026.6 | Documented for this release. DSP examples. |
+
+> **Note:** The GCC 14.2 Cortex-M85 workaround is described in Bug fixes. IAR project generation supports versions 9.10 to 9.70 and 10.10.
+
+---
+
+## Final release summary
+
+MCUXpresso SDK 26.12.00 (December 2026, implied) adds FRDM-MCXC353, FRDM-RW610FML, FRDM-IMX93W, and new MCX A-series packages. It updates TF-M to v2.3.1 and fixes two RPMsg-Lite CVEs. Wireless examples move to Mbed TLS 4.x. ExecuTorch 1.6.0 and FreeRTOS 11.3.2 are included. Prebuilt binaries now come from blob repositories. Before you migrate, read Breaking changes.
