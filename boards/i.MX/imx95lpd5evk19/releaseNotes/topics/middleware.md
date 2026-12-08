@@ -10,10 +10,6 @@
 :heading-offset: 2
 ```
 
-```{include} /release/commonrn/topics/nxp_voicespot.md
-:heading-offset: 2
-```
-
 ```{include} /release/commonrn/topics/nxp_usb.md
 :heading-offset: 2
 ```

@@ -15,7 +15,6 @@ The tabulated results cover findings that are classified as issues.
 |[Arch_xtensa](# "arch\/xtensa\/.*")|0|0|0|0|
 |[version](# "^.*\/mcuxsdk_version\.h$")|0|0|0|0|
 |[DSC_build_targets](# "arch\/dsp56800\/.*")|0|0|0|0|
-|[audio_examples/voice_spot_demo](# "examples_int\/audio_examples\/voice_spot_demo\/.*")|0|0|0|0|
 |[audio_examples](# "examples\/.*\/audio_examples\/.*; examples\/audio_examples\/.*; ecosystem\/.*\/examples\/.*\/audio_examples\/.*")|0|0|0|0|
 |[aws_examples](# "examples\/.*\/aws_examples\/.*; examples\/aws_examples\/.*; ecosystem\/.*\/examples\/.*\/aws_examples\/.*")|0|0|0|0|
 |[azure_examples](# "examples\/.*\/azure_examples\/.*; examples\/azure_examples\/.*")|0|0|0|0|
@@ -807,7 +806,6 @@ The tabulated results cover findings that are classified as issues.
 |[touch_examples](# "examples\/.*\/demo_apps\/touch_sensing\/.*; examples\/demo_apps\/touch_sensing\/.*; examples\/.*\/demo_apps\/touch_haptic\/.*; examples\/demo_apps\/touch_haptic\/.*")|0|0|0|0|
 |[midware_usb](# "middleware\/usb\/.*; ecosystem\/middleware\/usb\/.*")|0|0|0|3|
 |[midware_voice_seeker](# "middleware\/audio_voice\/components\/voice_seeker\/.*")|0|0|0|0|
-|[midware_voice_spot](# "middleware\/audio_voice\/components\/voice_spot\/.*")|0|0|0|0|
 |[midware_vit](# "middleware\/audio_voice\/components\/vit\/.*")|0|0|0|0|
 |[midware_wifi](# "middleware\/wifi_nxp\/.*")|2|1|2|82|
 |[mmcau_examples](# "examples\/.*\/mmcau_examples\/.*; examples\/mmcau_examples\/.*")|0|0|0|0|
