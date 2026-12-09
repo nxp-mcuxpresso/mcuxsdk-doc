@@ -24,25 +24,19 @@ This release spans **93 updated sub-repositories**, **3 newly added components**
 
 - **RPMsg-Lite shared-memory handling (`CVE-2026-118787`)** — A time-of-check to time-of-use (TOCTOU) race condition can allow a compromised peer core to modify message-handling state in shared memory. This issue can cause out-of-bounds memory access, denial of service, or memory corruption on the receiving core. This issue is fixed in RPMsg-Lite v5.6.0, which is part of MCUXpresso SDK 26.12.00.
 
-  *Acknowledgment: NXP would like to thank dread (d7ead) for the responsible disclosure.*
-
 - **RPMsg-Lite virtqueue input validation (`CVE-2026-118788`)** — Improper input validation in the virtqueue handling can allow a compromised peer core to supply invalid shared-memory descriptor data. This issue can cause out-of-bounds memory access, denial of service, or code execution on the receiving core. This issue is fixed in RPMsg-Lite v5.6.0, which is part of MCUXpresso SDK 26.12.00.
-
-  *Acknowledgment: NXP would like to thank dread (d7ead) for the responsible disclosure.*
 
 - **Timer Adapter Out-of-Bounds Write (`CVE-2026-133942`)** -An out-of-bounds write in the timer adapter component of the NXP MCUXpresso SDK up to 26.12.00-pvw1 may allow memory adjacent to a driver data structure to be corrupted on certain 64-bit targets. The impact depends on the application and the memory layout of the end product. 26.12.00-pvw2 has fixed this issue.
 
-  *Acknowledgment: NXP would like to thank Jaeyeong Lee, Ijae Kim, Myeonghun Pak, Yuho Choi, and Taegyu Kim for the responsible disclosure.*
-
 - **ADC Sensor Adapter Out-of-Bounds Write (`CVE-2026-133943`)** -An out-of-bounds write in the ADC sensor adapter component of the NXP MCUXpresso SDK up to v26.12.00-pvw1 may allow memory adjacent to a driver data structure to be corrupted on certain devices during driver initialization, potentially resulting in malfunction or denial of service. v26.12.00-pvw2 has fixed this issue.
-
-  *Acknowledgment: NXP would like to thank Jaeyeong Lee, Ijae Kim, Myeonghun Pak, Yuho Choi, Taegyu Kim for the responsible disclosure.*
 
 - **TrustZone non-secure callable veneers** — Non-secure callable (NSC) veneers in the Cortex-M33 TrustZone examples used non-secure pointers without checks. This defect allowed confused-deputy and TOCTOU access to secure memory. The veneers now check, copy, and bound each pointer before use. The fix also covers `rpmsg_lite_pingpong_tzm`. If your secure application is based on these examples, apply the same pattern.
 - **TF-M NXP platform isolation** — Three NXP platform defects in TF-M are fixed:
   - On MCX N and MCX A, an operator-precedence error in the AHB secure controller (AHBSC) flash rule marked too much flash as non-secure. On MCXN947 with 2 MB flash, 1536 kB was non-secure instead of 512 kB.
   - On MCXW23, the secure and non-secure split was not 64 kB aligned. The last 32 kB of the secure image was non-secure.
   - A failed session or PRNG initialization was reported as a loaded hardware unique key (HUK). The platform now checks the status and detects an unprovisioned key.
+
+- **USB stack 2.13.1 input validation** — The USB device class drivers (MTP, CCID, MSC, and CDC RNDIS) now validate host requests. The host hub driver validates hub descriptors and status. The USB PD stack and the PTN5110 driver bound chunked and extended messages and vendor-defined message (VDM) data-object counts. The USB Ethernet adapters validate frame length and ENET status.
 
 - **USB host PHDC manager example out-of-bounds write** — Fixed an out-of-bounds write vulnerability in the MCUXpresso SDK usb_host_phdc_manager example caused by insufficient validation of device-reported data lengths; resolved in **26.06.01-lts** and **26.12.00-pvw2**.
  
@@ -52,7 +46,6 @@ This release spans **93 updated sub-repositories**, **3 newly added components**
  
   *Acknowledgment: NXP would like to thank Puda Zhao for the responsible disclosure.*
 
-- **USB stack 2.13.1 input validation** — The USB device class drivers (MTP, CCID, MSC, and CDC RNDIS) now validate host requests. The host hub driver validates hub descriptors and status. The USB PD stack and the PTN5110 driver bound chunked and extended messages and vendor-defined message (VDM) data-object counts. The USB Ethernet adapters validate frame length and ENET status.
 - **USB and lwIP example input validation** — USB device and host examples now validate all host- or device-supplied lengths, offsets, and descriptors. The lwIP USB CDC-ECM and RNDIS ports copy frames with `pbuf_take()` and clamp the device-reported MTU and segment size. The `enet_qos` port checks `tot_len` and no longer overflows the TX buffer with chained pbufs.
 - **IEEE 802.15.4 MAC** — A beacon with pending addresses overflowed a heap buffer by up to 70 bytes. The overflow occurred in the framework serial communication interface (FSCI) beacon notification. The allocation is now correct. Frames from short address `0x0000` no longer bypass the allowlist.
 - **Wi-Fi driver and supplicant** — The Wi-Fi driver adds bounds checks for the High Efficiency (HE) Capabilities information element (IE) and the RSN IE. It also checks the Rx A-MSDU buffer. It also fixes out-of-bounds `priv[]` access and a command-response race that corrupted the stack. In `wpa_supplicant-rtos`, `pbkdf2_sha1()` no longer writes 32 bytes into shorter caller buffers.
