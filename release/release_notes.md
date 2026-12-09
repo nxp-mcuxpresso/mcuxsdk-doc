@@ -36,7 +36,7 @@ This release spans **93 updated sub-repositories**, **3 newly added components**
 
 - **ADC Sensor Adapter Out-of-Bounds Write (`CVE-2026-133943`)** -An out-of-bounds write in the ADC sensor adapter component of the NXP MCUXpresso SDK up to v26.12.00-pvw1 may allow memory adjacent to a driver data structure to be corrupted on certain devices during driver initialization, potentially resulting in malfunction or denial of service. v26.12.00-pvw2 has fixed this issue.
 
-*Acknowledgment: NXP would like to thank Jaeyeong Lee, Ijae Kim, Myeonghun Pak, Yuho Choi, Taegyu Kim for the responsible disclosure.*
+  *Acknowledgment: NXP would like to thank Jaeyeong Lee, Ijae Kim, Myeonghun Pak, Yuho Choi, Taegyu Kim for the responsible disclosure.*
 
 - **TrustZone non-secure callable veneers** — Non-secure callable (NSC) veneers in the Cortex-M33 TrustZone examples used non-secure pointers without checks. This defect allowed confused-deputy and TOCTOU access to secure memory. The veneers now check, copy, and bound each pointer before use. The fix also covers `rpmsg_lite_pingpong_tzm`. If your secure application is based on these examples, apply the same pattern.
 - **TF-M NXP platform isolation** — Three NXP platform defects in TF-M are fixed:
