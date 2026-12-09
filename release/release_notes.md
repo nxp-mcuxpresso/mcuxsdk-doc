@@ -30,6 +30,14 @@ This release spans **93 updated sub-repositories**, **3 newly added components**
 
   *Acknowledgment: NXP would like to thank dread (d7ead) for the responsible disclosure.*
 
+- **Timer Adapter Out-of-Bounds Write (`CVE-2026-133942`)** -An out-of-bounds write in the timer adapter component of the NXP MCUXpresso SDK up to 26.12.00-pvw1 may allow memory adjacent to a driver data structure to be corrupted on certain 64-bit targets. The impact depends on the application and the memory layout of the end product. 26.12.00-pvw2 has fixed this issue.
+
+  *Acknowledgment: NXP would like to thank Jaeyeong Lee, Ijae Kim, Myeonghun Pak, Yuho Choi, and Taegyu Kim for the responsible disclosure.*
+
+- **ADC Sensor Adapter Out-of-Bounds Write (`CVE-2026-133943`)** -An out-of-bounds write in the ADC sensor adapter component of the NXP MCUXpresso SDK up to v26.12.00-pvw1 may allow memory adjacent to a driver data structure to be corrupted on certain devices during driver initialization, potentially resulting in malfunction or denial of service. v26.12.00-pvw2 has fixed this issue.
+
+*Acknowledgment: NXP would like to thank Jaeyeong Lee, Ijae Kim, Myeonghun Pak, Yuho Choi, Taegyu Kim for the responsible disclosure.*
+
 - **TrustZone non-secure callable veneers** — Non-secure callable (NSC) veneers in the Cortex-M33 TrustZone examples used non-secure pointers without checks. This defect allowed confused-deputy and TOCTOU access to secure memory. The veneers now check, copy, and bound each pointer before use. The fix also covers `rpmsg_lite_pingpong_tzm`. If your secure application is based on these examples, apply the same pattern.
 - **TF-M NXP platform isolation** — Three NXP platform defects in TF-M are fixed:
   - On MCX N and MCX A, an operator-precedence error in the AHB secure controller (AHBSC) flash rule marked too much flash as non-secure. On MCXN947 with 2 MB flash, 1536 kB was non-secure instead of 512 kB.
