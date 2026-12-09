@@ -17,7 +17,7 @@ The GitHub installation method provides:
 ### Quick Start with Installer
 
 1. **Download MCUXpresso Installer**
-   - Visit: [MCUXpresso Installer](https://mcuxpresso.nxp.com/mcux-vscode/latest/html/MCUXpresso-Installer.html)
+   - Visit: [MCUXpresso Installer](https://mcuxpresso.nxp.com/mcux-vscode/latest/MCUXpresso-Installer.html)
    - Download for your operating system
 
 2. **Run Installer**

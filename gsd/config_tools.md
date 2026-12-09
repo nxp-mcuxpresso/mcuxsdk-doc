@@ -18,7 +18,7 @@ Open or import the configuration from the SDK project in the Config Tools and cu
 
 ## Visual Studio Code
 
-To open the configuration in Visual Studio Code, use the context menu for the project to access Config Tools. See [MCUXpresso Extension Documentation](https://mcuxpresso.nxp.com/mcux-vscode/latest/html/Working-with-MCUXpresso-Config-Tools.html) for details.  
+To open the configuration in Visual Studio Code, use the context menu for the project to access Config Tools. See [MCUXpresso Extension Documentation](https://mcuxpresso.nxp.com/mcux-vscode/latest/Working-with-MCUXpresso-Config-Tools.html) for details.\
 Otherwise, use the manual workflow described in detail in the following section.
 
 ## Manual Workflow

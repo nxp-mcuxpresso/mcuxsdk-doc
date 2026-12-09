@@ -84,7 +84,7 @@ While the content noted above has changed, the process for importing the SDK and
 
 
 ## Additional Resources
-- [MCUXpresso for VS Code Docs](https://docs.mcuxpresso.nxp.com/mcux-vscode/latest/html/index.html)
+- [MCUXpresso for VS Code Docs](https://docs.mcuxpresso.nxp.com/mcux-vscode/latest/index.html)
 - [MCUXpresso GitHub SDK Distribution](https://github.com/nxp-mcuxpresso/mcuxsdk-manifests)
 - [MCUxpresso Archive SDK Builder](https://mcuxpresso.nxp.com/)
 
