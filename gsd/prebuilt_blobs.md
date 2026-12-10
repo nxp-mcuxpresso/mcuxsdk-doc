@@ -1,8 +1,9 @@
 # Prebuilt Binary Blobs
 
-Some SDK components ship with prebuilt binary files (`.a`, `.lib`, `.bin`, etc.)
-that are **not included in the git repository itself**. Instead they are fetched
-on demand from a dedicated blob repository using the `west blobs` command.
+Some SDK components ship with prebuilt files (`.a`, `.lib`, `.bin`, `.FLM`, and large
+generated sources such as model data headers) that are **not included in the git
+repository itself**. Instead they are fetched on demand from a dedicated blob
+repository using the `west blobs` command.
 
 This keeps the main SDK checkout small and fast while still making the binaries
 available immediately when you need them.
@@ -15,9 +16,15 @@ You typically need blobs when:
 
 - You are building an example that links against a prebuilt library (e.g. a machine
   learning inference engine, a wireless stack library, or a graphics middleware).
-- After a fresh `west init` + `west update`, the build fails with a linker error
-  about a missing `.a` or `.lib` file.
+- You are building an example that embeds a prebuilt image, for example a DSP image
+  loaded by the Cortex-M core, or compiles a large data file such as a model or a
+  web page.
+- After a fresh `west init` + `west update`, CMake stops with
+  `Cannot find source file` or `Prebuilt files used by this project have not been fetched`,
+  or the link fails on a missing `.a`, `.lib` or `.bin` file.
 - You run `west blobs check` and see `MISSING` entries.
+
+Fetching is part of workspace setup: see [Repository Setup](repo_setup.md).
 
 ---
 
@@ -64,8 +71,8 @@ west blobs list
 ## License
 
 By fetching blobs you accept the license terms bundled with each blob set.
-The applicable license file is located alongside `mcux_blobs.yml` in the
-relevant SDK subdirectory (for example `mcuxsdk/examples/LICENSE`).
+The applicable license file is named by the `license-path` of each entry in
+`mcux_blobs.yml`, relative to the directory of that file.
 
 Some blob sets require explicit license acceptance. If a blob has
 `click-through: True`, `west blobs fetch` will prompt you to confirm before
@@ -75,7 +82,8 @@ downloading.
 
 ## Keeping blobs up to date
 
-After running `west update` (which updates the SDK source), re-run:
+After running `west update` (which updates the SDK source), and after switching
+branches, rebasing or bisecting in a repository that has a `mcux_blobs.yml`, re-run:
 
 ```bash
 west blobs fetch
@@ -88,7 +96,19 @@ only new or changed blobs are downloaded.
 
 ## Troubleshooting
 
-### Build error: cannot find `-lsomething` or missing `.a` / `.bin`
+### Build error: `Cannot find source file`, cannot find `-lsomething`, or missing `.a` / `.bin`
+
+CMake stops at configure time when a source or header listed by the example is a
+prebuilt file that has not been fetched. Newer SDK versions name the file and its
+`mcux_blobs.yml`:
+
+```
+Prebuilt files used by this project have not been fetched:
+  .../mcuxsdk/examples/wifi_examples/wifi_webconfig/httpsrv_fs_data.c
+    listed in .../mcuxsdk/examples/mcux_blobs.yml
+```
+
+Fetch the files and configure again:
 
 ```bash
 west blobs fetch          # fetch all missing blobs

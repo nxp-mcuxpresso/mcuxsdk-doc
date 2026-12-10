@@ -93,7 +93,19 @@ west update_board --set board frdmmcxw23
 west update_board --set device mcxw23
 ```
 
-### Step 3: Verify Installation
+### Step 3: Fetch Prebuilt Binaries
+
+Some prebuilt files, such as libraries, DSP images, flash algorithms and large data files, are not stored in git.
+Each repository that needs them lists them in an `mcux_blobs.yml` file. Fetch them into the workspace:
+
+```bash
+west blobs fetch
+```
+
+Without this step, builds of examples that use these files stop at the CMake configure step or at link time. See
+[Prebuilt Binary Blobs](prebuilt_blobs.md) for details.
+
+### Step 4: Verify Installation
 
 Confirm successful setup:
 
@@ -204,6 +216,9 @@ git pull
 # Update all component repositories
 cd ..
 west update
+
+# Fetch new or changed prebuilt binaries
+west blobs fetch
 ```
 
 **For Targeted Workspace:**
@@ -215,6 +230,9 @@ git pull
 # Update board-specific repositories
 cd ..
 west update_board --set board your_board_name
+
+# Fetch new or changed prebuilt binaries
+west blobs fetch
 ```
 
 ### Workspace Status
@@ -245,6 +263,11 @@ west list
 - Full SDK workspace requires approximately 7-8 GB
 - Targeted workspace typically requires 1-2 GB
 - Use board-specific setup to reduce workspace size
+
+**Missing Prebuilt Files:**
+- CMake stops with `Cannot find source file` or `Prebuilt files used by this project have not been fetched`, or the
+  link fails on a missing `.a`, `.lib` or `.bin`: run `west blobs fetch` from the workspace root
+- Run `west blobs check` to list missing or outdated prebuilt files
 
 **Repository Management Issues:**
 - Verify board/device names match available configurations
