@@ -24,10 +24,15 @@ and adjust the topics list below:
 
 /gsd/installation.md
 /gsd/explore_sdk.md
-topics/installing_third_party_patch.md
-topics/debug/README.md
 /gsd/first_build.md
-topics/run_a_demo_using_iar.md
+topics/installing_third_party_patch.md
+topics/build_targets.md
+/gsd/package/run_a_demo_using_arm__gcc.md
+topics/setup_armgcc.md
+/gsd/run_a_demo_using_iar.md
+topics/setup_iar.md
+/gsd/run_a_demo_using_mdk.md
+topics/setup_mdk.md
 ```
 
 <!--
