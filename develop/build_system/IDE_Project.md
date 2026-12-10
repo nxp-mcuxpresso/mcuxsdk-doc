@@ -736,13 +736,24 @@ Supported options for CodeWarrior are:
     Use a non-empty filename prefix without `\ / : * ? " < > |`.
     Omitting the name disables launch group generation.
 
-    Example:
+    To establish a shared debug connection in the generated CodeWarrior
+    projects, each secondary project must set `shared_group_name` to the
+    same value as the primary project's `launch_group_name`.
+
+    For example:
 
     ```yaml
+    # Primary image
     codewarrior:
       sharing-workspace:
         - ../../mu_polling_secondary_core/codewarrior/mu_polling_secondary_core_${SB_CONFIG_secondary_core_id}
       launch_group_name: mu_polling_group
+    ```
+
+    ```yaml
+    # Secondary image
+    codewarrior:
+      shared_group_name: mu_polling_group
     ```
 
     Select the generated group under **Debug as > Debug Configurations > Launch Group**.
