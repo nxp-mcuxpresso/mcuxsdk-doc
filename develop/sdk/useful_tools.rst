@@ -299,3 +299,4 @@ SDK Explorer
    :maxdepth: 1
 
    SDK Explorer <../../scripts/mcuxsdk_explore/README.md>
+   SDK Explorer: Binaries tab <../../scripts/mcuxsdk_explore/resources/binaries/user_guide.md>

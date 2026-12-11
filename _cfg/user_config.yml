@@ -164,6 +164,10 @@ modules:
       pattern: scripts/mcuxsdk_explore/resources/*.gif
     - root: .
       pattern: scripts/mcuxsdk_explore/resources/*.png
+    - root: .
+      pattern: scripts/mcuxsdk_explore/resources/binaries/user_guide.md
+    - root: .
+      pattern: scripts/mcuxsdk_explore/resources/binaries/*.png
   dev_build_system:
     default: true
     external_contents:
