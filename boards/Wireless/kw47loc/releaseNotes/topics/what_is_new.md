@@ -1,27 +1,37 @@
 # What is new 
 
-The following updates were implemented with respect to the previous SDK release version \(26.12.00-pvw1\).
+The following updates were implemented with respect to the previous SDK release version \(26.12.00-pvw2\).
 
 -   **Bluetooth LE Host Stack and Applications**
 
     ### Note: Version 1.10.23 is the first NXP Bluetooth LE Host release officially certified according to the Bluetooth® Core Specification Version 6.3.
 
     ### Added
-	-   loc_reader Localization Data Export now outputs CDE (Channel Distance Estimate) distance results.
+	-   Connection Event RSSI Monitoring HCI command support at host and application level.
+	-   CS application data logging now exposes the full running configuration.
+	-   Disconnect reason is now printed as its enum name in the example applications.
 
     ### Improved
-	-   Flash/RAM optimization for the Connection Subrating feature.
-	-   Simplified Inline PCT Transfer (IPT) configuration (no longer requires enabling LL Experimental Features).
+	-   ATT and GATT layer memory review and optimization.
+	-   RADE/RADEX now allow iq_r to be NULL when Inline PCT Transfer (IPT) is used.
+	-   Console output no longer clamps negative RADE distance to 0 in calibration mode.
+	-   Consolidated duplicated helper functions across the Bluetooth example applications.
 
     ### Fixed
-	-   NVM: replaced direct flash reads with the FlashRead API for async flash driver consistency.
-	-   Fixed missing comma in `gGapDefaultConnectionRequestParameters_d` (gap_types.h).
+	-   Corrected Insufficient Encryption Key Size handling.
+	-   Fixed owner pairing deriving all-0xFF (invalid) bonding data on the CS Digital Key anchor.
+	-   Corrected forced conversion of structural variables in the CS ranging profile.
+	-   Restored the remote (reflector) Tone Quality Indicator for antenna paths 1-3 in the CS parsing.
+	-   Corrected antenna ordering of the Quality byte in the BTCS server and client parsing.
+	-   Fixed gAppParseRssiInfo data handling that caused a hardfault on the LOC Reader example (KW47-LOC).
+	-   Corrected the value of maPctRotationParams.
 	-   Miscellaneous Coverity fixes.
+	-   Miscellaneous CERT-C fixes.
 	-   Miscellaneous MISRA fixes.
 	-   Miscellaneous MSG fixes.
 
     ### Changed
-	-   Removed unused BLE_HCI.xml package descriptor.
+	-   Renamed the digital key keywords to the shorter dk form.
 
     -   Details can be found in github repository **nxp-mcuxpresso/mcuxsdk-middleware-bluetooth-host/CHANGELOG.md**.
 

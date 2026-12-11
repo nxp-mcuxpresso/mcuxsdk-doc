@@ -1,24 +1,26 @@
 # What is new 
 
-The following updates were implemented with respect to the previous SDK release version \(26.12.00-pvw1\).
+The following updates were implemented with respect to the previous SDK release version \(26.12.00-pvw2\).
 
 -   **Bluetooth LE Host Stack and Applications**
 
     ### Note: Version 1.10.23 is the first NXP Bluetooth LE Host release officially certified according to the Bluetooth® Core Specification Version 6.3.
 
+    ### Added
+	-   Connection Event RSSI Monitoring HCI command support at host and application level.
+	-   Disconnect reason is now printed as its enum name in the example applications.
+
     ### Improved
-	-   Flash/RAM optimization for the Connection Subrating feature.
-	-   Simplified Inline PCT Transfer (IPT) configuration (no longer requires enabling LL Experimental Features).
+	-   ATT and GATT layer memory review and optimization.
+	-   Consolidated duplicated helper functions across the Bluetooth example applications.
 
     ### Fixed
-	-   NVM: replaced direct flash reads with the FlashRead API for async flash driver consistency.
-	-   Fixed missing comma in `gGapDefaultConnectionRequestParameters_d` (gap_types.h).
+	-   Corrected Insufficient Encryption Key Size handling.
+	-   Raised the idle task minimal stack size to fix a stack overflow in the OTA server.
 	-   Miscellaneous Coverity fixes.
+	-   Miscellaneous CERT-C fixes.
 	-   Miscellaneous MISRA fixes.
 	-   Miscellaneous MSG fixes.
-
-    ### Changed
-	-   Removed unused BLE_HCI.xml package descriptor.
 
     -   Details can be found in github repository **nxp-mcuxpresso/mcuxsdk-middleware-bluetooth-host/CHANGELOG.md**.
 
