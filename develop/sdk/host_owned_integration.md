@@ -2,7 +2,7 @@
 
 Use the experimental `mcux_sdk_attach()` facade when your product must own `project()`, compiler selection, external dependencies, startup, linker script and final executable. It loads existing SDK device/driver/component descriptions into **one host-created library**; it does not export one target per component or acquire third-party sources.
 
-This differs from `find_package(McuxSDK)`, which creates an SDK-managed `app` and uses the SDK project initialization. See [SDK Integration](integration.md) for that mode.
+Unlike attachment, package integration uses SDK project initialization to create and manage `app`. See [SDK Integration](integration.md) for that mode, and [CMake target layout](../build_system/Build_System.md#cmake-target-layout) for how flags are scoped in each mode.
 
 Set `SdkRootDirPath` to a populated SDK checkout before including the facade. Including `mcux_dependency.cmake` only defines APIs; attachment requires `MCUX_USE_TARGET_SCOPED_FLAGS=ON`. One aggregate SDK attachment per configure is currently supported.
 

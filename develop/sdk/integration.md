@@ -4,11 +4,13 @@ Choose the entry point according to who owns the build:
 
 | Entry point | Project and final-image ownership |
 | --- | --- |
-| `find_package(McuxSDK)` | SDK initialization creates `McuxSDK` and SDK-managed `app`; the package supplies its startup/linker configuration. |
+| `find_package(McuxSDK)` | The package creates `McuxSDK`. SDK project initialization creates `app` and manages the final link for an executable `app`, with SDK-provided startup and linker defaults. |
 | Include `mcux.cmake` before `project()` | Full SDK project initialization; useful for an application outside the normal example tree, not a minimal host-owned dependency. |
 | `mcux_sdk_attach()` after native `project()` | Host owns compiler, startup, linker script and final image; SDK descriptions populate a host-created library. See [Host-Owned CMake Integration](host_owned_integration.md). |
 
 Package/lite consumption uses target-scoped SDK flags by default. Host base/per-configuration flags remain host-owned, and CMake applies them normally; do not copy them into SDK option targets. SDK-private compile settings must not leak to unrelated targets, and SDK final-link settings apply only to an SDK-owned executable. Use a pristine build directory when switching the SDK root or flag engine.
+
+See [CMake target layout](../build_system/Build_System.md#cmake-target-layout) for the primary targets and where compile and final-link flags apply in each mode.
 
 ## McuxSDK CMake Package
 
@@ -43,7 +45,7 @@ There are 2 ways to use the McuxSDK CMake package:
 
 ### Create Example With `find_package(McuxSDK)`
 
-When using McuxSDK CMake package, you just simply needs to write `find_package(McuxSDK)`  at the beginning of the application `CMakeLists.txt` file, then build system will get all needed drivers, components and middlewares for designated devices and boards and build them into a static library called `McuxSDK`.  This `McuxSDK` has been linked to target `app` in advance, you only need to add the example specific sources/include/configuration.
+Call `find_package(McuxSDK)` before `project()` in the application `CMakeLists.txt` file. The package adds the selected drivers, components and middleware to the `McuxSDK` static library. SDK project initialization creates `app`, which links `McuxSDK` privately.
 
 Here is an example:
 

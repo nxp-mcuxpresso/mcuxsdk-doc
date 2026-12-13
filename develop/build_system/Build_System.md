@@ -56,15 +56,35 @@ mcux_convert_binary(BINARY ${APPLICATION_BINARY_DIR}/${MCUX_SDK_PROJECT_NAME}.bi
 
 ## Compiler and linker flag ownership
 
-SDK settings use target-scoped flags by default (`MCUX_USE_TARGET_SCOPED_FLAGS=ON`). Existing `mcux_add_*` / `mcux_remove_*` calls and device/driver/component CMake descriptions keep their syntax. Ordered add/remove/replace operations are applied to SDK-owned targets rather than stored in shared `CMAKE_*_FLAGS` variables.
+SDK settings use target-scoped flags by default (`MCUX_USE_TARGET_SCOPED_FLAGS=ON`). Existing `mcux_add_*` / `mcux_remove_*` calls and device/driver/component CMake descriptions keep their syntax. Ordered add/remove/replace operations affect targets registered with the SDK rather than shared `CMAKE_*_FLAGS` variables.
 
-- Full SDK builds own their application target and final link.
-- `find_package(McuxSDK)` creates the `McuxSDK` library and an SDK-managed `app` target. Both receive required SDK compile settings; an executable `app` also receives SDK final-link settings.
-- Host-owned basic/lite or `mcux_sdk_attach()` integration keeps final-image ownership with the host. SDK-private options must not be made PUBLIC merely to supply CPU/ABI requirements; share an explicit device/platform interface instead.
-
-In package/lite consumption, host base and per-configuration `CMAKE_<LANG>_FLAGS` and linker flags remain host-owned. Native CMake applies them normally; do not copy them into SDK option targets again. The full SDK-owned project path retains its existing cleanup of active configuration defaults.
+In package and host-owned builds, host base and per-configuration `CMAKE_<LANG>_FLAGS` and linker flags remain host-owned. Native CMake applies them normally; do not copy them into SDK option targets again. The full SDK-owned project path retains its existing cleanup of active configuration defaults.
 
 The temporary legacy comparison path is `MCUX_USE_TARGET_SCOPED_FLAGS=OFF`. Use a pristine build directory when switching modes; OFF is not a long-term workaround for a scoped-mode regression.
+
+### CMake target layout
+
+`MCUX_SDK_PROJECT_NAME` names the primary target that SDK descriptions populate. Selecting a driver or component normally adds its sources and includes to that target rather than creating a CMake target per Kconfig component. The table shows the main targets in each mode and where target-scoped flags apply.
+
+| Integration mode | `MCUX_SDK_PROJECT_NAME` | Targets receiving SDK compile flags | Target receiving SDK final-link flags |
+| --- | --- | --- | --- |
+| Full SDK (`mcux.cmake`) | The SDK project target, named after the project with a core ID suffix when configured | The SDK project target | The same target, only when it is an executable |
+| CMake package (`find_package(McuxSDK)`) | `McuxSDK`, the static library created by the package | `McuxSDK` and `app` | `app`, only when it is an executable |
+| Host-owned attachment (`mcux_sdk_attach()`) | The existing host library passed as `TARGET` | The attached library | None; the host owns the final link |
+| Low-level host-owned lite | The SDK library named by the host | The SDK library, registered by SDK helpers such as `mcux_add_source()` | None; the host owns the final link |
+
+In package mode, the SDK's `project()` creates `app`, which links `McuxSDK` privately. SDK source descriptions populate `McuxSDK`; use native `target_*` commands on `app` for application-only settings.
+
+In low-level lite integration, `basic_settings_lite.cmake` initializes SDK build settings without creating the library that will hold SDK sources. The host creates that library and sets `MCUX_SDK_PROJECT_NAME` to its name before calling helpers such as `mcux_add_source()`.
+
+The SDK stores flag state and separate lists of compile and final-link targets on `mcux_build_properties`. At the end of CMake configuration, it attaches two internal `INTERFACE` libraries:
+
+- `mcux_sdk_compile_options` supplies C, C++ and assembly options to registered compile targets. The SDK links it `PRIVATE` to executables and compiled libraries. A registered `INTERFACE` library forwards the options as usage requirements to its consumers. Supported external modules can have their own registered targets; an arbitrary linked library is not registered just because it is an SDK dependency.
+- `mcux_sdk_link_options` supplies link options and is linked `PRIVATE` only to registered SDK final-link executables. For toolchains that link through the compiler driver, it also carries the flags for the link language. Dedicated linkers do not receive those compiler flags through this interface.
+
+These three targets are implementation details, not interfaces for sharing platform settings. In the attach example, `nxp_sdk` links `product_device` as `PUBLIC`, so `product_image` inherits the device definitions and includes through `nxp_sdk` without inheriting SDK-private flags. Share any required CPU/ABI options through a platform interface or a device interface that supports exporting them. The host still supplies startup code, the linker script and final-link policy.
+
+In SDK component descriptions, use `mcux_add_interface_macro()` for definitions that SDK consumers need. This exports only the named definitions, not the SDK's private compile options.
 
 See [SDK Integration](../sdk/integration.md) for package/manual entry points and [Host-Owned CMake Integration](../sdk/host_owned_integration.md) for the experimental attach API.
 
