@@ -14,7 +14,7 @@ The SDK auxiliary image embeds an XMCD in its boot header. Boot ROM reads this a
 
 Use the SDK `auxiliary` demo built with the `xspi_nor_psram` target.
 
-1. Build the auxiliary demo with target `xspi_nor_psram_debug`.
+1. Build the auxiliary demo with target `xspi_nor_psram_debug` or `xspi_nor_psram_release`.
 2. Set the boot switch to `0b00` (XSPI NOR boot mode) and reset the board.
 3. Program the auxiliary image into XSPI NOR flash (standard Unified Linkage flash flow).
 

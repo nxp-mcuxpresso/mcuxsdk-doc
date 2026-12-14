@@ -1,6 +1,6 @@
 # Installing 3rd Party Patch
 
-Official 3rd Party Support from Segger and IAR is not available at this moment. Please contact NXP to get 3rd party patch download link.
+Official 3rd Party Support from Segger and IAR is not available at this moment. You can download NXP 3rd party patch in MCUXPresso website with [Link](https://mcuxpresso.nxp.com/download/7fc2ddcba486303446bd773705d82578).
 
 The RT2660 debug patch is now a **combined IAR + J-Link patch**, shipped as `iar_segger_support_patch_rt2660_vX.Y.zip`.
 
