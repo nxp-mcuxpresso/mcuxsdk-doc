@@ -8,7 +8,7 @@ The following updates were implemented with respect to the previous SDK release 
 
     ### Added
 	-   Connection Event RSSI Monitoring HCI command support at host and application level.
-	-   Disconnect reason is now printed as its enum name in the example applications.
+	-   Disconnect reason is now displayed as its enum name in the example applications.
 
     ### Improved
 	-   ATT and GATT layer memory review and optimization for KW43.

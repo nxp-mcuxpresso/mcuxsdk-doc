@@ -8,21 +8,21 @@ The following updates were implemented with respect to the previous SDK release 
 
     ### Added
 	-   Connection Event RSSI Monitoring HCI command support at host and application level.
-	-   CS application data logging now exposes the full running configuration.
-	-   Disconnect reason is now printed as its enum name in the example applications.
+	-   Channel Sounding (CS) application data logging now exposes the full running configuration.
+	-   Disconnect reason is now displayed as its enum name in the example applications.
 
     ### Improved
 	-   ATT and GATT layer memory review and optimization.
 	-   Enabled low power for the MCXW70 Bluetooth sample applications (aligned with MCXW72).
-	-   Console output no longer clamps negative RADE distance to 0 in calibration mode.
+	-   Console output no longer clamps negative RADE distance to `0` in calibration mode.
 	-   Consolidated duplicated helper functions across the Bluetooth example applications.
-	-   RADE/RADEX: calibration data is kept in a separate buffer (csCalBuf), new pde_rade() parameter and rade_cal_deinit() API.
+	-   RADE/RADEX: calibration data is kept in a separate buffer (`csCalBuf`), new `pde_rade()` parameter and `rade_cal_deinit()` API.
 
     ### Fixed
 	-   Corrected Insufficient Encryption Key Size handling.
 	-   Corrected forced conversion of structural variables in the CS ranging profile.
 	-   Restored the remote (reflector) Tone Quality Indicator for antenna paths 1-3 in the CS parsing.
-	-   Corrected the value of maPctRotationParams.
+	-   Corrected the value of `maPctRotationParams`.
 	-   Raised the idle task minimal stack size to fix a stack overflow in the OTA server.
 	-   Miscellaneous Coverity fixes.
 	-   Miscellaneous CERT-C fixes.
