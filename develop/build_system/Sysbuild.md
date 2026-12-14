@@ -155,6 +155,30 @@ west build -b evkmimxrt1160 --sysbuild examples/multicore_examples/hello_world/p
 ```
 This config file has the highest priority over all.
 
+## Flash order
+
+When no `--domain` is specified, `west flash` flashes the images listed under `flash_order` in the build directory's `domains.yaml`, from top to bottom. Without explicit flash dependencies, images are flashed in the order they were added to Sysbuild. The build order does not determine the flash order.
+
+To flash only one image for the current invocation, specify its domain name:
+
+```bash
+west flash -d build --domain <image>
+```
+
+In the main project's `sysbuild.cmake`, after adding the images, use `sysbuild_add_dependencies(FLASH <image> <image-to-flash-first>)` to set the relative order of two images that must be flashed separately. For example, to flash the secondary image before the main image:
+
+```cmake
+sysbuild_add_dependencies(FLASH ${DEFAULT_IMAGE} hello_world_secondary_core)
+```
+
+If the secondary image is embedded in the main image and must not be flashed separately, mark it as build-only instead:
+
+```cmake
+set_property(TARGET hello_world_secondary_core PROPERTY BUILD_ONLY TRUE)
+```
+
+A build-only image is still built but is omitted from the default flash list. Keep any existing build dependencies. After changing the flash settings, rebuild and check `flash_order` in the generated `domains.yaml`.
+
 ## Kconfig GUI
 
 The sysbuild projects can be configured with Kconfig GUI just like a normal project in the build system. The only difference is the target name, for main project, they're menuconfig or guiconfig, for sub project, you must add project name prefix to differ each target. 
