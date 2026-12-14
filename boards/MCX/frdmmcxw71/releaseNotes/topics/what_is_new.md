@@ -46,30 +46,26 @@ The following updates were implemented with respect to the previous SDK release 
 -   **Connectivity framework**
 
     - **Major Changes**
-        - [NVM] Refactored NVM handling to centralize address computation using offset-based flash access helpers (`*_AtOffset`) instead of stored flash addresses, reducing unsafe pointer arithmetic. `NvUpdateSize()` now returns `uint16_t`, added `NV_PartitionBlankCheckAtOffset()`, and deprecated `NvIsMemoryAreaBlank()`. Also fixed a data integrity issue in `NvSaveAllDataSetEntry()` and various Coverity/CERT-C findings.
-        - [platform] IFR BLE BD address is now reversed to match the BLE Host stack expectation. The `PLATFORM_IFR_BD_ADDR_IS_MSB_FIRST` option was removed with the reverse loop reworked accordingly.
-        - [OTA] Introduced `gOtaEraseWholePartitionOnInit_d` option (KW43 only, disabled by default) to erase the whole OTA partition at start of image transfer.
-        - [wireless_mcu] Replaced the critical section in `PLATFORM_RemoteActiveReq()` and `PLATFORM_RemoteActiveRel()` with a shared mutex to reduce critical section duration. These APIs must not be called from ISR anymore.
-        - [wireless_nbu] Updated the low power callback to check for pending RPMSG buffers so the NBU enters WFI only when a Tx message is pending, reducing main core latency.
+        - [DevMgr][platform] Platform functions now use the Device Manager service internally instead of HwParameter APIs. The feature is enabled by the `gPlatformUseDevMgr_d` compile flag. `PLATFORM_GetBDAddr()` and `PLATFORM_GetIeee802_15_4Addr()` are kept for backward compatibility as `DEVMGR_GetBdAddress()`/`DEVMGR_Get154Address()` aliases. `PLATFORM_LoadHwParams()` renamed to `PLATFORM_Xtal32MHzInit()`, `DEVMGR_Set*` accessors now write only when the value differs, 32 MHz trim is stored permanently with `PLATFORM_Apply32MHzXOTrim()`, and NBU/Core1 platforms no longer pull in the DevMgr service.
+        - [DevMgr] New Device Manager abstraction layer with APIs `DEVMGR_GetBdAddress`/`DEVMGR_SetBdAddress`, `DEVMGR_Get154Address`/`DEVMGR_Set154Address`, `DEVMGR_Get32MHzTrim`/`DEVMGR_Set32MHzTrim`/`DEVMGR_Get32kHzTrim`/`DEVMGR_Set32kHzTrim` to abstract access to HwParameter/CFPA/NMPA across platforms. If the HwParameter BD address is blank, a random address is generated.
+        - [wireless_mcu] Added `PLATFORM_RemoteActiveReqUnsafe()` and `PLATFORM_RemoteActiveRelUnsafe()` mutex-free variants safe to call from a critical section (e.g. the Power Manager low-power callback). `PLATFORM_EnterPowerDown()` now uses the Unsafe variants directly.
+        - [SecLib][PSA] Added `SecLib_HMAC_SHA256` implementation using PSA API with HW acceleration on kw43_mcxw70, mcxw23 and wireless_mcu platforms.
 
     - **Minor Changes**
-        - [platform][zephyr] Zephyr feature flag overrides are now owned by the framework repo in a per platform `configs/fwk_config_zephyr.h`, included at the top of `fwk_config.h` under `__ZEPHYR__`, removing the dual maintenance with the Zephyr integration. Platforms: kw43_mcxw70, kw45_k32w1_mcxw71, kw47_mcxw72, mcxw23, rw61x.
-        - [NVS] Replaced `memcpy()` by `HAL_FlashRead()` for internal flash reads so that HAL checks and Async Flash mode synchronization are not bypassed.
-        - [wireless_mcu] Added the missing `fwk_config.h` as first include in the kw43_mcxw70, kw45_k32w1_mcxw71 and kw47_mcxw72 platform files so that feature flag overrides are taken into account.
-        - [settings] Added IAR compiler support for iterable sections and disabled the `SETTINGS_NAME_END` IAR warning.
-        - [SecLib_RNG] Added to `RNG_psa.c` seed support including WorkQueue-based automatic reseeding `gRngEnableAutoReseed_d`, NBU seed forwarding via `PLATFORM_SendRngSeed()`, reseed counter logic `gRngMaxRequests_d`, and new APIs `RNG_NotifyReseedNeeded()` and `RNG_IsReseedNeeded()`.
-        - [OTA] Added a blank check of the OTA partition to avoid unnecessary erase operations and refactored `OTA_MakeHeadRoom()`.
+        - [wireless_mcu][coex] The default COEX configuration now enables RF_NOT_ALLOWED for the 802.15.4 link layer as well as BLE (`link_layer_rfna_select` 0x01 -> 0x05), and `PLATFORM_InitCOEX()` no longer rejects non BLE-only settings.
+        - [OTA] Replaced direct memory reads with `HAL_FlashRead()` for internal flash and disabled post-write verification on KW43 (incompatible with async flash).
+        - [zephyr][NVS/Settings] Aligned vendored NVS/Settings port and CRC lib to Zephyr v4.4.1 baseline and added coexistence glue for combined edgefast_open builds.
+        - [wireless_mcu] Guarded `platform_set_static_shmem_config()` with `RL_ALLOW_CUSTOM_SHMEM_CONFIG` to fix build when the macro is not defined.
 
     - **Bug Fixes**
-        - [WorkQ] Increased the default `FWK_SYSWORKQ_STACK_SIZE` from 608 to 640 bytes to fix a stack overflow on the system work queue thread.
-        - [platform][TSTMR] Fixed the 56 bit version of the timestamp, now reading the TSTMR instance base and testing only the base pointer validity.
-        - [wireless_mcu] Fixed FRO6M calibration by replacing `FWK_MRCC_TSTMR0_CC`/`FWK_MRCC_TSTMR0_MUX` macros with `MRCC_CC`/`MRCC_MUX` from `fsl_clock.h` and preserving the MUX clock selection in `PLATFORM_StartFro6MCalibration()`.
-        - [zephyr][lib][crc] Fixed build conflict with EdgeFast OPN CRC by guarding CRC sources with the Zephyr common framework component check to avoid symbol redefinition.
-        - [NVM] Fixed offset validation in `NvGetEntryFromDataPtr()` and corrected the bottom record address calculation in `NvGetPageFreeSpace()` when `gUnmirroredFeatureSet_d` is undefined.
-        - [docs] Fixed Sphinx/docutils warnings and errors in the framework documentation.
-        - [SFC] Prevent unnecessary SFA measurement retrieval when SFC is disabled by adding a check in the SFC ISR to verify that the SFC module is enabled before retrieving the SFA frequency measurement.
-        - [Coverity] Various Coverity compliance fixes in SecLib (DHKey handling in `SecLib_GenerateBluetoothF5KeysSecure()`) and OTA (replaced union with structure for callback/argument passing in message buffer).
-        - [MISRA][CERT-C] Various MISRA, CERT-C and Coverity compliance fixes gathered across platform, LowPower, ICS (wireless_mcu and wireless_nbu), OTA, FSCI, SFC, SecLib and NVM modules.
+        - [DevMgr][KW4x] Xtal 32 MHz and 32 kHz trim values are now checked before being applied, and the `DEVMGR_Set32MHzTrim()`/`DEVMGR_Set32kHzTrim()` setters reject out-of-range values with `DEVMGR_Error_c`. On KW43, the trim is now stored in CFPA `xtal32m_cfg`/`xtal32k_cfg` with bits[7:6] = `0b10`. Any other value is treated as not provisioned and the board default trim is used, so trims written by an earlier release must be programmed again. On KW45 and KW47, HwParameter values are range-checked.
+        - [SecLib][ELE200] Added missing mutex protection: `SecLib_AES_128_CMAC_LsbFirstInput_Multipart()` holds the mutex for the whole operation, `SecLib_AES_128_CCM()` takes it before setting the key, and `sss_sscp_key_object_free()` calls are now protected.
+        - [NVM] Fixed the recovery of an NVM page copy interrupted by a reset, which could make `NvModuleInit()` return `gNVM_MetaInfoInvalidError_c` and cause a reset loop. `NvSaveRamTable()` now writes the top page counter last, `NvCopyPage()` skips outdated records with an invalid meta instead of failing the copy, `NvInternalDefragmentedCopy()` rebuilds fragmented records when `gNvUseExtendedFeatureSet_d` is disabled, and `NvAttemptToSalvageWhatCanBe()` selects the readable page with the greatest counter when neither page is valid.
+        - [DevMgr] Fixed the Zephyr build in `PLATFORM_Xtal32MHzInit()`.
+        - [freertos_utils] Fixed FreeRTOS tick loss after flash operations in the idle hook: `FWK_PostIdleHookTickCompensation()` now computes the idle hook duration with `PLATFORM_GetTimeStampDeltaUs()`, which applies the FRO6M ratio correction. Added `PLATFORM_GetTimeStampDeltaUs()` on mcxw23.
+        - [ble] Fixed HCI packet length checks regression that rejected valid HCI/ACL packets larger than 255 bytes. Introduced shared `HCI_MIN_LEN`/`HCI_MAX_LEN` macros across mcxw23, rw61x, wireless_mcu and wireless_nbu BLE layers.
+        - [fault_handlers] Fixed compiler warnings when `SDK_DEBUGCONSOLE` is configured as `DEBUGCONSOLE_DISABLE`.
+        - [Coverity][MISRA][CERT-C] Various Coverity, MISRA and CERT-C compliance fixes gathered across DevMgr (rule 8.6 stubs), fault_handlers (UNINIT), FSCI and SecLib (union access annotations, UNINIT), platform Int_flash (ECC fault range overflow), wireless_mcu BLE error encoding and temperature moving-average overflow clamping, LowPower timestamp wrap handling, LPTMR mask (CERT INT31-C), and freertos_utils `US_TO_TICK` saturation.
 
 -   **IEEE 802.15.4**
      - API cleanup: remove unmaintained slotted support
