@@ -73,7 +73,7 @@ config HELLO_WORLD_EXAMPLE_MACRO
 2. Set `mainmenu` to give the GUI title
 3. Set the example specific configurations
 
-> The Kconfig process will take the example specific Kconfig as the highest priority entry point. If not provided, then it will take the mcuxsdk/Kconfig.mcuxpresso instead.
+> Unless the build explicitly sets `KCONFIG_ROOT`, it uses the example's `Kconfig` if present. Otherwise, it uses `mcuxsdk/Kconfig`, which sources `Kconfig.mcuxpresso`.
 
 ## prj.conf
 

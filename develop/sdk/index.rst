@@ -1,10 +1,8 @@
 Developing with MCUXpresso SDK
 ==============================
 
-As illustrated in previous chapters, MCUXpresso SDK is based on CMake and Kconfig to build. Please go through the `Build and Configuration System`_ before you start developing.
-
-.. _Build and Configuration System:
-   ../build_system/index.html
+See :doc:`SDK workspace structure </gsd/explore_sdk>` to locate SDK sources, board files, and build inputs.
+For how the SDK uses those files, see :doc:`Build and Configuration System <../build_system/index>`.
 
 .. toctree::
    :maxdepth: 1

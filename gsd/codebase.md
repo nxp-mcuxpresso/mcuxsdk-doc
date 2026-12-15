@@ -10,10 +10,10 @@ Based on the manifest structure, the SDK consists of four main repository catego
 The manifest repo (mcuxsdk-manifests) contains the west.yml manifest file that tracks all other repositories in the SDK.
 
 ### Base Repositories
-Recorded in `submanifests/base.yml` and loaded in the root west.yml manifest file. These are the foundational repositories that build the SDK:
+The root `west.yml` imports the foundational SDK repositories from `submanifests/base.yml` and `submanifests/devices/`:
+- **Core**: Common drivers and the SDK build and configuration system
 - **Devices**: MCU-specific support packages
-- **Examples**: Demonstration applications and code samples
-- **Boards**: Board support packages
+- **Examples**: Demonstration applications and code samples, with board-specific example files under `mcuxsdk/examples/_boards/`
 
 ### Middleware Repositories
 Recorded in the `submanifests/middleware` subdirectory, categorized according to functionality:
@@ -50,4 +50,4 @@ Internal repositories are hosted on NXP's private Git infrastructure.
 
 ## Workspace Management
 
-The west tool manages repository synchronization, version tracking, and workspace updates. All repositories are checked out under the `mcuxsdk/` directory with their designated paths defined in the manifest files.
+The west tool manages repository synchronization, version tracking, and workspace updates. The manifest repository is at `manifests/`, and its manifest files define the checkout paths for SDK sources under `mcuxsdk/`. See [Workspace Structure](explore_sdk.md) for the directory layout and CMake and Kconfig entry points.

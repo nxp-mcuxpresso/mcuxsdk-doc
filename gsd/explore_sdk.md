@@ -1,20 +1,20 @@
 # Workspace Structure
 
-After you initialize your SDK workspace, it creates a specific directory structure that organizes all SDK components. This structure is identical for both GitHub Repository SDK and Repository-Layout SDK Package.
+The GitHub Repository SDK and the Repository-Layout SDK Package use the layout described here. The Classic SDK Package uses a different layout.
 
 ## Top-Level Organization
 
 ```
 your-sdk-workspace/
 ├── manifests/          # West manifest repository
-└── mcuxsdk/           # Main SDK content
+└── mcuxsdk/            # SDK source tree
 ```
 
-The `mcuxsdk/` directory serves as your primary working directory and contains all the SDK components.
+The manifests define where the SDK source repositories are placed under `mcuxsdk/`. The directories available depend on which repositories were checked out or included in the package.
 
 ## SDK Component Layout
 
-Based on the actual SDK structure, the main directories include:
+The paths below are relative to `mcuxsdk/`.
 
 | Directory | Contents | Purpose |
 |-----------|----------|---------|
@@ -22,16 +22,32 @@ Based on the actual SDK structure, the main directories include:
 | `cmake/` | Build system modules | CMake configuration and build rules |
 | `components/` | Software components | Reusable software libraries and utilities |
 | `devices/` | Device support packages | MCU-specific headers, startup code, linker scripts |
+| `docs/` | SDK documentation | Getting started, development, and reference guides |
 | `drivers/` | Peripheral drivers | Hardware abstraction layer for MCU peripherals |
-| `examples/` | Sample applications | Demonstration code and reference implementations |
+| `examples/` | Sample applications and board support for examples | Reuse application code across boards |
 | `middleware/` | Optional software stacks | Networking, graphics, security, and other libraries |
-| `rtos/` | Operating system support | FreeRTOS integration |
+| `rtos/` | Operating system support | RTOS integration, such as FreeRTOS and ThreadX |
 | `scripts/` | Build and utility scripts | West extensions and development tools |
-| svd | Svd files for devices, this is optional because of large size. Customers run `west manifest config group.filter +optional` and `west update mcux-soc-svd` to get this folder. |
+| `share/` | SDK CMake package files | Locate the SDK from a CMake project |
+| `svd/` | Optional device SVD files | Peripheral register descriptions for tools |
+
+In a west checkout, the `mcux-soc-svd` project is part of the `optional` manifest group.
+
+## CMake and Kconfig File Locations
+
+| Scope | CMake | Kconfig and configuration values |
+|-------|-------|---------------------------------|
+| SDK | `cmake/extension/mcux.cmake` initializes the SDK build. The root `CMakeLists.txt` collects device, board, and component build files. | The root `Kconfig` sources `Kconfig.mcuxpresso`, which collects the SDK option definitions. |
+| Example | `examples/<category>/<example>/CMakeLists.txt` defines the application project and its sources. | An optional `Kconfig` in the example directory sources `Kconfig.mcuxpresso` and can define application options. An optional `prj.conf` sets values for Kconfig symbols. |
+| Board or core | `examples/_boards/<board>/<category>/<example>/` can contain an optional `reconfig.cmake` to adjust the build for that board or core. | Optional `prj.conf` files under the board directory supply board- and core-specific values. The example can also source board-specific `Kconfig` definitions when needed. |
+
+Unless the build explicitly sets `KCONFIG_ROOT`, it uses the example's `Kconfig` if it exists, or the SDK root `Kconfig` if it does not.
+
+See the [Build System](../develop/build_system/Build_System.md) for the CMake build flow and the [Configuration System](../develop/build_system/Configuration_System.md#prjconf) for the order in which `prj.conf` files are applied.
 
 ## Example Organization
 
-Examples follow a two-tier structure separating common code from board-specific implementations:
+The `examples/` directory separates application projects, board-specific files, and support code shared across examples.
 
 ### Common Example Files
 ```
@@ -44,35 +60,44 @@ examples/demo_apps/hello_world/
 ```
 
 ### Board-Specific Files
+
+The board port is separate from the application project. Here are selected files for `hello_world` on FRDM-MCXN947:
+
 ```
-examples/_boards/your_board/demo_apps/hello_world/
-├── app.h                      # Board specific application header
-├── example_board_readme.md    # Board specific documentation
-├── hardware_init.c            # Board specific hardware initialization
-├── pin_mux.c                  # Pin multiplexing configuration
-├── pin_mux.h                  # Pin multiplexing header definitions
-├── hello_world.bin            # Pre-built binary for quick testing
-├── hello_world.mex            # MCUXpresso Config Tools project file
-├── prj.conf                   # Board specific Kconfig configuration
-└── reconfig.cmake             # Board specific cmake configuration overrides
+examples/_boards/frdmmcxn947/demo_apps/hello_world/
+├── example_board_readme.md
+├── pin_mux.c
+├── pin_mux.h
+├── prj.conf
+├── reconfig.cmake
+└── cm33_core0/
+    ├── app.h
+    ├── hardware_init.c
+    ├── prj.conf
+    └── reconfig.cmake
 ```
+
+For this example, the board-level `reconfig.cmake` includes the matching core's file when present. The exact files and core subdirectories vary by example and board.
+
+### Shared Example Support
+
+`examples/_common/` holds reusable support that is not tied to one example or board. For example, `project_segments/` contains shared build and configuration fragments for board initialization, and `components/` contains reusable example components.
 
 ## Device Support Structure
 
-Device support is organized hierarchically by MCU family:
+Device support is organized by portfolio, series, and device. For the device on FRDM-MCXN947, selected files and directories are:
 
 ```
 devices/
-└── MCX/                    # MCU portfolio
-    ├── MCXW/              # MCU family
-        ├── MCXW235/       # Specific device
-            ├── MCXW235.h          # Device register definitions
-            ├── drivers/           # Device-specific drivers
-            ├── gcc/              # GNU toolchain files
-            ├── iar/              # IAR toolchain files
-            ├── mcuxpresso/       # MCUXpresso IDE files
-            ├── startup_MCXW235.c # Startup and vector table
-            └── system_MCXW235.c  # System initialization
+└── MCX/
+    └── MCXN/
+        └── MCXN947/
+            ├── CMakeLists.txt
+            ├── Kconfig
+            ├── MCXN947_cm33_core0.h
+            ├── system_MCXN947_cm33_core0.c
+            ├── gcc/
+            └── iar/
 ```
 
 ## Middleware Organization
@@ -91,15 +116,16 @@ Middleware components are categorized by functionality and maintained in separat
 ## Documentation Structure
 
 SDK documentation is distributed across multiple locations:
-- `docs/` - Core SDK documentation and build infrastructure
+- `docs/` - Core SDK documentation and documentation build infrastructure
+- `docs/develop/build_system/` - CMake build system and Kconfig configuration reference
 - Component repositories - API documentation and integration guides
-- Board directories - Hardware-specific setup instructions
+- `examples/_boards/` - Board-specific example setup instructions
 
 For complete documentation, refer to the [online documentation](https://docs.mcuxpresso.nxp.com/mcuxsdk/latest/).
 
 ## Understanding Example Structure
 
-Each example has **two README files**:
+Repository examples can have a general README and a separate board-specific README:
 
 ### 1. General README: `examples/demo_apps/hello_world/readme.md`
 - What the example does
@@ -111,4 +137,4 @@ Each example has **two README files**:
 - Hardware connections required
 - Board-specific behavior notes
 
-**Tip**: Always check both readme files - start with the general one, then read the board-specific one for detailed setup.
+Start with the general README, then check the board-specific README if one is provided.
