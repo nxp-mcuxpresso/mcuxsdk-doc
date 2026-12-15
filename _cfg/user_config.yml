@@ -2382,6 +2382,24 @@ modules:
     doxygen_runner:
       doxyfile: docs/_doxygen/lib_dox_v1/Doxyfile_lib_PDF_RM_MIMXRT685S
       outdir: drivers/RT/RT600/MIMXRT685S
+  board_imxrtl345mb:
+    default: true
+    external_contents:
+    - root: docs
+      pattern: boards/index.rst
+    - root: docs
+      pattern: boards/RT/index.rst
+    - root: docs
+      pattern: boards/RT/imxrtl345mb/*
+    - root: .
+      pattern: examples/_boards/imxrtl345mb/**/*.md
+    - root: .
+      pattern: drivers/RT/RTL345/IMXRTL3459AAA/index.rst
+    - root: .
+      pattern: devices/RT/RTL345/IMXRTL3459AAA/drivers/**/ChangeLog_*.md
+    doxygen_runner:
+      doxyfile: docs/_doxygen/lib_dox_v1/Doxyfile_lib_PDF_RM_IMXRTL3459AAA
+      outdir: drivers/RT/RTL345/IMXRTL3459AAA
   board_mimxrt700evk:
     default: true
     external_contents:
