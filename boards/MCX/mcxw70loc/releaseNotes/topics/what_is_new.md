@@ -32,25 +32,30 @@ The following updates were implemented with respect to the previous SDK release 
     -   Details can be found in github repository **nxp-mcuxpresso/mcuxsdk-middleware-bluetooth-host/CHANGELOG.md**.
 
 -   **Bluetooth LE Controller**
-    - Fixed the issue where the gNotifConnEventOver_c Enhanced Notification Event was not reported by the device under certain circumstances.
-    - Fixed the issue where the minimum output power setting was wrong (removed the support of PA index 0).
-    - Fixed the issue where the device crashed due to false positive memory leak detection (an encryption change event is not sent when an HCI reset occurs during the encryption procedure).
-    - Fixed the issue where a device was reset due to memory corruption.
-    - Fixed EBQ certification subrating test LL/CON/CEN/BV-145 (inconclusive EBQ status).
-    - Enhancement: introduced the antenna diversity for Bluetooth LE connection.
-    - Enhancement: increased DC Offset Correction (DCOC) calibration retries from 2 to 4.
+    - Fixed an issue where the timestamp reported in the `gNotifPhyReq` Enhanced Notification event was invalid on the Central role.
+    - Fixed an issue where reconnecting to a Fob while monitoring RSSI was rejected with error 0x010B.
+    - Fixed an issue where the Central did not transmit CONNECT_IND to an unbonded Peripheral during directed advertising.
+    - Fixed an issue where an endless internal LL_CONNECTION_PARAM_REQ loop could occur when connection parameter requests collided.
+    - Fixed an issue where invalid RSSI values (0x7F) were reported in notifications for packets received with a wrong CRC.
+    - Fixed an issue where connection setup was delayed until a scan request was received during BLE/15.4 coexistence.
+    - Fixed an issue where an unexpected second LL_CHANNEL_MAP_IND was sent after LE_Set_Host_Channel_Classification.
+    - Implemented reporting of the SNR of scanned packets in the Enhanced Notification event.
     PAwR:
-    - Fixed issue where periodic advertising interval was reported as 0 in the LE Periodic Avertising Report event (when Sync Info offset was equal to 0). 
+    - Fixed an issue where the NBU could hang when a PAwR response slot coincided with an ACL connection event.
     Handover:
-    - Fixed issue where connection anchor start time computation for small connection intervals (at connection parameter update procedure during RSSI monitoring) was not correct.
-    - Enhancement: removed one extra RX window in some cases during RSSI monitoring to save power.
-    - Enhancement: updated handover anchor search command to reduce the HCI traffic and apply RX latency during RSSI monitoring for low power.
+    - Fixed an issue where the NBU could get stuck while receiving a time sync event during Handover.
+    - Fixed an issue where the anchor monitor could miss the RX latency at a connection update instant during Handover.
+    - Updated the RSSI monitoring event to report a valid RSSI and handle for anchor-monitored links, and added compact event formats.
     Channel Sounding:
-    - Fixed issue where Initiator did not transmit CS-SYNC on different antennas as requested and wrongly reported antenna identifier to Host.
-    - Fixed the issue where CS activity could not be scheduled when high value of subrate factor and latency was used.
-    - Enhancement: added antenna switch support.
-    Genfsk:
-    - Fixed issue where timestamp was invalid after running over 72 minutes.
+    - Fixed an issue where inline phase return was enabled in hardware regardless of the CS role; it is now applied for the Reflector only.
+    - Fixed an issue where the CS sniffer did not follow the `sniffantsw` setting for all antenna configurations.
+    - Fixed an issue where the PCT-I value reported in the subevent result with IPT enabled was incorrect (it now reports the magnitude).
+    - Implemented a per-channel compensation table for external filters (PCT phase rotation), configurable through the 
+      HCI HADM NXP_CONFIG vendor command. This functionality is available for experimentation only.
+    - Updated the HCI HADM NXP_CONFIG vendor command so that the length of each parameter can be specified.
+    - Implemented HADM mode change support (CS handoff/delegation).
+    - Fixed an issue where the NBU could fault in the CS sniffer when a subevent result reported an error.
+    - Updated CS-SYNC antenna selection to improve antenna diversity.
 
 -   **Transceiver drivers (XCVR)**
     -   Added support for Bluetooth LE Channel Sounding.

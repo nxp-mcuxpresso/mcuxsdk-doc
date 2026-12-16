@@ -13,7 +13,20 @@ The following changes have been implemented compared to the previous SDK release
     -   Details can be found in github repository **nxp-mcuxpresso/mcuxsdk-middleware-bluetooth-host/CHANGELOG.md**.
 
 -   **Bluetooth LE Controller**
-    No major update.
+    - Fixed an issue where the timestamp reported in the `gNotifPhyReq` Enhanced Notification event was invalid on the Central role.
+    - Fixed an issue where reconnecting to a Fob while monitoring RSSI was rejected with error 0x010B.
+    - Fixed an issue where the Central did not transmit CONNECT_IND to an unbonded Peripheral during directed advertising.
+    - Fixed an issue where an endless internal LL_CONNECTION_PARAM_REQ loop could occur when connection parameter requests collided.
+    - Fixed an issue where invalid RSSI values (0x7F) were reported in notifications for packets received with a wrong CRC.
+    - Fixed an issue where connection setup was delayed until a scan request was received during BLE/15.4 coexistence.
+    - Fixed an issue where an unexpected second LL_CHANNEL_MAP_IND was sent after LE_Set_Host_Channel_Classification.
+    - Implemented reporting of the SNR of scanned packets in the Enhanced Notification event.
+    PAwR:
+    - Fixed an issue where the NBU could hang when a PAwR response slot coincided with an ACL connection event.
+    Handover:
+    - Fixed an issue where the NBU could get stuck while receiving a time sync event during Handover.
+    - Fixed an issue where the anchor monitor could miss the RX latency at a connection update instant during Handover.
+    - Updated the RSSI monitoring event to report a valid RSSI and handle for anchor-monitored links, and added compact event formats.
 
 -   **Transceiver Drivers (XCVR)**
     -   Added API to control Power Amplifier (PA) ramp type and duration.

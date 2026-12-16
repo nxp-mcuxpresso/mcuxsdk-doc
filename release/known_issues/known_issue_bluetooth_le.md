@@ -31,7 +31,7 @@ Limitations:
 -   RTT with Sounding Sequence is not supported.
 -   Maximum 6 Channel Sounding procedures are supported in parallel.
 -   Phase measurement bias is within certification range (<1.7x2πns) with KW47 EVK board. However, if different PCB or antenna matching is used, some bias may appear due to increased delay.
--   For experimental feature IPT(Inline PCT Transfer), only 1x1 configuration is supported.
+-   For experimental feature IPT(Inline PCT Transfer), only 1x1 reflector configuration is supported.
 -   Channel Sounding Channel Map Update procedure may not function when high value of subrate factor and latency is used.
 
 Known issues:
