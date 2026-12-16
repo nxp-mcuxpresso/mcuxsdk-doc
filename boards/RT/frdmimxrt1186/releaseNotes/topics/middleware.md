@@ -78,6 +78,10 @@
 :heading-offset: 2
 ```
 
+```{include} /release/commonrn/topics/nxp_secure_storage.md
+:heading-offset: 2
+```
+
 ```{include} /release/commonrn/topics/arm_mbedtls_3x.md
 :heading-offset: 2
 ```

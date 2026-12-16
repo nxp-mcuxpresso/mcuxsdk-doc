@@ -18,10 +18,10 @@
 ```{include} /drivers/bbnsm/doxygen/ChangeLog_bbnsm.md
 :heading-offset: 2
 ```
-```{include} /drivers/cache/armv7-m7/doxygen/ChangeLog_cache.md
+```{include} /drivers/cache/xcache/doxygen/ChangeLog_cache.md
 :heading-offset: 2
 ```
-```{include} /drivers/cache/xcache/doxygen/ChangeLog_cache.md
+```{include} /drivers/cache/armv7-m7/doxygen/ChangeLog_cache.md
 :heading-offset: 2
 ```
 ```{include} /devices/RT/RT1180/MIMXRT1189/drivers/doxygen/ChangeLog_clock.md
@@ -109,6 +109,9 @@
 :heading-offset: 2
 ```
 ```{include} /drivers/i3c/doxygen/ChangeLog_i3c_edma.md
+:heading-offset: 2
+```
+```{include} /drivers/i3c/doxygen/ChangeLog_i3c_msg_dma.md
 :heading-offset: 2
 ```
 ```{include} /drivers/iee/doxygen/ChangeLog_iee.md

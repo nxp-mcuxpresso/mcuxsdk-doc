@@ -117,6 +117,9 @@
 ```{include} /drivers/i3c/doxygen/ChangeLog_i3c_edma.md
 :heading-offset: 2
 ```
+```{include} /drivers/i3c/doxygen/ChangeLog_i3c_msg_dma.md
+:heading-offset: 2
+```
 ```{include} /drivers/inputmux/doxygen/ChangeLog_inputmux.md
 :heading-offset: 2
 ```

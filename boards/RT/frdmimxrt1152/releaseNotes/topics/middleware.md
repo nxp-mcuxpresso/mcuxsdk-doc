@@ -50,7 +50,15 @@
 :heading-offset: 2
 ```
 
+```{include} /release/commonrn/topics/nxp_openvg.md
+:heading-offset: 2
+```
+
 ```{include} /release/commonrn/topics/nxp_wifi.md
+:heading-offset: 2
+```
+
+```{include} /release/commonrn/topics/verisilicon_vglite.md
 :heading-offset: 2
 ```
 
@@ -91,6 +99,10 @@
 ```
 
 ```{include} /release/commonrn/topics/mcuboot_opensource.md
+:heading-offset: 2
+```
+
+```{include} /release/commonrn/topics/nxp_secure_storage.md
 :heading-offset: 2
 ```
 

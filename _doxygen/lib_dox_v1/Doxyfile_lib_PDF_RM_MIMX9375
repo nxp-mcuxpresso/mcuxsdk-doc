@@ -770,6 +770,10 @@ INPUT = @SDK_BASE@/devices/i.MX/i.MX937/MIMX9375/drivers/doxygen/clock.dox \
         @SDK_BASE@/drivers/i3c/fsl_i3c_edma.h \
         @SDK_BASE@/drivers/i3c/doxygen/i3c.dox \
         @SDK_BASE@/drivers/i3c/fsl_i3c.h \
+        @SDK_BASE@/drivers/i3c/doxygen/i3c_msg_dma.dox \
+        @SDK_BASE@/drivers/i3c/fsl_i3c_msg_dma.h \
+        @SDK_BASE@/drivers/i3c/fsl_i3c_port.h \
+        @SDK_BASE@/drivers/i3c/fsl_i3c_port.h \
         @SDK_BASE@/drivers/irqsteer_1/doxygen/irqsteer.dox \
         @SDK_BASE@/drivers/irqsteer_1/fsl_irqsteer.h \
         @SDK_BASE@/drivers/isi/doxygen/isi.dox \
@@ -880,6 +884,9 @@ INPUT = @SDK_BASE@/devices/i.MX/i.MX937/MIMX9375/drivers/doxygen/clock.dox \
         @SDK_BASE@/drivers/flexio/fsl_flexio.h \
         @SDK_BASE@/drivers/i3c/fsl_i3c_edma.h \
         @SDK_BASE@/drivers/i3c/fsl_i3c.h \
+        @SDK_BASE@/drivers/i3c/fsl_i3c_msg_dma.h \
+        @SDK_BASE@/drivers/i3c/fsl_i3c_port.h \
+        @SDK_BASE@/drivers/i3c/fsl_i3c_port.h \
         @SDK_BASE@/drivers/irqsteer_1/fsl_irqsteer.h \
         @SDK_BASE@/drivers/isi/fsl_isi.h \
         @SDK_BASE@/drivers/ldb_1/fsl_ldb.h \
@@ -2331,6 +2338,7 @@ PREDEFINED = FSL_FEATURE_SOC_ADC_COUNT = 1 \
              FSL_FEATURE_FLEXIO_TIMCFG_TIMDCE_FIELD_WIDTH = 3 \
              FSL_FEATURE_FLEXIO_HAS_PIN_REGISTER = 1 \
              FSL_FEATURE_FLEXIO_HAS_DOZE_MODE_SUPPORT = 1 \
+             FSL_FEATURE_FLEXIO_HAS_TIMER_STATUS_DMA = 1 \
              FSL_FEATURE_RGPIO_HAS_ATTRIBUTE_CHECKER = 0 \
              FSL_FEATURE_RGPIO_REGISTERS_WIDTH = 32 \
              FSL_FEATURE_RGPIO_HAS_IRQ_CONFIG = 1 \

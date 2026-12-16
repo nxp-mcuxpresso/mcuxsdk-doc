@@ -759,6 +759,10 @@ INPUT = @SDK_BASE@/devices/i.MX/i.MX93W/MIMX93W52/drivers/fsl_clock.h \
         @SDK_BASE@/drivers/i3c/fsl_i3c_edma.h \
         @SDK_BASE@/drivers/i3c/doxygen/i3c.dox \
         @SDK_BASE@/drivers/i3c/fsl_i3c.h \
+        @SDK_BASE@/drivers/i3c/doxygen/i3c_msg_dma.dox \
+        @SDK_BASE@/drivers/i3c/fsl_i3c_msg_dma.h \
+        @SDK_BASE@/drivers/i3c/fsl_i3c_port.h \
+        @SDK_BASE@/drivers/i3c/fsl_i3c_port.h \
         @SDK_BASE@/drivers/lpi2c/doxygen/lpi2c_edma.dox \
         @SDK_BASE@/drivers/lpi2c/fsl_lpi2c_edma.h \
         @SDK_BASE@/drivers/lpi2c/doxygen/lpi2c.dox \
@@ -2091,6 +2095,7 @@ PREDEFINED = FSL_FEATURE_SOC_ADC_COUNT = 1 \
              FSL_FEATURE_SOC_ENET_QOS_COUNT = 1 \
              FSL_FEATURE_SOC_FLEXCAN_COUNT = 1 \
              FSL_FEATURE_SOC_FLEXIO_COUNT = 2 \
+             FSL_FEATURE_SOC_FRACT_PLL_COUNT = 5 \
              FSL_FEATURE_SOC_I3C_COUNT = 2 \
              FSL_FEATURE_SOC_I2S_COUNT = 2 \
              FSL_FEATURE_SOC_IOMUXC_GPR_COUNT = 1 \
@@ -2123,6 +2128,9 @@ PREDEFINED = FSL_FEATURE_SOC_ADC_COUNT = 1 \
              FSL_FEATURE_ADC_CHANNEL_GROUPS_COUNT = 2 \
              FSL_FEATURE_ADC_THRESHOLDS_COUNT = 8 \
              FSL_FEATURE_ADC_SELF_TEST_THRESHOLDS_COUNT = 6 \
+             FSL_FEATURE_ADC_HAS_EXTERNAL_TRIGGER = 0 \
+             FSL_FEATURE_BBNSM_HAS_SET_CLR_TOG = 0 \
+             FSL_FEATURE_BBNSM_HAS_NO_SYNC_WAIT = 0 \
              FSL_FEATURE_FLEXCAN_HAS_DOZE_MODE_SUPPORT = 1 \
              FSL_FEATURE_FLEXCAN_HAS_GLITCH_FILTER = 1 \
              FSL_FEATURE_FLEXCAN_HAS_EXTENDED_FLAG_REGISTER = 1 \
@@ -2200,6 +2208,7 @@ PREDEFINED = FSL_FEATURE_SOC_ADC_COUNT = 1 \
              FSL_FEATURE_FLEXIO_TIMCFG_TIMDCE_FIELD_WIDTH = 3 \
              FSL_FEATURE_FLEXIO_HAS_PIN_REGISTER = 1 \
              FSL_FEATURE_FLEXIO_HAS_DOZE_MODE_SUPPORT = 1 \
+             FSL_FEATURE_FLEXIO_HAS_TIMER_STATUS_DMA = 1 \
              FSL_FEATURE_RGPIO_HAS_ATTRIBUTE_CHECKER = 0 \
              FSL_FEATURE_RGPIO_REGISTERS_WIDTH = 32 \
              FSL_FEATURE_RGPIO_HAS_IRQ_CONFIG = 1 \
@@ -2216,6 +2225,7 @@ PREDEFINED = FSL_FEATURE_SOC_ADC_COUNT = 1 \
              FSL_FEATURE_I3C_HAS_IBI_PAYLOAD_SIZE_OPTIONAL_BYTE = 0 \
              FSL_FEATURE_I3C_HAS_START_SCL_DELAY = 1 \
              FSL_FEATURE_I3C_HAS_NO_MASTER_DMA_WDATA_REG = 0 \
+             FSL_FEATURE_ISI_SUPPORT_DEST = 0 \
              FSL_FEATURE_XCACHE_LINESIZE_BYTE = 16 \
              FSL_FEATURE_XCACHE_HAS_NO_WRITE_BUF = 1 \
              FSL_FEATURE_LPI2C_HAS_ROLE_SPLIT_IRQ = 0 \
@@ -2271,6 +2281,7 @@ PREDEFINED = FSL_FEATURE_SOC_ADC_COUNT = 1 \
              FSL_FEATURE_LPUART_HAS_CTRL_SWAP = 0 \
              FSL_FEATURE_LPUART_HAS_MODIR_RTSWATER = 1 \
              FSL_FEATURE_MEMORY_HAS_ADDRESS_OFFSET = 1 \
+             FSL_FEATURE_MIPI_DSI_HAS_DBI = 0 \
              FSL_FEATURE_MU_SIDE_A = 1 \
              FSL_FEATURE_MU_HAS_RESET_ASSERT_INT = 0 \
              FSL_FEATURE_MU_HAS_RESET_DEASSERT_INT = 0 \

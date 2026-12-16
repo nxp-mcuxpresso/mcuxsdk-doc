@@ -10,11 +10,7 @@
 :heading-offset: 2
 ```
 
-```{include} /release/commonrn/topics/arm_psa_test.md
-:heading-offset: 2
-```
-
-```{include} /release/commonrn/topics/arm_trusted_firmware_m.md
+```{include} /release/commonrn/topics/nxp_psa_crypto_driver.md
 :heading-offset: 2
 ```
 
@@ -31,6 +27,10 @@
 ```
 
 ```{include} /release/commonrn/topics/nxp_multicore.md
+:heading-offset: 2
+```
+
+```{include} /release/commonrn/topics/arm_mbedtls.md
 :heading-offset: 2
 ```
 

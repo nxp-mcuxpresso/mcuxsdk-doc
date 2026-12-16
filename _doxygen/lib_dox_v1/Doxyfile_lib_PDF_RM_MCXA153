@@ -774,6 +774,10 @@ INPUT = @SDK_BASE@/devices/MCX/MCXA/MCXA153/drivers/romapi/doxygen/romapi.dox \
         @SDK_BASE@/drivers/i3c/fsl_i3c_edma.h \
         @SDK_BASE@/drivers/i3c/doxygen/i3c.dox \
         @SDK_BASE@/drivers/i3c/fsl_i3c.h \
+        @SDK_BASE@/drivers/i3c/doxygen/i3c_msg_dma.dox \
+        @SDK_BASE@/drivers/i3c/fsl_i3c_msg_dma.h \
+        @SDK_BASE@/drivers/i3c/fsl_i3c_port.h \
+        @SDK_BASE@/drivers/i3c/fsl_i3c_port.h \
         @SDK_BASE@/drivers/inputmux/doxygen/inputmux.dox \
         @SDK_BASE@/drivers/inputmux/fsl_inputmux.h \
         @SDK_BASE@/drivers/lpadc/doxygen/lpadc.dox \
@@ -2154,6 +2158,7 @@ PREDEFINED = FSL_FEATURE_SOC_AOI_COUNT = 1 \
              FSL_FEATURE_LPADC_HAS_CMDH_CMPEN = 1 \
              FSL_FEATURE_LPADC_HAS_CTRL_CALHS = 1 \
              FSL_FEATURE_LPADC_HAS_CFG2_JLEFT = 1 \
+             FSL_FEATURE_LPADC_HAS_CFG_REFSEL = 1 \
              FSL_FEATURE_LPADC_TCTRL_COUNT = 4 \
              FSL_FEATURE_LPADC_HAS_INTERNAL_TEMP_SENSOR = 1 \
              FSL_FEATURE_LPADC_TEMP_SENS_BUFFER_SIZE = 2 \
@@ -2168,6 +2173,9 @@ PREDEFINED = FSL_FEATURE_SOC_AOI_COUNT = 1 \
              FSL_FEATURE_MCX_CMC_HAS_NO_FLASHCR_WAKE = 0 \
              FSL_FEATURE_MCX_CMC_HAS_BSR_SCR_BIT = 0 \
              FSL_FEATURE_MCX_CMC_HAS_DBGCTL_REG = 1 \
+             FSL_FEATURE_MCX_CMC_HAS_USBFS_WAKEUP = 0 \
+             FSL_FEATURE_MCX_CMC_HAS_ITRC_WAKEUP = 0 \
+             FSL_FEATURE_MCX_CMC_HAS_CPU1_WAKEUP = 0 \
              FSL_FEATURE_LPCMP_HAS_CCR1_FUNC_CLK_SEL = 1 \
              FSL_FEATURE_LPCMP_HAS_IER_RRF_IE = 1 \
              FSL_FEATURE_LPCMP_HAS_CSR_RRF = 1 \

@@ -60,6 +60,9 @@
 ```{include} /drivers/i3c/doxygen/ChangeLog_i3c_edma.md
 :heading-offset: 2
 ```
+```{include} /drivers/i3c/doxygen/ChangeLog_i3c_msg_dma.md
+:heading-offset: 2
+```
 ```{include} /drivers/lpi2c/doxygen/ChangeLog_lpi2c.md
 :heading-offset: 2
 ```

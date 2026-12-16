@@ -96,6 +96,9 @@
 ```{include} /drivers/i3c/doxygen/ChangeLog_i3c_edma.md
 :heading-offset: 2
 ```
+```{include} /drivers/i3c/doxygen/ChangeLog_i3c_msg_dma.md
+:heading-offset: 2
+```
 ```{include} /drivers/igf/doxygen/ChangeLog_igf.md
 :heading-offset: 2
 ```
@@ -187,6 +190,9 @@
 :heading-offset: 2
 ```
 ```{include} /drivers/tstmr/doxygen/ChangeLog_tstmr.md
+:heading-offset: 2
+```
+```{include} /drivers/usdhc/doxygen/ChangeLog_usdhc.md
 :heading-offset: 2
 ```
 ```{include} /drivers/xbar_1/doxygen/ChangeLog_xbar.md

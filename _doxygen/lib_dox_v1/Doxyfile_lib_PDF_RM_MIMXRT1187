@@ -776,6 +776,10 @@ INPUT = @SDK_BASE@/drivers/acmp/doxygen/acmp.dox \
         @SDK_BASE@/drivers/i3c/fsl_i3c_edma.h \
         @SDK_BASE@/drivers/i3c/doxygen/i3c.dox \
         @SDK_BASE@/drivers/i3c/fsl_i3c.h \
+        @SDK_BASE@/drivers/i3c/doxygen/i3c_msg_dma.dox \
+        @SDK_BASE@/drivers/i3c/fsl_i3c_msg_dma.h \
+        @SDK_BASE@/drivers/i3c/fsl_i3c_port.h \
+        @SDK_BASE@/drivers/i3c/fsl_i3c_port.h \
         @SDK_BASE@/drivers/iee/doxygen/iee.dox \
         @SDK_BASE@/drivers/iee/fsl_iee.h \
         @SDK_BASE@/drivers/iee_apc/fsl_iee_apc.h \
@@ -906,6 +910,9 @@ INPUT = @SDK_BASE@/drivers/acmp/doxygen/acmp.dox \
         @SDK_BASE@/drivers/gpt/fsl_gpt.h \
         @SDK_BASE@/drivers/i3c/fsl_i3c_edma.h \
         @SDK_BASE@/drivers/i3c/fsl_i3c.h \
+        @SDK_BASE@/drivers/i3c/fsl_i3c_msg_dma.h \
+        @SDK_BASE@/drivers/i3c/fsl_i3c_port.h \
+        @SDK_BASE@/drivers/i3c/fsl_i3c_port.h \
         @SDK_BASE@/drivers/iee/fsl_iee.h \
         @SDK_BASE@/drivers/iee_apc/fsl_iee_apc.h \
         @SDK_BASE@/drivers/kpp/fsl_kpp.h \
@@ -2343,6 +2350,7 @@ PREDEFINED = FSL_FEATURE_SOC_ACMP_COUNT = 4 \
              FSL_FEATURE_LPADC_HAS_CMDH_CMPEN = 1 \
              FSL_FEATURE_LPADC_HAS_CTRL_CALHS = 0 \
              FSL_FEATURE_LPADC_HAS_CFG2_JLEFT = 1 \
+             FSL_FEATURE_LPADC_HAS_CFG_REFSEL = 1 \
              FSL_FEATURE_LPADC_TCTRL_COUNT = 8 \
              FSL_FEATURE_LPADC_TEMP_SENS_BUFFER_SIZE = 2 \
              FSL_FEATURE_LPADC_TEMP_PARAMETER_SLOP = 789.2 \
@@ -2450,6 +2458,7 @@ PREDEFINED = FSL_FEATURE_SOC_ACMP_COUNT = 4 \
              FSL_FEATURE_FLEXIO_TIMCFG_TIMDCE_FIELD_WIDTH = 3 \
              FSL_FEATURE_FLEXIO_HAS_PIN_REGISTER = 1 \
              FSL_FEATURE_FLEXIO_HAS_DOZE_MODE_SUPPORT = 1 \
+             FSL_FEATURE_FLEXIO_HAS_TIMER_STATUS_DMA = 1 \
              FSL_FEATURE_FLEXSPI_HAS_NO_DATA_LEARN = 1 \
              FSL_FEATURE_FLEXSPI_HAS_INTEN_AHBBUSERROREN = 1 \
              FSL_FEATURE_FLEXSPI_HAS_AHBCR_CLRAHBTX_RXBUF = 1 \
@@ -2683,7 +2692,7 @@ PREDEFINED = FSL_FEATURE_SOC_ACMP_COUNT = 4 \
              FSL_FEATURE_SINC_CHANNEL_COUNT = 4 \
              FSL_FEATURE_SINC_CACFR_HAS_ADMASEL = 0 \
              FSL_FEATURE_SINC_CACFR_HAS_NO_PTMUX = 0 \
-             FSL_FEATURE_SINC_MCR_HAS_NO_DOZEN = 0 \
+             FSL_FEATURE_SINC_MCR_HAS_DOZEN = 1 \
              FSL_FEATURE_SPDIF_HAS_NO_SIC_REGISTER = 1 \
              FSL_FEATURE_SYSTICK_HAS_EXT_REF = 0 \
              FSL_FEATURE_SYSTICK_EXT_REF_CORE_DIV = 0 \

@@ -102,6 +102,9 @@
 ```{include} /drivers/i3c/doxygen/ChangeLog_i3c_edma.md
 :heading-offset: 2
 ```
+```{include} /drivers/i3c/doxygen/ChangeLog_i3c_msg_dma.md
+:heading-offset: 2
+```
 ```{include} /drivers/inputmux/doxygen/ChangeLog_inputmux.md
 :heading-offset: 2
 ```
@@ -147,10 +150,10 @@
 ```{include} /drivers/lpuart/doxygen/ChangeLog_lpuart_edma.md
 :heading-offset: 2
 ```
-```{include} /devices/RT/RT2660/MIMXRT2663/drivers/doxygen/ChangeLog_mcm.md
+```{include} /drivers/mcm/doxygen/ChangeLog_mcm.md
 :heading-offset: 2
 ```
-```{include} /drivers/mcm/doxygen/ChangeLog_mcm.md
+```{include} /devices/RT/RT2660/MIMXRT2663/drivers/doxygen/ChangeLog_mcm.md
 :heading-offset: 2
 ```
 ```{include} /devices/RT/RT2660/MIMXRT2663/drivers/doxygen/ChangeLog_memcon.md
@@ -178,6 +181,9 @@
 :heading-offset: 2
 ```
 ```{include} /drivers/rt2k_pmu/doxygen/ChangeLog_pmu.md
+:heading-offset: 2
+```
+```{include} /devices/RT/RT2660/MIMXRT2663/drivers/doxygen/ChangeLog_power.md
 :heading-offset: 2
 ```
 ```{include} /drivers/powercon/doxygen/ChangeLog_powercon.md

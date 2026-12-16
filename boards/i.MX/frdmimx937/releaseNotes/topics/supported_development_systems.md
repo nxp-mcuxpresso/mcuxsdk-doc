@@ -4,4 +4,4 @@ This release supports board and devices listed in following table. The board and
 
 |Development boards|MCU devices|
 |:--:              |:--:       |
-|**FRDM-IMX937**|**MIMX9375xxVTx**, MIMX9375xxVZx|
+|**FRDM-IMX937**|MIMX9371xxVTx, MIMX9373xxVTx, MIMX9373xxVZx,<br/> **MIMX9375xxVTx**, MIMX9375xxVZx|
