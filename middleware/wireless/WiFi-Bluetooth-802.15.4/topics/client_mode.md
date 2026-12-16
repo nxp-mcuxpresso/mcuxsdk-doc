@@ -100,7 +100,6 @@
 |General features|CSI \(channel state information\)|Y<sup>3</sup>|N|Y<sup>3</sup>|Y|Y<sup>3</sup>|Y<sup>3</sup>|
 |General features|Ambient Motion Index \(AMI\)<sup>3</sup>|N|N|Y|Y|Y|Y|
 |General features|Independent reset \(in-band\)<sup>3</sup>|Y|Y|Y|Y|Y|Y|
-|General features|Independent reset \(out-band\)<sup>3</sup>|Y|Y|Y|N|N|Y|
 |General features|Wi-Fi agile multiband|N|N|Y|Y|Y|Y|
 |General features|Network co-processor \(NCP\) mode|N|N|N|Y<sup>4</sup>|N|N|
 |General features|802.11mc - WLS \(Wi-Fi location service\)<sup>3</sup>|N|N|Y|N|N|Y|
