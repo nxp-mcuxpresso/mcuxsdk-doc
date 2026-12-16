@@ -43,9 +43,9 @@ External AP: Asus AX88u
 |Protocol|TCP \(Mbit/s\)|TCP \(Mbit/s\)|UDP \(Mbit/s\)|UDP \(Mbit/s\)|
 |--------|--------------|--------------|--------------|--------------|
 |Direction|TX|RX|TX|RX|
-|Open Security|45|54|71|76|
-|WPA2-AES|56|58|71|75|
-|WPA3-SAE|56|58|71|75|
+|Open Security|59|58|71|75|
+|WPA2-AES|59|58|71|75|
+|WPA3-SAE|59|58|71|75|
 
 **STA mode throughput - VHT Mode | 5 GHz Band | 40 MHz (VHT)**
 
@@ -61,54 +61,54 @@ External AP: Asus AX88u
 |Protocol|TCP \(Mbit/s\)|TCP \(Mbit/s\)|UDP \(Mbit/s\)|UDP \(Mbit/s\)|
 |--------|--------------|--------------|--------------|--------------|
 |Direction|TX|RX|TX|RX|
-|Open Security|120|93|233|226|
-|WPA2-AES|114|104|233|226|
-|WPA3-SAE|113|104|233|226|
+|Open Security|120|93|224|232|
+|WPA2-AES|120|93|224|232|
+|WPA3-SAE|120|93|224|232|
 
 **STA mode throughput - HE Mode | 2.4 GHz Band | 20 MHz (HE)**
 
 |Protocol|TCP \(Mbit/s\)|TCP \(Mbit/s\)|UDP \(Mbit/s\)|UDP \(Mbit/s\)|
 |--------|--------------|--------------|--------------|--------------|
 |Direction|TX|RX|TX|RX|
-|Open Security|69|53|95|102|
-|WPA2-AES|63|65|93|95|
-|WPA3-SAE|66|68|101|99|
+|Open Security|70|50|117|92|
+|WPA2-AES|71|55|101|105|
+|WPA3-SAE|68|54|109|95|
 
 **STA mode throughput - HE Mode | 2.4 GHz Band | 40 MHz (HE)**
 
 |Protocol|TCP \(Mbit/s\)|TCP \(Mbit/s\)|UDP \(Mbit/s\)|UDP \(Mbit/s\)|
 |--------|--------------|--------------|--------------|--------------|
 |Direction|TX|RX|TX|RX|
-|Open Security|97|88|214|210|
-|WPA2-AES|99|88|204|209|
-|WPA3-SAE|95|86|216|210|
+|Open Security|95|61|192|216|
+|WPA2-AES|94|64|189|214|
+|WPA3-SAE|96|64|191|216|
 
 **STA mode throughput - HE Mode | 5 GHz Band | 20 MHz (HE)**
 
 |Protocol|TCP \(Mbit/s\)|TCP \(Mbit/s\)|UDP \(Mbit/s\)|UDP \(Mbit/s\)|
 |--------|--------------|--------------|--------------|--------------|
 |Direction|TX|RX|TX|RX|
-|Open Security|59|51|93|127|
-|WPA2-AES|60|51|91|126|
-|WPA3-SAE|60|51|91|127|
+|Open Security|65|51|91|126|
+|WPA2-AES|65|65|89|122|
+|WPA3-SAE|62|51|89|122|
 
 **STA mode throughput - HE Mode | 5 GHz Band | 40 MHz (HE)**
 
 |Protocol|TCP \(Mbit/s\)|TCP \(Mbit/s\)|UDP \(Mbit/s\)|UDP \(Mbit/s\)|
 |--------|--------------|--------------|--------------|--------------|
 |Direction|TX|RX|TX|RX|
-|Open Security|103|90|185|228|
-|WPA2-AES|102|91|180|228|
-|WPA3-SAE|101|88|180|228|
+|Open Security|96|73|194|223|
+|WPA2-AES|85|73|193|223|
+|WPA3-SAE|86|72|179|223|
 
 **STA mode throughput - HE Mode | 5 GHz Band | 80 MHz (HE)**
 
 |Protocol|TCP \(Mbit/s\)|TCP \(Mbit/s\)|UDP \(Mbit/s\)|UDP \(Mbit/s\)|
 |--------|--------------|--------------|--------------|--------------|
 |Direction|TX|RX|TX|RX|
-|Open Security|123|97|233|226|
-|WPA2-AES|123|70|233|225|
-|WPA3-SAE|126|70|233|225|
+|Open Security|113|89|226|221|
+|WPA2-AES|110|81|225|222|
+|WPA3-SAE|112|79|224|221|
 
 
 **Parent topic:** [Wi-Fi throughput](../topics/wi-fi_throughput_02.md)

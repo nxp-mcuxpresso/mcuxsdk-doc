@@ -10,6 +10,7 @@
 |Generic|Net Monitor Mode|N|N|N|Y|Y|N|
 |Generic|Net Monitor Mode with packet transmission|N|N|N|Y|Y|N|
 |Generic|In-Channel Net Monitor mode|N|N|N|N|N|N|
+|Generic|Wi-Fi over SPI (SDIO over SPI)<sup>4</sup>|N|N|N|N|Y|N|
 
 
 **Parent topic:** [Wi-Fi radio](../topics/wi-fi_radio.md)
@@ -17,4 +18,5 @@
 [1] Feature not enabled by default in the SDK. Refer to [Feature enable and memory impact](feature_enable_and_memory_impact.md) for the macro to enable the feature and the impact on the memory when enabling the feature.
 [2] The feature is used to compress the Wi-Fi Bluetooth firmware and optimize the flashing of the host
 [3] Refer to [10](references.md#item_an14634).
+[4] Feature validated on FRDM MCXN947
 

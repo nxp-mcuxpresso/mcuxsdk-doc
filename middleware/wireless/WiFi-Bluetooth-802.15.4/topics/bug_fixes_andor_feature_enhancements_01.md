@@ -49,5 +49,8 @@
 ```{include} ../topics/firmware_version_from_16_92_21_p161_to_16_92_21_p166_01.md
 :heading-offset: 2
 ```
+```{include} ../topics/firmware_version_from_16_92_21_p166_to_16_92_21_p171_01.md
+:heading-offset: 2
+```
 **Parent topic:** [IW416 release notes](../topics/iw416-release-notes.md)
 

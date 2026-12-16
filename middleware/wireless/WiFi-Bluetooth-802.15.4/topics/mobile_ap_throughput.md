@@ -7,9 +7,9 @@ External client: Apple Macbook Air
 |Protocol|TCP \(Mbit/s\)|TCP \(Mbit/s\) |UDP \(Mbit/s\)|UDP \(Mbit/s\)|
 |--------|--------------|---------------|--------------|--------------|
 |Direction|TX|RX|TX|RX|
-|Open Security|47|51|58|62|
-|WPA2-AES|46|50|58|62|
-|WPA3-SAE|44|50|58|62|
+|Open Security|47|50|57|60|
+|WPA2-AES|46|49|57|60|
+|WPA3-SAE|46|49|57|60|
 
 **Mobile AP Mode Throughput - BGN Mode | 2.4 GHz Band | 40 MHz**
 
@@ -61,9 +61,9 @@ External client: Apple Macbook Air
 |Protocol|TCP \(Mbit/s\)|TCP \(Mbit/s\) |UDP \(Mbit/s\)|UDP \(Mbit/s\)|
 |--------|--------------|---------------|--------------|--------------|
 |Direction|TX|RX|TX|RX|
-|Open Security|115|135|226|215|
-|WPA2-AES|113|123|224|196|
-|WPA3-SAE|113|123|225|172|
+|Open Security|116|126|225|214|
+|WPA2-AES|113|120|227|194|
+|WPA3-SAE|113|118|225|172|
 
 **Parent topic:** [Wi-Fi throughput](../topics/wi-fi_throughput.md)
 

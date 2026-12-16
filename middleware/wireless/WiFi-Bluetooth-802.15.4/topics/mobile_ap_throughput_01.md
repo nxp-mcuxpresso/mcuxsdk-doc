@@ -8,7 +8,7 @@ External client: Apple MacBook Air
 |Protocol|TCP \(Mbit/s\)|TCP \(Mbit/s\)|UDP \(Mbit/s\)|UDP \(Mbit/s\)|
 |--------|--------------|--------------|--------------|--------------|
 |Direction|TX|RX|TX|RX|
-|Open Security|43|45|53|54|
+|Open Security|41|45|53|54|
 |WPA2-AES|42|45|51|53|
 |WPA3-SAE|45|42|53|53|
 
@@ -28,7 +28,7 @@ External client: Apple MacBook Air
 |Protocol|TCP \(Mbit/s\)|TCP \(Mbit/s\)|UDP \(Mbit/s\)|UDP \(Mbit/s\)|
 |--------|--------------|--------------|--------------|--------------|
 |Direction|TX|RX|TX|RX|
-|Open Security|51|45|57|61|
+|Open Security|44|45|58|57|
 |WPA2-AES|42|45|55|56|
 |WPA3-SAE|43|45|57|56|
 
@@ -37,9 +37,9 @@ External client: Apple MacBook Air
 |Protocol|TCP \(Mbit/s\)|TCP \(Mbit/s\)|UDP \(Mbit/s\)|UDP \(Mbit/s\)|
 |--------|--------------|--------------|--------------|--------------|
 |Direction|TX|RX|TX|RX|
-|Open Security|83|68|118|101|
-|WPA2-AES|77|68|118|100|
-|WPA3-SAE|77|69|118|100|
+|Open Security|75|85|117|101|
+|WPA2-AES|77|68|116|101|
+|WPA3-SAE|77|69|116|101|
 
 **Parent topic:** [Wi-Fi throughput](../topics/wi-fi_throughput_01.md)
 

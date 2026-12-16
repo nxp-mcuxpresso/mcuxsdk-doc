@@ -7,9 +7,9 @@ External AP: Asus AX88u
 |Protocol|TCP \(Mbit/s\)|TCP \(Mbit/s\)|UDP \(Mbit/s\)|UDP \(Mbit/s\)|
 |--------|--------------|--------------|--------------|--------------|
 |Direction|TX|RX|TX|RX|
-|Open Security|43|45|53|54|
-|WPA2-AES|42|45|51|53|
-|WPA3-SAE|45|42|53|53|
+|Open Security|40|47|54|38|
+|WPA2-AES|37|43|53|46|
+|WPA3-SAE|38|45|52|44|
 
 
 **STA mode throughput - BGN Mode | 2.4 GHz Band | 40 MHz**
@@ -17,7 +17,7 @@ External AP: Asus AX88u
 |Protocol|TCP \(Mbit/s\)|TCP \(Mbit/s\)|UDP \(Mbit/s\)|UDP \(Mbit/s\)|
 |--------|--------------|--------------|--------------|--------------|
 |Direction|TX|RX|TX|RX|
-|Open Security|41|59|115|123|
+|Open Security|41|59|115|91|
 |WPA2-AES|50|58|113|93|
 |WPA3-SAE|28|58|114|92|
 
@@ -37,9 +37,9 @@ External AP: Asus AX88u
 |Protocol|TCP \(Mbit/s\)|TCP \(Mbit/s\)|UDP \(Mbit/s\)|UDP \(Mbit/s\)|
 |--------|--------------|--------------|--------------|--------------|
 |Direction|TX|RX|TX|RX|
-|Open Security|43|64|118|132|
-|WPA2-AES|50|59|118|131|
-|WPA3-SAE|69|59|117|122|
+|Open Security|43|64|97|96|
+|WPA2-AES|50|59|96|96|
+|WPA3-SAE|69|59|92|95|
 
 **Parent topic:** [Wi-Fi throughput](../topics/wi-fi_throughput_01.md)
 
